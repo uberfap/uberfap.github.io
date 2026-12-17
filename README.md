@@ -1,6 +1,6 @@
-# Mathematical publications
+# Personal website
 
-Academic website of Skander Jeddi, featuring mathematical manuscripts and formalizations.
+Personal portfolio and academic website of Skander Jeddi. The homepage highlights selected software projects; the [research page](research/) preserves the full publication and formalization details. Uncopy maintains its own project website at https://uberfap.github.io/uncopy/.
 
 Website: https://uberfap.github.io/
 
@@ -23,7 +23,7 @@ The compiled manuscript is available at `papers/dobbertin-axis.pdf`. Its SHA-256
 
 `9a88909077167512caad328b4712bffd4533881b9f4095dd75dadf8034697440`
 
-Only publication material belongs here. The ongoing research repository and unpublished research notes remain private; the Dobbertin formalization is public in [`lean/`](lean/). No publication license, DOI, or arXiv identifier is asserted.
+Only approved public material belongs here. The ongoing research repository and unpublished research notes remain private; the Dobbertin formalization is public in [`lean/`](lean/). No publication license, DOI, or arXiv identifier is asserted.
 
 ## Formal verification
 
