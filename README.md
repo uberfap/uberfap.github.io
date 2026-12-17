@@ -1,8 +1,10 @@
-# APN Rigidity Research
+# Mathematical publications
 
-Public academic website of Skander Jeddi, dedicated to almost perfect nonlinear functions and exclude multiplicities.
+Academic website of Skander Jeddi, featuring mathematical manuscripts and formalizations.
 
-Website: https://uberfap.github.io/apn-rigidity-public/
+Website: https://uberfap.github.io/
+
+The original preprint URL remains available under `/apn-rigidity-public/papers/` for citation compatibility.
 
 ## Preprint
 

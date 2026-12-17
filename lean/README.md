@@ -13,8 +13,8 @@ The exact main theorem is [`ApnRigidity.dobbertinAxisMultiplicity_of_externalWal
 Install [Elan](https://github.com/leanprover/elan), Git and Python 3, then:
 
 ```sh
-git clone https://github.com/uberfap/apn-rigidity-public.git
-cd apn-rigidity-public/lean
+git clone https://github.com/uberfap/uberfap.github.io.git
+cd uberfap.github.io/lean
 lean --version
 lake update
 lake exe cache get
