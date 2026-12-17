@@ -1,6 +1,6 @@
 # Dobbertin axis multiplicity — Lean 4 formalization
 
-This directory contains the formal development accompanying Skander Jeddi's preprint [Kaleyski's axis multiplicity conjecture for the Dobbertin APN family](../papers/dobbertin-axis.pdf).
+This directory contains the formal development accompanying uberfap's preprint [Kaleyski's axis multiplicity conjecture for the Dobbertin APN family](../research/).
 
 ## Verified snapshot
 
