@@ -1,6 +1,6 @@
 # Dobbertin axis multiplicity — Lean 4 formalization
 
-This directory contains the formal development accompanying uberfap's preprint [Kaleyski's axis multiplicity conjecture for the Dobbertin APN family](../research/).
+This directory contains the formal development accompanying uberfap's preprint [Kaleyski's axis multiplicity conjecture for the Dobbertin APN family](../../research/dobbertin-axis/).
 
 ## Verified snapshot
 
@@ -14,7 +14,7 @@ Install [Elan](https://github.com/leanprover/elan), Git and Python 3, then:
 
 ```sh
 git clone https://github.com/uberfap/uberfap.github.io.git
-cd uberfap.github.io/lean
+cd uberfap.github.io/lean/dobbertin-axis
 lean --version
 lake update
 lake exe cache get

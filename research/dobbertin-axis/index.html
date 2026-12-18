@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaleyski’s axis multiplicity conjecture for the Dobbertin APN family | uberfap</title>
+<meta name="description" content="Preprint and Lean formalization of Kaleyski’s axis multiplicity conjecture for the even-dimensional Dobbertin APN family.">
+<meta name="citation_title" content="Kaleyski's axis multiplicity conjecture for the Dobbertin APN family">
+<meta name="citation_author" content="uberfap">
+<meta name="citation_publication_date" content="2026/12/05">
+<meta name="citation_pdf_url" content="https://uberfap.github.io/papers/dobbertin-axis/dobbertin-axis.pdf">
+<link rel="canonical" href="https://uberfap.github.io/research/dobbertin-axis/">
+<link rel="stylesheet" href="/assets/portfolio-db198893.css">
+<link rel="stylesheet" href="/assets/research.css">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell navigation"><a class="wordmark" href="/">uberfap<span>.</span></a><nav aria-label="Primary navigation"><a href="/">Home</a><a href="/research/" aria-current="location">Research</a><a href="/#projects">Projects</a><a href="https://github.com/uberfap">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="shell research">
+<header class="research-hero paper-hero">
+<p class="eyebrow">FINITE FIELDS / PREPRINT</p>
+<h1>Kaleyski’s axis multiplicity conjecture for the Dobbertin APN family</h1>
+<p class="muted">uberfap · <time datetime="2026-12-05">5 December 2026</time></p>
+<div class="actions">
+<a class="primary" href="/papers/dobbertin-axis/dobbertin-axis.pdf" type="application/pdf">Read the preprint (PDF)</a>
+<a class="secondary" href="/papers/dobbertin-axis/dobbertin-axis.bib" download>Download BibTeX</a>
+</div>
+<p class="muted small">Preprint, not peer-reviewed. The manuscript discloses substantial AI assistance.</p>
+</header>
+<section aria-labelledby="abstract">
+<h2 id="abstract">Abstract</h2>
+<p>For an almost perfect nonlinear (APN) power function over a binary finite field, Kaleyski conjectured that the exclude multiplicities of its graph at the two unit-axis points agree with those of the Gold function. This paper establishes the even-dimensional Dobbertin case. The horizontal-axis value follows from the output multiset; the other axis is evaluated using signed Walsh formulas, a Mellin transform, weighted fourth and sixth moments, and quadratic Gauss completion. The argument is uniform in the dimension.</p>
+<div class="theorem"><strong>Main theorem.</strong> For <i>j</i> ≥ 1, set <i>s</i> = 4<sup>j</sup> and <i>F</i><sub>s</sub>(<i>x</i>) = <i>x</i><sup>s⁴+s³+s²+s−1</sup> on 𝔽<sub>s⁵</sub>. Then
+<div class="formula" aria-label="Both unit-axis multiplicities equal s to the fifth minus two plus two times negative one to the j plus one times s to the five halves, divided by six.">m<sub>F</sub>(0,1) = m<sub>F</sub>(1,0) = <span class="frac"><span>s⁵ − 2 + 2(−1)<sup>j+1</sup>s<sup>5/2</sup></span><span>6</span></span>.</div></div>
+</section>
+<section id="formalization"><h2>Lean 4 formalization</h2><p>The public source is a byte-for-byte copy of the proof files from the verified snapshot cited in the preprint. The development uses Lean and Mathlib v4.24.0. The original verification completed successfully, including an audit of 758 declarations against the standard Lean axioms.</p><p>The main theorem is <code>ApnRigidity.dobbertinAxisMultiplicity_of_externalWalsh</code>. Dobbertin’s APN property, Kölsch’s signed Walsh formulas and the stated finite-field and character hypotheses remain explicit inputs; the new moment evaluations and unordered triple counts are proved internally.</p><p class="actions"><a class="primary" href="https://github.com/uberfap/uberfap.github.io/tree/main/lean/dobbertin-axis">Lean source and verification instructions</a> <a class="secondary" href="https://github.com/uberfap/uberfap.github.io/blob/main/lean/dobbertin-axis/ApnRigidity/AxisTheorem.lean">Main theorem</a></p><p class="muted small">The manuscript predates the public source release; its original references to private formalization access are historical.</p></section><section><h2>Scope</h2><p>The theorem concerns the Dobbertin family; it does not resolve the unrestricted APN rigidity conjecture or the axis multiplicity conjecture for arbitrary even-dimensional APN monomials.</p></section>
+<section><h2>Version history</h2><p><strong>5 December 2026</strong> — Manuscript dated 5 December 2026. Initial manuscript version.</p><p><strong>8 December 2026</strong> — Public Lean source and verification instructions added.</p></section>
+<section aria-labelledby="citation">
+<h2 id="citation">Citation</h2>
+<details><summary>Citation</summary><pre>@unpublished{uberfap2026dobbertin,
+  author = {uberfap},
+  title = {Kaleyski's axis multiplicity conjecture for the {Dobbertin} {APN} family},
+  year = {2026},
+  month = dec,
+  note = {Preprint, 5 December 2026},
+  url = {https://uberfap.github.io/research/dobbertin-axis/}
+}
+</pre></details>
+</section>
+</main><footer class="shell site-footer"><span>uberfap</span><div><a href="/research/">Research</a><a href="https://github.com/uberfap">GitHub</a></div></footer>
+
+</body></html>

@@ -1,29 +1,34 @@
 # Personal website
 
-Personal portfolio and academic website of uberfap. The homepage highlights selected software projects; the [research page](research/) preserves the full publication and formalization details. Uncopy maintains its own project website at https://uberfap.github.io/uncopy/.
+Portfolio and academic website of [uberfap](https://uberfap.github.io/). The
+[research index](research/) lists publications and their formalizations. Uncopy
+maintains a separate [project website](https://uberfap.github.io/uncopy/).
 
-Website: https://uberfap.github.io/
+## Research projects
 
-The PDF is temporarily withdrawn while its attribution is updated.
+| Project | PDF and citation | Lean |
+| --- | --- | --- |
+| [Dobbertin axis multiplicity](research/dobbertin-axis/) | [Preprint](papers/dobbertin-axis/dobbertin-axis.pdf) · [BibTeX](papers/dobbertin-axis/dobbertin-axis.bib) | [Source and reproduction instructions](lean/dobbertin-axis/) · [Main theorem](lean/dobbertin-axis/ApnRigidity/AxisTheorem.lean) · [Audit](lean/dobbertin-axis/Audit.lean) |
+| [Yang periodicity, second derivative](research/yang-periodicity/) | [Preprint](papers/yang-periodicity/yang-periodicity.pdf) · [BibTeX](papers/yang-periodicity/yang-periodicity.bib) | [Project archive and theorem](lean/yang-periodicity/) |
 
-## Preprint
+Both papers are preprints, not peer-reviewed. The Dobbertin formalization has
+explicit external hypotheses and does not resolve the unrestricted APN
+rigidity conjecture. The Yang formalization covers the second derivative only
+and has no growth hypothesis.
 
-**Kaleyski's axis multiplicity conjecture for the Dobbertin APN family** — uberfap, 5 December 2026.
+## Layout and deployment
 
-- [BibTeX](papers/dobbertin-axis.bib)
+- `research/<project>/`: public project page.
+- `papers/<project>/`: canonical PDF and BibTeX.
+- `lean/<project>/`: formalization project or complete public project archive.
+- `assets/`: shared presentation assets.
 
-The manuscript establishes the two unit-axis values for the even-dimensional Dobbertin APN family. Its new mathematical argument was formalized in Lean 4 under explicit external hypotheses. It is a preprint, not a peer-reviewed publication, and discloses substantial AI assistance. The unrestricted APN rigidity conjecture remains open.
+Deploy from the `main` branch at `/ (root)` in GitHub **Settings → Pages**.
+The [Dobbertin Lean CI workflow](.github/workflows/lean.yml) builds and audits
+the project at `lean/dobbertin-axis/`.
 
-## Deployment
-
-This repository is a static website. In **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save. No custom domain is configured.
-
-Only approved public material belongs here. The ongoing research repository and unpublished research notes remain private; the Dobbertin formalization is public in [`lean/`](lean/). No publication license, DOI, or arXiv identifier is asserted.
-
-## Formal verification
-
-- [Lean source and reproduction instructions](lean/README.md)
-- [Main theorem](lean/ApnRigidity/AxisTheorem.lean)
-- [Axiom audit](lean/Audit.lean)
-
-The 112 selected source and configuration files match the original verified snapshot by Git blob hash. No private research history has been copied.
+Canonical downloads are linked above. Files at earlier direct-download paths
+are compatibility copies; update both the canonical file and its legacy copies
+if replacing one of those assets. The former `apn-rigidity-public/` project URL
+redirects to the Dobbertin page; it is not a second project tree. The private
+research repository and unpublished notes are not included.
