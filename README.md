@@ -29,6 +29,6 @@ the project at `lean/dobbertin-axis/`.
 
 Canonical downloads are linked above. Files at earlier direct-download paths
 are compatibility copies; update both the canonical file and its legacy copies
-if replacing one of those assets. The former `apn-rigidity-public/` project URL
-redirects to the Dobbertin page; it is not a second project tree. The private
-research repository and unpublished notes are not included.
+if replacing one of those assets. The former `apn-rigidity-public/` directory was removed. Its replacement is
+[`research/dobbertin-axis/`](research/dobbertin-axis/). The private research
+repository and unpublished notes are not included.
