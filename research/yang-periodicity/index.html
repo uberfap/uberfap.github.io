@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Yang’s Periodicity Conjecture for the Second Derivative | uberfap</title>
+<meta name="description" content="Preprint and Lean 4 proof of the second-order case of Yang’s periodicity conjecture.">
+<meta name="citation_title" content="On Yang’s Periodicity Conjecture for the Second Derivative">
+<meta name="citation_author" content="uberfap">
+<meta name="citation_publication_date" content="2026/12/18">
+<meta name="citation_pdf_url" content="https://uberfap.github.io/papers/yang-periodicity.pdf">
+<link rel="canonical" href="https://uberfap.github.io/research/yang-periodicity/">
+<link rel="stylesheet" href="/assets/portfolio-db198893.css">
+<link rel="stylesheet" href="/assets/yang-research.css">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell navigation"><a class="wordmark" href="/">uberfap<span>.</span></a><nav aria-label="Primary navigation"><a href="/">Home</a><a href="/research/" aria-current="location">Research</a><a href="/#projects">Projects</a><a href="https://github.com/uberfap">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main id="main" class="shell research">
+<header class="research-hero yang-hero">
+<p class="eyebrow">COMPLEX ANALYSIS / PREPRINT</p>
+<h1>On Yang’s Periodicity Conjecture for the Second Derivative</h1>
+<p class="muted">uberfap · <time datetime="2026-12-18">18 December 2026</time> · v0.2</p>
+<div class="actions">
+<a class="primary" href="/papers/yang-periodicity.pdf" type="application/pdf">Read the preprint (PDF)</a>
+<a class="secondary" href="/papers/yang-periodicity-lean.zip" type="application/zip" download>Download the Lean project (ZIP)</a>
+</div>
+<p class="muted small">Preprint, not peer-reviewed. The work was developed with substantial AI assistance.</p>
+</header>
+<section aria-labelledby="main-theorem">
+<h2 id="main-theorem">Main theorem</h2>
+<p>Yang’s conjecture asks whether the periodicity of <i>f</i> <i>f</i><sup>(<i>k</i>)</sup> forces the entire function <i>f</i> itself to be periodic. This result treats <i>k</i> = 2.</p>
+<div class="theorem">
+<strong>Second-order Yang periodicity.</strong> Let <i>f</i> : ℂ → ℂ be entire and not a polynomial. If <i>T</i> ≠ 0 is a period of <i>f</i> <i>f</i>″, then some positive integer multiple of <i>T</i> is a period of <i>f</i>.
+<div class="formula" aria-label="There is a positive integer n such that f of z plus n T equals f of z for every complex z."><i>f</i>(<i>z</i> + <i>nT</i>) = <i>f</i>(<i>z</i>) &nbsp; for all <i>z</i> ∈ ℂ, &nbsp; for some <i>n</i> ≥ 1.</div>
+</div>
+<p>No growth or finite-order assumption is required. The theorem does not assert that <i>T</i> itself is a period of <i>f</i>, and does not address other values of <i>k</i>.</p>
+</section>
+<section aria-labelledby="formalization">
+<h2 id="formalization">Lean 4 formalization</h2>
+<p>The theorem <code>Yang.yang_periodicity_k2_entire</code> is in <code>Yang/YangPeriodicity.lean</code>. The project uses Lean and Mathlib v4.24.0. The theorem’s dependency audit reports only <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>; no mathematical hypothesis is assumed beyond those in the statement above.</p>
+<p>The Lean proof combines a logarithmic derivative estimate and interpolation at product zeros with algebraic descent on a one-variable velocity field. It includes a proof of the finite étale affine-line theorem. The preprint distinguishes the original phase-space argument from the route checked in Lean.</p>
+<p class="actions"><a class="secondary" href="/papers/yang-periodicity-theorem.lean">View the Lean theorem source</a></p>
+<p>To reproduce the build and audit, extract the ZIP and follow the project’s README.</p>
+</section>
+<section aria-labelledby="citation">
+<h2 id="citation">Citation</h2>
+<p>uberfap. <cite>On Yang’s Periodicity Conjecture for the Second Derivative.</cite> Preprint, v0.2, 18 December 2026.</p>
+<p><a class="secondary" href="/papers/yang-periodicity.bib" download>Download BibTeX</a></p>
+</section>
+</main>
+<footer class="shell site-footer"><span>uberfap</span><div><a href="/research/">Research index</a><a href="https://github.com/uberfap">GitHub</a></div></footer>
+</body>
+</html>

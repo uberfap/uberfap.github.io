@@ -1,0 +1,11 @@
+/* Match the research typography without using the oversized portfolio headline. */
+.research .yang-hero h1 {
+  font-size: clamp(2.15rem, 6.5vw, 4.5rem);
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.yang-paper + article,
+article + .yang-paper {
+  margin-block-start: 1.25rem;
+}
