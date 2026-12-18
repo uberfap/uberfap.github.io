@@ -33,3 +33,19 @@ article + .yang-paper {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+/* Reuse the favicon next to the wordmark without changing its accessible name. */
+.site-header .wordmark {
+  display: inline-flex;
+  align-items: center;
+}
+.site-header .wordmark::before {
+  content: "";
+  flex: 0 0 30px;
+  inline-size: 30px;
+  block-size: 30px;
+  margin-inline-end: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: url("/favicon.svg") center / contain no-repeat;
+}
