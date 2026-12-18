@@ -1,0 +1,886 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,lmodern,microtype,enumitem}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,hyperref,fancyhdr}
+\definecolor{ink}{HTML}{174958}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Yang periodicity in higher orders}\rhead{\small Unreviewed preprint}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}\raggedbottom
+\begin{center}
+{\small\color{ink}\textsc{Preprint for independent review \quad / \quad 18 December 2026, revision 2}}\\[14pt]
+{\LARGE\bfseries Yang's periodicity conjecture\\[3pt] for derivative orders $k\ge 4$}\\[10pt]
+{\large uberfap}
+\end{center}
+\begin{abstract}
+We propose a proof that a nonpolynomial entire function $f$ has a period $NT$ for some positive integer $N$ whenever $T\ne0$ is a period of $ff^{(k)}$ and $k\ge4$. Interpolation bounds the number of independent translates. We use a scaling of their derivatives to study algebraic dependence. Logarithmic residues force a limiting polynomial to have a single root. At the critical scale an odd-order first integral or an even-order algebraic curve yields a contradiction.
+\end{abstract}
+{\small\color{ink}This AI-assisted preprint awaits independent review. The higher-order theorem has not been formalized in Lean. No priority claim is made.}
+\section{Introduction}\label{introduction}
+
+\textbf{Theorem under review.} Let \(f\) be a nonpolynomial entire
+function and \(T\in\mathbb C\setminus\{0\}\). Fix an integer \(k\ge4\). If \(ff^{(k)}\) has period
+\(T\), then \(f\) has period \(NT\) for some integer \(N\ge1\).
+
+The question for a general positive derivative order is
+Yang's periodicity conjecture. Zhao, Yang, Yang and Liao
+{[}3{]} study the second-order problem with a periodic square on the
+right. Our approach uses the auxiliary-function method and replaces a
+restriction on the zero divisor by interpolation at the zeros occupied
+by many translates. We use the classical logarithmic derivative lemma,
+in the form \(m(r,g^{(j)}/g)=O(\log^+ T(r,g)+\log r)\) outside a set of
+finite linear measure for fixed \(j\) and nonzero meromorphic \(g\).
+Here \(T(r,g)\) denotes the Nevanlinna characteristic, distinct from the
+period \(T\).
+
+A block consists of a translate and its successive derivatives up to one
+below the equation order. At odd orders a first integral removes one
+coordinate. We first bound the size of independent families and exclude
+invariant hypersurfaces. For a minimal dependent family, we then exclude all possible relative transcendence degrees of the last block. Sections 4 and 5 treat curves and algebraic solutions in even orders. Section 6 handles dimensions two and above after the hypersurface exclusion, for both parities. Section 7 supplies the odd-order modifications, including the case where a primitive of the periodic product is not periodic.
+
+The proof is independent of the lower-order formalizations. The principal points for review are the specialization at a generic divisor in Section 6.3, the transport of equations in Section 6.1 and the count of interpolation conditions in Section 2.3.
+
+\section{Interpolation for arbitrary
+orders}\label{interpolation-for-arbitrary-orders}
+
+Let \(k\) \(\ge\) 4, \(f\) nonpolynomial entire, \(T\) nonzero and
+\(P=ff^{(k)}\) \(T\)-periodic. Then \(P\) is not identically zero.
+Suppose no positive integer multiple of \(T\) is a period. Write
+\(u_i=f(z+iT)\) for integer \(i\). No two translates agree up to sign.
+Let \(K\) be the algebraic closure of the differential field generated over the complex numbers by
+\(P\) and, for odd \(k\), the primitive \(S=Q(f)\) from Section 3, taken inside an algebraically closed differential
+extension of the meromorphic field. In odd order \(Q(u_i)=S+ic\) with
+constant \(c=S(z+T)-S(z)\).
+
+\textbf{Claim.} There is a bound depending only on \(k\) on the number
+of jointly independent full blocks over \(K\). Here a block means
+derivatives of orders 0 through \(d-1\) with \(d=k\) for even \(k\)
+and \(d=k-1\) for odd \(k\). Consequently a minimal dependent
+family has deficit at least two by Section 3. If its size is \(b\),
+its last block contributes at most \(d-2\) new transcendence degrees
+over the others.
+
+\subsection{Growth}\label{growth}
+
+Fix \(n\) \(\ge\) 2 distinct shifts. Put \(h_i=u_i'/u_i\),
+\(R_{ij}=u_i^{(j)}/u_i\), \(s_i=R_{ik}=P/u_i^2\), \(B=\sum T(r,h_i)\)
+and \(Z=\overline{N}(r,1/P)\) (each point counted once). Use
+\(E=1+\log^+B+\log r\) for \(r\) \(\ge\) 2, outside finite linear
+measure exceptions. Constants here may depend on the fixed family.
+
+By the recurrence \(R_{i,j+1}=R_{ij}'+h_iR_{ij}\) these are differential
+polynomials of degree \(j\) in \(h\) with sole top term \(h^j\). The
+logarithmic derivative lemma on \(h\) bounds the proximities of all
+\(h^{(a)}/h\) needed by \(O(E)\), with pole counts of derivatives at
+most \((a+1)N(r,h)\). Thus \(T(r,s_i)=O(B+E)\). For different indices
+\(q=u_l/u_i\) is nonconstant and \(q^2=s_i/s_l\), so \(T(r,q)=O(B+E)\).
+Expanding the product equation yields
+
+\[R_{ik}=-\sum_{a=1}^k \binom{k}{a}\frac{q q^{(a)}}{q^2-1}R_{i,k-a}.\]
+
+Each coefficient has proximity \(O(E)\) by partial fractions and the
+lemma on \(q\pm1\). On \(|h_i|\ge1\) divide by \(h_i^{k-1}\) and isolate
+the leading \(h\) term. Every remaining monomial is bounded by products
+of the above coefficients and derivative ratios plus constants. Hence
+\(m(r,h_i)=O(E)\) and all \(R\) have proximity \(O(E)\). As \(h\) has
+only simple poles over zeros of \(P\), \(B\le nZ+O(E)\), so
+\(B=O(Z+\log r)\) by absorption.
+
+If \(P\) has no zeros, every \(h\) is entire of characteristic
+\(O(\log r)\), hence polynomial (extend across exceptional radii by
+monotonicity). Then \(s\) is a zero-free polynomial, hence constant,
+contradicting nonconstant \(q\). Otherwise periodicity gives \(Z\gg r\)
+by counting one progression inside radius \(r\)/2. Thus \(E=o(Z)\). This
+also handles nonzero constant \(P\).
+
+\subsection{The auxiliary}\label{the-auxiliary}
+
+Assume joint independence. In each block use the \(d\) variables
+
+\[R_{i1},\ldots,R_{i,d-1},s_i.\]
+
+They retain independence since \(u_i^2=P/s_i\) recovers the missing
+scale algebraically. Let \(F\) have complex coefficients and degree
+\(\le\) \(D\) in each block separately. Set
+
+\[A=(\prod_i s_i)^D F.\]
+
+The product is nonzero meromorphic for nonzero \(F\), with proximity
+\(o(Z)\) for fixed \(n\),\(D\). We force a zero at every zero of \(P\)
+and no poles, contradicting Jensen.
+
+At such a point put \(p=\operatorname{ord}P\) and
+\(a_i=\operatorname{ord}u_i\). At most one \(a_i\ge k\). Indeed for two
+such solutions the sum and difference have orders \(\ge\) \(k\) and
+their cross product with kth derivatives sums to zero, impossible by
+adding positive falling factorials unless one vanishes identically. For
+a high index \(p=2a_i-k\). Each variable has pole order at most \(k\),
+and more precisely at most \(\min(k,a_i)\), since the numerator
+derivative is entire and differentiation loses at most its order. Write
+\(b_i=\min(k,a_i)\). Then
+
+\[\operatorname{ord} A\ge D(np-2\sum a_i-\sum b_i)\ge D((n-1)p-k-3\sum b_i).\]
+
+Here \(2\sum a_i\le 2\sum b_i+p+k\). For \(n\ge16k\) this suffices
+if \(p>8k\) or fewer than \(n/(8k)\) indices vanish. In the remaining
+patterns all \(a_i\le 8k\) since \(a_i\le p\).
+
+\subsection{Uniform row count for the remaining
+patterns}\label{uniform-row-count-for-the-remaining-patterns}
+
+Use a local coordinate \(t\) and write \(u_i=t^{a_i}v_i\) with
+\(v_{i0}\ne0\). Take \(H=2knD+1\). It suffices to kill coefficients
+below \(H\) of \(t^{knD}F\) since the prefactor loses at most \(knD\). For
+each monomial distribute the power by padding to \(D\) slots per block
+and using \(t^k\) times each variable, using \(t^k\) for each padding slot. All slots are regular.
+
+The free Taylor data per block are the coefficients of \(u\) below order
+\(k\) starting at order \(a_i\), or just \(v_{i0}\) if \(a_i\ge k\). In
+odd order and \(a_i=0,1\) eliminate one more by \(Q(u_i)(0)=S(0)+ic\).
+For order zero solve for derivative \(k-1\), for order one solve for
+derivative \(k-2\) with coefficient \(-u_i'(0)\). Thus the number of
+parameters is \(\le\) \(d\) for nonvanishing blocks and \(\le\) \(d-1\)
+for vanishing blocks. Treat the single value \(S(0)\) as shared. All
+indices \(i\) and \(c\) are fixed.
+
+Here are explicit bounds justifying interpolation. Write
+\(P=t^p\sum P_jt^j\), \(L=p+k-2a_i\ge0\), \(C_j=(a_i+j)_{\underline k}\)
+the falling factorial. Suppress \(i\). For \(j>0,\ a_i+j\ge k\) the
+coefficient equation is
+
+\[ (C_j+C_0)v_0v_j=P_{j-L}-\sum_{0<h<j}C_h v_hv_{j-h} \]
+
+with negative subscripts zero. The integer divisor is positive. We may
+ignore the leading constraint in high blocks. Work with Laurent
+polynomials in the block parameters (only \(v_0\) inverted), \(S(0)\)
+and the shared \(P\) coefficients. Measure size by sum of absolute
+exponents in a monomial and give \(P_j\) additional weight \(j\), all
+other symbols weight zero. Each \(v_j\) for \(j\) \(\ge\) 1 has size
+\(\le\) \(5j-1\) and weight \(\le\) \(j\). Indeed the free or eliminated
+data have size \(\le\) 3, and a product in the sum costs at most
+\(5j-2\) before division. The reciprocal series has coefficient sizes
+\(\le\) \(5j+1\) and weights \(\le\) \(j\) by expanding geometrically.
+For \(t^k R_{il}\), \(1\le l\le k\), the numerator before division by
+\(v\) is \(\sum_j (a_i+j)_{\underline l}v_j t^{j+k-l}\). Thus a slot
+coefficient at index \(h\) has size \(\le\) \(5h+2\) and weight \(\le\)
+\(h\).
+
+For a coefficient below \(H\) each contributing product has block sizes
+bounded by \(5h_i+2D\) with \(\sum h_i<H\). Shared ordinary exponents of
+\(P_0,S(0)\) are bounded by \(5H+2nD\). Positive-weight \(P\) monomials
+number at most \(\exp(O(\sqrt H))\) by the partition bound (bound the
+generating product at \(e^{-1/\sqrt H}\) using
+\(\sum_{l\ge1}1/l^2<\infty\)). In a block with \(e\) parameters the
+signed exponent choices number at most \((C_k(D+h_i))^e\). By weighted
+AM--GM their product is at most \((C'_k D)^{\sum e}\) since
+\(\sum e\ge n\) using the listed free slots and \(\sum e h_i\le dH\). To
+avoid counting all compositions of \(H\), enumerate only
+\(\lfloor h_i/D\rfloor\) and round each bound up by \(D\). Their sum is
+\(\le\) \(2kn+1\), giving at most \(C_k^n\) choices.
+
+Equating every parameter monomial coefficient to zero is linear in
+\(F\). Including all patterns (at most \(8k(8k+1)^n\)), the row count is
+at most
+
+\[ H\, (5H+2nD+1)^2 \exp(O_k(\sqrt H))\, C_k^n D^{dn-n/(8k)}.\]
+
+The unknown count is \(\binom{D+d}{d}^n\). Choose \(D\) sufficiently
+large depending on \(k\) first, then \(n\) sufficiently large. The row
+count is smaller, and a nonzero \(F\) exists. Parameter specialization
+gives the required cancellations at every point. Jensen now contradicts
+\(Z\le m(r,A)+O(1)=o(Z)\).
+
+\section{Invariant hypersurfaces}\label{invariant-hypersurfaces}
+
+Let \(K\) be an algebraically closed differential field of
+characteristic zero, \(P\) nonzero in \(K\), \(k\) \(\ge\) 4,
+\(m=k-1\). Use any finite number of blocks of coordinates
+\(x_0,\ldots,x_m\). In each block put
+
+\[D x_j=x_{j+1}\quad(j<m),\qquad D x_m=P/x_0.\]
+
+For odd \(k\) impose in each block
+
+\[Q=\tfrac12\sum_{j=0}^m(-1)^j x_j x_{m-j}=S_i,\qquad D S_i=P.\]
+
+Indeed \(DQ=P\) by cancellation. Write A for this coordinate ring
+(ordinary polynomial ring for even \(k\)), \(U\) for the open locus
+where all positions \(x_0\) are nonzero. \textbf{There is no invariant
+irreducible hypersurface in \(U\).} Equivalently a solution tuple in a
+differential extension has either full transcendence degree or deficit
+at least two relative to these coordinates.
+
+In particular for \(k=4\) the system is \((x',y',z',w')=(y,z,w,P/x)\).
+For \(b\) blocks the excluded dimension is \(4b-1\). Even for one block
+dimensions 0,1,2 are not excluded by this lemma.
+
+\subsection{From a divisor to a
+polynomial}\label{from-a-divisor-to-a-polynomial}
+
+Use total degree filtration. In the odd case the associated graded ring
+replaces every \(S\) by zero. This follows by reducing monomials
+containing \(x_0 x_m\) using \(Q\) with lex order starting at the
+position in each block. Leading monomials in distinct blocks are coprime
+and reductions never increase degree. The normal monomials form a basis, and those of total degree at most $n$ span the filtered piece of degree $n$. Passing to leading homogeneous terms therefore gives exactly the cone equations and no extra relations. Each cone is geometrically integral. The symmetric matrix of its form is antidiagonal of full rank $m+1$, whereas a product of two linear forms has rank at most two. The same rank argument works after any field extension. Tensoring one block at a time embeds the product ring in the coordinate ring of the next cone over the fraction field of the preceding domain (tensoring over a field preserves injections). Induction proves that the graded ring is a domain.
+
+Each position
+generates a prime ideal even after passing to the graded ring. Indeed
+setting it to zero leaves a quadric of rank \(m-1\) \(\ge\) 3 in the
+middle coordinates and a free last coordinate. The induced graded
+quotient is the corresponding cone quotient, also by the same reductions
+with the middle quadric. For even \(k\) these assertions are immediate.
+
+After inverting positions A becomes a Laurent polynomial ring with other
+free variables (eliminate each odd last coordinate). Thus a hypersurface
+has a single irreducible equation there. Clear position denominators and
+strip position factors to obtain \(F\) in A, nonconstant and divisible
+by no position. Stripping terminates by additivity of degree.
+
+Write \(X\) for the product of positions. Invariance gives \(XDF=GF\) in
+A since the quotient is regular on \(U\) and position primes cancel.
+Modulo a position \(x\) in block \(i\) this reads
+
+\[P(X/x)\partial_{x_m^{(i)}}\bar F=\bar G\bar F.\]
+
+The last variable is free there. Degree in that variable forces both
+sides to vanish. Consequently \(X\) divides \(G\) and \(DF=cF\) with
+\(c\) in \(K\) by the filtration bound \(\deg XDF\le\deg X+\deg F\)
+(meaning the degree of the product \(X\) times DF). Also the restriction
+of \(F\) at each zero position is independent of that
+block's last variable.
+
+Let \(H\) be the highest symbol of \(F\). It retains this restriction
+property by the graded quotient description. Taking highest degrees in
+the cleared equation gives
+
+\[ (\delta+L)H=cH,\qquad L=\sum_{i,j<m}x_{j+1}^{(i)}\partial_{x_j^{(i)}},\]
+
+where \(\delta\) acts on coefficients. The \(P\) terms drop degree by
+two.
+
+\subsection{Root directions}\label{root-directions}
+
+Identify each block with \(p(s)=\sum x_j s^j/j!\). The flow of \(L\)
+translates the polynomial argument. Formally exponentiating the last
+equation gives
+
+\[ H^{[t]}((p_i(s+t))_i)=a(t)H((p_i(s))_i), \]
+
+where coefficients on the left undergo the Taylor map \(\exp(t\delta)\)
+and \(a(t)=\exp(\sum_{j\ge0}\delta^j(c)t^{j+1}/(j+1)!)\) is a unit. This
+follows by differentiating in \(t\). Translation preserves the cones, as \(LQ=0\).
+
+Fix a block. On \(p(t)=0\) the left side is unchanged by replacing \(p\)
+by \(p+\lambda(s-t)^m\) by the last-variable restriction. Hence \(H\)
+itself is unchanged there. To justify specialization, first work
+formally with translated coefficients \(q(s)=p(s+t)\) as independent
+variables subject to \(q(0)=0\) and the cone equations. The difference
+for \(H\) after inverse translation is polynomial in \(t\), hence
+identically zero. This argument never evaluates a formal coefficient
+series at a root.
+
+At generic \(p\) the \(m\) roots \(r\) are distinct. For the odd cone an
+example is \(s^m+s\) (\(m\) even \(\ge 4\)). On the ordered-root cover
+the vector fields \(V_r=(s-r)^m\) annihilate \(H\). They are independent
+by Vandermonde. The cover is étale on this open set by the simple-root
+condition, equivalently one differentiates roots by implicit
+differentiation.
+
+For odd \(k\) these \(m\) directions already span the tangent space to
+the cone. For even \(k\) define the linear functional on variations
+\(v\) by
+
+\[ B(p,v)=\sum_{j=0}^m(-1)^j p^{(j)}(0)v^{(m-j)}(0). \]
+
+Then \(B(p,(s-a)^m)=m!p(a)\) by expansion. The \(m\) directions span its
+kernel. For distinct roots a,\(b\), \(V_a b=-(b-a)^m/p'(b)\), so
+
+\[ B(p,[V_a,V_b])=m!((a-b)^m-(b-a)^m)\ne0 \]
+
+since \(m\) is odd. The bracket annihilates \(H\) too. In order four
+this is \(12(a-b)^3\). Thus all tangent derivatives vanish in each
+block. The radial vector obtained by varying every block by the same scalar lies in the tangent space because all cone equations are homogeneous. The derivative of $H((1+s)x)=(1+s)^{\deg H}H(x)$ at zero is $(\deg H)H(x)$. This cannot vanish generically since $H$ is nonzero of positive degree and the characteristic is zero.
+
+\section{Relative dimension one}\label{relative-dimension-one}
+
+Let \(K\) be any algebraically closed differential field of
+characteristic zero and \(0\ne P\in K\). Let \(k\) be positive and even.
+No solution of \(xD^kx=P\) in a differential field extension has
+
+\[\operatorname{trdeg}_K K(x,Dx,\ldots,D^{k-1}x)=1.\]
+
+Indeed this field is differential by the equation. If \(x\) is algebraic
+it belongs to \(K\) and so do all its derivatives. Otherwise take a
+place over \(x=0\) on the smooth complete curve of this function field.
+In the completed field \(K((t))\) write \(a=v(x)>0\). The derivation on
+the function field agrees with coefficientwise differentiation plus
+\((Dt)\partial_t\) by uniqueness of extension over the finite separable
+extension of \(K(t)\), with \(t\) a uniformizer chosen in the function
+field.
+
+If \(v(Dt)\ge1\) (including Dt zero), \(D\) preserves the maximal ideal,
+impossible. Put \(\ell=1-v(Dt)>0\). For every nonzero \(g\) of nonzero
+valuation \(b\) one has
+
+\[v(Dg)=b-\ell.\]
+
+The term from differentiating the leading power has nonzero coefficient
+and strictly lower order than coefficientwise differentiation. For
+valuation zero one has instead \(v(Dg)>-\ell\). None of the derivatives
+through order \(k\) vanish identically.
+
+If no intermediate valuation is zero then \(-a=a-k\ell\), forcing
+\(a=(k/2)\ell\). This gives zero valuation at step \(k\)/2, a
+contradiction. If some intermediate valuation is zero, the first such
+step shows \(\ell\mid a\). Take the last such step \(j\) before \(k\).
+The next valuation must be negative, since a positive value would have
+to decrease in steps of \(\ell\) to the negative multiple \(-a\),
+passing through zero. Indeed, $\ell\mid a$ in this branch, so the positive starting value would be a multiple of $\ell$ too. But a negative value strictly above $-\ell$ is not
+divisible by \(\ell\), so subsequent steps cannot reach \(-a\)
+either.
+
+For odd \(k\) the first alternative allows half-integral \(a/\ell\). For
+example over the algebraic closure of \(\mathbb C(z)\) with ordinary
+derivation, let \(w\) be a transcendental differential constant and
+\(x=(z+w)^{k/2}\). Then \(xD^kx\) is a nonzero constant for odd \(k\),
+and the jet field has relative dimension one. This is a
+differential-field example only.
+
+\section{Algebraic descent at even
+orders}\label{algebraic-descent-at-even-orders}
+
+Use the even-order setting of Section 2, \(k\) \(\ge\) 4. Let \(b\)
+\(\ge\) 1 full blocks be algebraically independent over \(K\). Write
+their coordinates \(x_{ij}\) for \(0\le j<k\), positions \(x_i=x_{i0}\),
+and
+
+\[R=K[x_{ij},x_i^{-1}],\qquad F=\operatorname{Frac} R.\]
+
+If \(uD^ku=P\) with \(u\) algebraic over \(F\) then either \(u\in K\) or
+\(u=\pm x_i\) for some \(i\).
+
+\subsection{Divisorial calculation}\label{divisorial-calculation}
+
+Take the finite Galois closure \(L\) of \(F(u)\) over \(F\).
+Derivations extend uniquely and commute with the Galois group. Fix any
+height-one prime of \(R\), local parameter \(t\) and an extension of its
+valuation to \(L\) normalized with \(v(t)=e\). The derivation is regular
+on \(R\) and its localizations. By the hypersurface lemma Dt is a unit
+at the prime, since otherwise the prime is invariant.
+
+Here is the local calculation in detail. Choose lifts in the base DVR of
+a transcendence basis of its residue field over \(K\). The rational
+field \(M\) they generate over \(K\) has trivial valuation and \(D\)
+maps \(M\) into the base DVR. The residue field upstairs is finite
+separable over the reduction of \(M\). In the completed upstairs DVR,
+lift a primitive residue generator by Hensel's lemma
+applied to its polynomial over \(M\). The resulting coefficient field
+\(C\) maps isomorphically to the residue field and DC is integral by
+implicit differentiation (the polynomial derivative is a unit). With
+uniformizer \(s\) the completion is \(C((s))\). To avoid assuming
+continuity of \(D\), first differentiate series with \(s\) held fixed,
+mapping coefficients to their actual derivatives in the completion. This
+defines a derivation \(E\) preserving the valuation filtration. Now put
+
+\[\widetilde D=E+\frac{Dt-Et}{\partial_s t}\partial_s.\]
+
+This agrees with \(D\) on \(M(t)\), hence on \(L\) by separability
+since \(L\) is algebraic over \(M(t)\). The fraction has valuation
+\(1-e\). Therefore \(v(Dg)=v(g)-e\) if \(v(g)\ne0\), and \(v(Dg)>-e\)
+for units.
+
+Every conjugate \(w\) of \(u\) is a unit. A pole would give
+\(v(wD^kw)=2v(w)-ke<0\). A zero is excluded by the calculation in
+Section 4 with step \(e\), which uses only these two valuation rules and
+\(v(P)=0\). All derivatives through order \(k\) are integral since a
+negative valuation once attained would keep decreasing and \(D^kw=P/w\)
+is a unit.
+
+If a nonidentity inertia element moves \(w\) to another conjugate \(h\),
+then \(g=w-h\) has positive valuation and
+
+\[D^kg=-P g/(wh).\]
+
+For every \(j\) below \(k\) the difference \(D^jg\) is integral and has
+zero residue by inertia. None can vanish identically by the displayed
+equation. Thus \(v(D^kg)=v(g)-ke\), contradicting the equation. Inertia
+fixes all conjugates, which generate \(L\), so is trivial. In residue
+characteristic zero this gives unramifiedness at every height-one point.
+
+\subsection{Passing to powers}\label{passing-to-powers}
+
+The normalization of Spec \(R\) in \(L\) is finite (\(R\) is of finite
+type over a field), normal and generically étale. Over a height-one base
+DVR it is torsion-free and finite, hence flat, and the preceding
+calculation gives étaleness there. Purity of the branch locus gives a
+finite étale cover everywhere {[}1{]}.
+
+As an abstract field \(K\) is isomorphic to the complex numbers. It is
+algebraically closed of characteristic zero and transcendence degree
+continuum over the rationals, since it contains the complex constants
+and is algebraic over a countably generated extension of them. Transport
+only the variety and cover by such an isomorphism. The space is a
+product of \(b\) punctured lines and affine space. Its topological
+fundamental group is \(\mathbb Z^b\). Every finite-index subgroup
+contains \(N\mathbb Z^b\) for some \(N\), so the cover is dominated by
+the map \(x_i=t_i^N\) fixing other coordinates. The Riemann existence
+equivalence {[}2{]} makes this domination algebraic. Transport back and
+extend \(D\) uniquely on the power field.
+
+Both \(u\) and its inverse are integral over \(R\) by the height-one
+unit calculation and normality of the normalization (height-one primes
+contract to height-one primes by going down and incomparability). Their
+images are therefore units in the integrally closed power ring
+\(K[t_i^{\pm1},x_{ij}:j>0]\). Its units give
+
+\[u=c\prod_i x_i^{r_i},\quad c\in K^\times,\quad r_i\in\mathbb Q,\]
+
+with fractional powers interpreted in that ring.
+
+\subsection{Comparing coefficients}\label{comparing-coefficients}
+
+In \(D^ku/u=P/u^2\) the right side is free of all positive-order jet
+variables. The coefficient of \(x_{i1}^k\) on the left is
+\((r_i)_{\underline k}/x_i^k\) by the product rule. No term involving a
+kth derivative contributes since \(D^kx_i=P/x_i\). Thus every exponent
+belongs to \(\{0,\ldots,k-1\}\). If their sum is at least \(k\),
+distribute \(k\) first derivatives among the factors without exceeding
+those exponents. The corresponding pure velocity monomial has nonzero
+coefficient by the multinomial formula. Even when the sum is smaller,
+two distinct positive exponents give a nonzero coefficient
+\(k r_i r_j/(x_i x_j)\) of \(x_{i,k-1}x_{j1}\), and an exponent \(\ge\)
+2 gives \(k r_i(r_i-1)/x_i^2\) of \(x_{i,k-1}x_{i1}\). These monomials
+use the whole derivative budget. Hence either \(u\) is in \(K\) or
+\(u=c x_i\). The coefficient of \(x_{i,k-1}\) in \(uD^ku\) forces
+\(Dc=0\), then \(c^2=1\).
+
+\subsection{Application}\label{application}
+
+For even \(k\) the chosen \(K\) is algebraic over the differential field
+generated by \(P\) and complex constants, whose elements are
+\(T\)-periodic. A translate algebraic over that field gives infinitely
+many shifts solving one polynomial over the periodic field. Two
+coincide, contrary to the assumed absence of a period in the positive
+integer multiples of \(T\). This also handles a dependent singleton of
+dimension zero. Signed equality likewise gives a period after doubling.
+
+\section{Scaling jets of arbitrary
+dimension}\label{scaling-jets-of-arbitrary-dimension}
+
+We work over an algebraically closed differential field \(K\) of
+characteristic zero, with derivation \(\delta\) and \(0\ne P\in K\). Let
+\(k\ge4\), \(m=k-1\) and
+
+\[Dx_i=x_{i+1}\quad(0\le i<m),\qquad Dx_m=P/x_0.\]
+
+When \(k\) is odd assume also \(Q(x)=S\in K\) as in Section 3, with
+\(\delta S=P\). In particular \(S\ne0\).
+
+\textbf{Proposition.} The field generated by the coordinates cannot have
+transcendence degree \(d\) with \(2\le d\le k-2\).
+
+In this section \(d\) denotes transcendence degree, not the block length of Section 2. We use algebraic closures only for algebraic operations and extension of derivations. In particular no topology on the differential field is assumed.
+
+\subsection{Bounded scaled graphs}\label{bounded-scaled-graphs}
+
+Use a constant parameter \(\lambda\), weights \(a,h\) and coordinates
+\(X_j=\lambda^{jh-a}x_j\). In time \(\lambda^h D\) we have
+
+\[\dot X_j=X_{j+1}\ (j<m),\qquad
+\dot X_m=\lambda^q P/X_0,\qquad q=kh-2a,\qquad
+\dot c=\lambda^h\delta c\ (c\in K).\]
+
+First suppose \(h,q>0\) are rational and all scaled coordinates have
+nonnegative order on a Puiseux branch with generic residue of dimension
+\(d\). More precisely, some \(d\) scaled coordinates are independent
+variables \(B\) and the remaining coordinates are Puiseux series over
+the algebraic closure of \(K(B)\). Require their residues together with
+\(B\) to give a polynomial
+
+\[p(t)=\sum_{j=0}^m \overline X_j t^j/j!\]
+
+which is nonconstant and satisfies \(p(0)\ne0\). We show that \(d=2\)
+and \(p\) has a single root of multiplicity \(\lceil k/2\rceil\).
+
+\paragraph{Compatibility of derivations.}
+Clear denominators by writing $\lambda=\epsilon^N$ for a common positive integer $N$, chosen so every series in the finite jet is an ordinary power series in $\epsilon$. Write $H_0=Nh$ and $Q_0=Nq$; both are positive integers. Let $C$ be an algebraic closure of $K(B)$. Write $I$ for the indices of the independent coordinates. The embedding fixes $B$ as coefficient variables, and its parameter is constant for the scaled derivation. On $C((\epsilon))$ define
+\[
+  \mathcal D=\epsilon^{H_0}\delta+
+       \sum_{j\in I}V_j\partial_{B_j},\qquad
+  V_j=\begin{cases}
+     X_{j+1}&j<m,\\
+     \epsilon^{Q_0}P/X_0&j=m .
+  \end{cases}
+\]
+Here $\delta$ fixes $B$ and $\partial_{B_j}$ kills $K$. Extend each coefficient derivation separately to $C$ by separability and apply it coefficientwise with $\epsilon$ fixed. The $V_j$ are already specified series. This definition has no implicit dependence on the unknown values of $\mathcal D X_i$. All $V_j$ are integral, so $\mathcal D$ preserves each power of $\epsilon$.
+
+We justify agreement with the original scaled derivation even though $K(B)$ need not be stable under either map. Let $\iota$ be the embedding of the scaled jet field $A$ into the series field and put
+\[
+ \Delta(x)=\mathcal D(\iota x)-\iota(\lambda^h D x).
+\]
+This is a derivation along $\iota$, with values in the larger field. It kills $K$, the parameter, and $B$ by construction, hence their rational function field $M$. For $x$ algebraic over $M$ with minimal polynomial $g$, applying $\Delta$ to $g(x)=0$ gives $\iota(g'(x))\Delta(x)=0$. Separability makes the first factor nonzero. This is the only uniqueness assertion needed. It never requires a derivation $M\to M$.
+
+\paragraph{Residue lemma (inverse translation).}
+Let $N_0$ be the shift matrix acting on a column by $(N_0v)_j=v_{j+1}$ with last coordinate zero, and let $e_m$ be the last unit vector. Set $T(t)=\exp(tN_0)$, a polynomial matrix with inverse $T(-t)$. Write $b=\overline X$ and let $V$ be the locus of $b$ over $K$. Under the bounded-branch assumptions above, the tangent space $T_b V$ contains the Taylor jet at zero of
+\[
+ R_r(s)=\operatorname{Res}_{t=r}
+           \frac{(s-t)^m}{m!\,p(t)}\,dt
+ \qquad\text{for every root }r\text{ of }p.
+\]
+We give the proof entirely over fields of characteristic zero.
+
+\emph{Step 1. Free translation and the first forced coefficient.}
+Let $\Phi_t=\sum_{i\ge0}t^i\mathcal D^i/i!$ be the formal Taylor homomorphism, $Y=\Phi_t(X)$ and $Z=T(-t)Y$. Regard $t$ as an independent time variable. Coefficient extraction in $\epsilon$ commutes with the formal operations below because $\mathcal D$ preserves the filtration. Reduction gives $Y_0=T(t)b$, where throughout this proof subscripts on vector letters denote $\epsilon$-coefficients. The first entry of $Y_0$ is $p(t)$ and is a unit at time zero. By differentiation,
+\[
+ \partial_t Z=\epsilon^{Q_0}\,T(-t)e_m\,
+           \frac{\Phi_t(P)}{\Phi_t(X_0)},\qquad
+ Z_i=X^{[i]}\ (i<Q_0),\qquad
+ \partial_t Z_{Q_0}=T(-t)e_m\,P/p(t),
+\]
+where $X^{[i]}=[\epsilon^i]X$. The $X_0$ inside $\Phi_t$ denotes the position. Thus the coefficients of $Y$ below $Q_0$ are polynomial in time.
+
+\emph{Step 2. Transport of a positive-order expression.}
+For any $A\in C$, the coefficients $[\epsilon^i]\Phi_t(A)$ for $0\le i<Q_0$ are algebraic over $C(t)$. Indeed choose a polynomial $G(B,U)$ over $K$ with $G(B,A)=0$ and $G_U(B,A)\ne0$, by separability and clearing denominators. Transport the equality. The coefficients from $K$ have expansion $\sum_{\ell\ge0}\epsilon^{\ell H_0}t^\ell\delta^\ell(c)/\ell!$, and $\Phi_t(B)$ consists of selected entries of $Y$. Modulo $\epsilon$, the equation for $A_0(t)=[\epsilon^0]\Phi_t(A)$ is polynomial over $C(t)$, with separant having nonzero constant term $G_U(B,A)$ at $t=0$. At each order $0<i<Q_0$, the only occurrence of the new coefficient is linear, multiplied by this same separant. All remaining terms involve previous coefficients and polynomial time data. This proves the assertion by induction. Consequently, if $U\in\epsilon C[[\epsilon]]$, then $[\epsilon^{Q_0}]\Phi_t(U)$ is algebraic over $C(t)$, since each summand uses a transport order strictly below $Q_0$.
+
+\emph{Step 3. The conormal is constant in time.}
+Fix any polynomial $H$ over $K$ vanishing on $b$. Reduction of $\mathcal D$ kills $K$, and therefore $H(T(t)b)=0$ by applying the reduced Taylor homomorphism. Write the finite polynomial identity in a fresh vector $W$
+\[
+ H(T(-t)W)=\sum_{\ell}t^\ell H_\ell(W).
+\]
+Each $H_\ell(b)=0$, so $H_\ell(X)$ has positive order. Step 2 applied separately to these expressions makes the order-$Q_0$ coefficient of
+\[
+ \sum_\ell t^\ell\Phi_t(H_\ell(X))
+       =(\Phi_t H)(Z)
+\]
+algebraic over $C(t)$. Here $\Phi_t H$ means transport of coefficients only. The equality uses that $T(-t)$ has rational numerical coefficients and $t$ is external to $\Phi_t$. On the right every lower coefficient of $Z$ is constant in time. The coefficient at $Q_0$ is thus
+\[
+                   dH_b(Z_{Q_0})+B_H(t),\qquad B_H(t)\in C[t].
+\]
+Indeed a factor of order $Q_0$ in a monomial forces every other factor, including its scalar coefficient, to be of order zero. Two such factors cannot occur since $Q_0>0$. Hence $G_H=dH_b(Z_{Q_0})$ is algebraic over $C(t)$, and
+\[
+                G_H'=P\,dH_b(T(-t)e_m)/p(t)\in C(t).
+\]
+
+\emph{Step 4. Descent of a primitive.}
+If an algebraic germ $G$ has derivative $f\in C(t)$, differentiate its monic minimal equation $A(G)=0$ of degree $n$. The polynomial $\partial_t A+f\partial_U A$ vanishes at $G$ and has degree below $n$, hence is zero. Its coefficient at degree $n-1$ gives $a_{n-1}'+nf=0$. Thus $f$ is the derivative of the rational function $-a_{n-1}/n$. A rational derivative has zero residue at every finite point, since differentiating a Laurent series gives zero coefficient at power $-1$. Applied to $G_H$ this yields
+\[
+ dH_b\left(\operatorname{Res}_{t=r} T(-t)e_m\,dt/p(t)\right)=0
+\]
+because $P\ne0$. Entry $j$ of $T(-t)e_m$ is $(-t)^{m-j}/(m-j)!$, exactly the $j$th derivative at $s=0$ of $(s-t)^m/m!$. This proves tangency for every relation, without a choice of logarithm or an embedding into the complex numbers.
+
+\paragraph{Worked example at order four.}
+Here $m=3$ and $Q_0=N(4h-2a)$. Put $v=Y_{Q_0}$. Its four entries satisfy $v_0'=v_1$, $v_1'=v_2$, $v_2'=v_3$, $v_3'=P/p$. The transformed vector is
+\[
+ Z_{Q_0}=\begin{pmatrix}
+ v_0-tv_1+t^2v_2/2-t^3v_3/6\\
+ v_1-tv_2+t^2v_3/2\\ v_2-tv_3\\ v_3
+ \end{pmatrix},\qquad
+ Z_{Q_0}'=\frac{P}{p(t)}\begin{pmatrix}-t^3/6\\t^2/2\\-t\\1\end{pmatrix}.
+\]
+Take $p(s)=A(s-r)^2$ with $Ar\ne0$. The residue vector after removing $P$ is
+$(-r^2/2,r,-1,0)/A$, the jet of $-(s-r)^2/(2A)$. At
+$b=(Ar^2,-2Ar,2A,0)$ the two relations $H_1=W_3$ and $H_2=2W_0W_2-W_1^2$ have independent gradients. Pairing the second gradient $(4A,4Ar,2Ar^2,0)$ with the residue gives $-2r^2+4r^2-2r^2=0$. More explicitly, $G_{H_2}'=P(-2t^3/3+2rt^2-2r^2t)/(t-r)^2$. Its numerator has zero derivative at $r$, as required. A simple root instead gives the cubic $(s-r)^3/(6p'(r))$, and a pure triple root gives $(s-r)/(2A)$. The latter cannot lie in the tangent space of the pure triple-root family, whose vectors vanish to order at least two at $r$.
+
+
+\subsection{Counting roots}\label{counting-roots}
+
+Let \(D_0=\deg p\) and write \(p=A\prod_r(t-r)^{a_r}\). A tangent vector
+has degree at most \(D_0\) and vanishes at every \(r\) to order at least
+\(a_r-1\), by differentiating the factorization in the algebraic
+closure. At its own root \(R_r\) has order exactly \(m-a_r+1=k-a_r\): in
+the residue expansion the lowest power comes from differentiating the
+numerator \(a_r-1\) times, with nonzero multiplier. In particular
+\(R_r\) is nonzero and the polynomial left after removing this power has
+degree at most \(a_r-1\).
+
+If there is a simple root, its residue is a nonzero multiple of
+\((t-r)^m\). Hence \(D_0=m\) and no other root can be multiple. The
+\(m\) distinct powers are independent by Vandermonde, contrary to
+\(d\le m-1\).
+
+If there are at least three roots, all multiple, take a root of least
+multiplicity \(a_r\). The remaining factor of degree at most \(a_r-1\)
+must vanish at two others to total order at least \(2(a_r-1)\),
+impossible. With exactly two multiple roots \(r,s\) of orders
+\(a_r,a_s\), evaluate \(R_r(s)\). Up to a nonzero constant this is the
+coefficient of \((v-r)^{a_r-1}\) in \((v-s)^{m-a_s}\), which is nonzero
+since \(m\ge a_r+a_s\). This contradicts tangency at \(s\).
+
+Consequently \(p=A(t-r)^l\) and \(d\le2\). Tangency at the root and the
+degree bound give \(l-1\le k-l\le l\), so \(l=\lceil k/2\rceil\). For
+the stated range \(d=2\).
+
+\subsection{Why a generic bounded branch
+exists}\label{why-a-generic-bounded-branch-exists}
+
+The original coordinates \(x_0,x_1\) are independent for \(d\ge2\).
+Otherwise implicit differentiation would keep all derivatives in a field
+of transcendence degree at most one. Choose a transcendence basis
+including them. Hold \(x_0\) and the other basis elements except \(x_1\)
+generic, and put \(x_1=\tau^{-1}\). Extend to a Puiseux branch in
+\(\tau\). The positive rational number
+
+\[H=\max_{1\le j\le m}(-v_\tau(x_j)/j)\]
+
+ensures that \(\tau^{jH}x_j\) are bounded, with some positive-index
+residue nonzero. This arc alone need not have residue dimension \(d\).
+
+Let $V$ be the irreducible affine locus of the original jet over $K$. Write $H=A/N$ with positive integers $A,N$. Use a new parameter $\rho$ with $\lambda=\rho^N$ and let $\mathcal V$ be the closure, in $\mathbb A^1\times\mathbb A^{m+1}$, of
+\[
+  (\rho,x)\longmapsto(\rho,(\rho^{jA}x_j)_{j=0}^m)
+       \quad(\rho\ne0,\ x\in V).
+\]
+It is integral of dimension $d+1$, since away from zero the inverse divides by the same powers. In the arc above take $\rho=\tau^{1/N}$. All equations of the closure vanish along the arc and thus after reduction. This supplies a point, possibly over a larger residue field, of the open part of the zero fiber where $X_0$ and some positive-index coordinate are nonzero. Choose an irreducible component $W$ meeting that open set. Its prime is minimal over the nonzero principal ideal $(\rho)$, of height exactly one by the principal ideal theorem and integrality. The dimension formula for affine domains gives $\dim W=d$.
+
+Choose $d$ coordinate functions $B$ whose reductions on $W$ are algebraically independent. The parameter is \emph{zero on the fiber}. The independence of $\rho,B$ holds on the total space. Indeed a nonzero polynomial relation there could be divided by the largest common power of $\rho$ because the coordinate ring is a domain. Reduction on $W$ would then give a nonzero relation among the chosen reductions. Equivalently, every nonzero polynomial in $B$ is a unit at the generic point of $W$, so $K(B)$ embeds in the local ring and injects into its residue field.
+
+Normalize $\mathcal V$. This normalization is finite since the original domain is of finite type over a field. A component above $W$ that dominates it has dimension $d$ by finiteness, hence codimension one. Its local ring is a DVR with fraction field finite over $K(B)(\rho)$, and residue field finite over $K(B)$. The valuation is trivial on $K(B)$ and positive on $\rho$. For an explicit series realization, complete this DVR and lift a primitive generator of the finite separable residue extension by Hensel's lemma, using its polynomial over the embedded $K(B)$. This gives a coefficient field $C_0$ containing $K(B)$ and mapping isomorphically to the residue field. For a uniformizer $\pi$, successive subtraction of lifted residues gives the complete ring $C_0[[\pi]]$.
+
+Write $\rho=\pi^e U$ with $U$ a unit. Over $C=\overline{K(B)}$, lift an $e$th root of the constant coefficient of $U$ to an $e$th root of $U$ by Hensel's lemma. The parameter $\epsilon=\pi U^{1/e}$ has invertible linear coefficient in $\pi$, so the formal inverse function theorem gives $C[[\pi]]=C[[\epsilon]]$ and $\lambda=\epsilon^{eN}$. The functions $B$ are constant series. All scaled coordinates are integral because they are regular on the total space. Their reductions have transcendence degree exactly $d$ and satisfy the two nonvanishing conditions at the generic point of $W$.
+
+This construction uses ordinary field embeddings up to this point. Now define the series derivation of Section 6.1 with the new common denominator $eN$, $a=0$ and $h=H$. Its restriction agrees with the scaled derivation by the defect calculation there, applied over $K(B)(\rho)$. Thus no stability assumption on the normalization under the original unscaled derivation, or on $K(B)$ under the scaled one, is needed.
+
+
+\subsection{Varying the weights on a
+surface}\label{varying-the-weights-on-a-surface}
+
+We now know \(d=2\). Use \(X_0,X_1\) as independent variables. At
+weights \((a,h)=(0,1)\) every branch is bounded: we verify this directly
+without using the generic point of the preceding component.
+
+Expand all \(x_j\) in \(y=x_1\) at infinity over the algebraic closure
+of \(K(x_0)\). If the leading degree of \(x_2\) is \(b>2\), then in
+\(D=\delta+y\partial_{x_0}+x_2\partial_y\) the last term strictly
+dominates on every series of nonzero leading degree. From \(x_2\) onward
+the degrees increase by \(b-1\) at every differentiation, contradicting
+\(Dx_m=P/x_0\). Thus the degree of \(x_2\) is at most two and induction
+gives degree at most \(j\) for \(x_j\). This argument covers every
+conjugate.
+
+Define constants \(c_j=(l)_{\underline j}/l^j\) with falling factorial
+zero for \(j>l\). The pure power conclusion gives positive order to
+every nonzero
+
+\[F_j=x_j x_0^{j-1}/x_1^j-c_j,\qquad 2\le j\le m\]
+
+on every branch at \((0,1)\). Fix \(h=1\) and increase \(a\) from zero
+to \(k/2\). For each \(F_j\) the minimum order over all conjugates is
+continuous and piecewise linear in \(a\). Indeed for its monic minimal
+polynomial of degree \(n\) over \(K(x_0,x_1)\) the minimum is
+\(\min_{i<n}v(b_i)/(n-i)\) for coefficients \(b_i\) at powers \(i\),
+ignoring zeros. This follows by elementary symmetric functions, taking
+the product of all minimal-order roots for equality. Rational
+coefficients have orders given by differences of minima of integer
+affine functions because \(X_0,X_1\) are independent. Every embedding of
+one coordinate extends to the joint field.
+
+Omit identically zero $F_j$ and take the minimum $\mu$ over all remaining indices of the preceding conjugate minima. If there are none, boundedness is immediate. Otherwise $\mu(0)>0$. If $\mu$ reaches zero before $k/2$, its first zero $a_*$ is rational by the finite rational affine description. At $a_*$ every index on every joint branch has order at least zero, and at least one branch realizes zero for some index. Because $X_0,X_1$ are independent coefficient variables,
+\[
+ X_j=(F_j+c_j)X_1^j/X_0^{j-1}
+\]
+is integral simultaneously for all $j$ on that branch. The residue polynomial is nonconstant since $X_1\ne0$. Now $q>0$ and Sections 6.1--6.2 force all $F_j$ to have positive order there, a contradiction. Continuity gives $\mu(k/2)\ge0$, so all scaled coordinates remain bounded at the endpoint.
+
+If \(k\) is odd,
+\(Q(x)=\lambda^{2a-m}Q(X)=\lambda Q(X)\) then contradicts \(S\ne0\).
+
+\subsection{The even critical curve}\label{the-even-critical-curve}
+
+Continue the scaling argument with \(k=2l\). Put \(t=x_0^{1/l}\),
+\(u_j=t^{j-l}x_j\), \(u=u_1\), \(u_k=P\). The boundedness at the
+critical weights says that \(u_j\) have nonnegative order in \(t\) over
+the algebraic closure of \(K(u)\): put \(t=\lambda X_0^{1/l}\),
+\(u=X_1 X_0^{(1-l)/l}\). Every branch in \(t\) extends to such a branch
+in \(\lambda\) by scalar extension. We have
+
+\[L=tD,\quad Lt=tu/l,\quad Lu_j=u_{j+1}+(j/l-1)u u_j\quad(1\le j<k).\]
+
+By the series expression using \(t\) and \(u\), \(L\) preserves the
+filtration and induces a derivation killing \(K\) on the residue field.
+Retain the same letters for residues. Set
+
+\[E=\sum_{j=1}^{l-1}(-1)^{j-1}u_j u_{k-j}+(-1)^{l-1}u_l^2/2.\]
+
+The scaling terms cancel in each product and the shifted terms
+telescope, giving \(LE=Pu\). Thus \(E\) is nonconstant since \(u\) is
+transcendental over \(K\). In the one-variable algebraic function field
+write a prime for differentiation in \(E\). Then
+
+\[u_{j+1}=u\big(Pu_j'+(1-j/l)u_j\big),\qquad u_k=P.\tag{*}\]
+
+No conjugate of \(u\) can have a pole at finite \(E\). Indeed a leading
+power \(c(E-e)^b\) with \(b<0\) gives successive leading exponents
+\(jb-(j-1)\) by (*), since differentiation dominates and none of these
+numbers is zero. This contradicts the last constant.
+
+At infinity let \(u\sim cE^b\). If \(b\le0\) then all coordinates are
+bounded, contrary to the definition of \(E\). For \(b>0\), through index
+\(l\) the leading terms are \(C_j c^j E^{jb}\), where \(C_1=1\) and
+\(C_{j+1}=(1-j/l)C_j\) for \(j<l\). At index \(l+1\) the
+undifferentiated term disappears. Hence for \(j>l\) the exponents are at
+most \(jb-1\). Only the central square contributes at highest degree to
+\(E\). Consequently
+
+\[b=1/k,\qquad (-1)^{l-1}C_l^2 c^k/2=1.\]
+
+There is at most one expansion for each of the \(k\) choices of \(c\).
+To see this, expand the expression for \(E\) using (\emph{). The only
+term without derivatives is \(A u^k\), with \(A=(-1)^{l-1}C_l^2/2\).
+Every other monomial is a product of \(k\) factors, each a derivative of
+\(u\) of order zero or more, with total derivative order at least one.
+This follows by induction from (}) and the product rule. If two
+expansions first differ at exponent \(b'<1/k\), their undifferentiated
+terms differ at \((k-1)/k+b'\) with nonzero coefficient. Every other
+difference has exponent at most \((k-1)/k+b'-1\) by telescoping the
+products. This proves uniqueness.
+
+All conjugates satisfy the same \(E\) identity, since differentiation
+extends uniquely. Multiplication by any kth root of unity preserves that
+identity by homogeneity. Hence all conjugates have the same kth power by
+the uniqueness just proved at infinity. It follows that \(u^k\) is
+rational in \(E\), has no finite poles and is linear with nonzero slope.
+At its finite zero the leading exponent of \(u\) is \(1/k\). The
+recurrence (*) again forces exponents \(j/k-(j-1)\) through index \(k\):
+these are nonzero for every positive integer \(j\) when \(k\ge4\). At
+index \(k\) the exponent is \(2-k<0\), contradicting \(u_k=P\). This
+completes the proposed exclusion in dimensions two through \(k-2\).
+
+\section{Odd-order descent and
+assembly}\label{odd-order-descent-and-assembly}
+
+Let \(k\ge5\) be odd. For a solution \(w\) with \(Q(w)=S_w\in K\),
+\(\delta S_w=P\), the valuation argument of Section 4 still excludes
+dimension one. In the case where some intermediate valuation is zero the
+proof is unchanged. Otherwise the starting valuation is \(a=ke/2\) with
+\(e\) the positive valuation step. Every product in \(Q(w)\) has
+valuation \(2a-(k-1)e=e>0\), contradicting \(S_w\ne0\). Here the
+notation \(e\) denotes the step called \(\ell\) in Section 4.
+
+For an additional solution algebraic over independent blocks repeat
+Section 5 with the last coordinate of each base block eliminated by
+\(Q=S_i\). The base ring is again a Laurent polynomial ring in positions
+with polynomial variables for jets of orders 1 through \(k-2\). Its
+derivation is regular and Section 3 excludes invariant prime divisors.
+The same positive-valuation argument using \(S_w\) works upstairs, and
+poles are excluded as before. The inertia argument and power cover give
+\(w=c\prod x_i^{r_i}\) with \(c\in K^\times\).
+
+Evaluate \(Q(w)/w^2\) after setting all free positive-order jets to
+zero. This is a specialization after differentiation. Derivatives below
+order \(k-1\) then involve only derivatives of \(c\) and the original
+position monomial. For order \(k-1\) the additional terms come from the
+single highest derivative on a position, equal to \(S_i/x_i\). Thus
+
+\[\frac{S_w}{c^2}\prod x_i^{-2r_i}=\frac{Q(c)}{c^2}+\sum_i r_i S_i/x_i^2.\]
+
+The left side is nonzero and the right consists of distinct Laurent
+monomials on the power cover. Since every \(S_i\) is nonzero, either all
+exponents vanish or precisely one is 1 and the rest vanish. In the
+latter case \(w=c x_i\). In the product equation the coefficient of the
+jet of order \(k-2\) after eliminating the last derivative is
+
+\[k c c' x_{i1}+\binom{k}{2}c c'' x_i.\]
+
+Indeed the term of \(Q\) containing this jet apart from the eliminated
+derivative is \(-x_{i1}x_{i,k-2}\). The free variables are independent,
+so \(c'=0\) and \(c^2=1\).
+
+Finally take a minimal dependent family from Section 2. Over the
+algebraic closure of the differential field of the preceding independent
+blocks the last block has dimension below the full block size. Deficit
+one is excluded by Section 3 applied to the entire family over the
+original coefficient field. Dimensions at least two that remain are
+excluded by Section 6, and dimension one by the curve argument. In
+dimension zero the descent just proved or Section 5 gives a signed
+repeat or a position algebraic over the original coefficient field.
+
+There is a qualification in odd order. The primitive \(S\) used in
+Section 2 need not be periodic. If the drift vanishes the original
+coefficient field is algebraic over a periodic field and the usual
+finite-orbit argument applies. With nonzero drift one still has to
+exclude a position algebraic over the field generated by \(S\) and the
+periodic data. The following separate argument is needed for that case.
+
+More explicitly, when there are \(b\) blocks of length \(d_0\), the first \(b-1\) contribute exactly \((b-1)d_0\) to the transcendence degree. Their jet field is differential because the last derivative is either prescribed by the product or recovered using \(Q\). Passing to its algebraic closure does not change the remaining transcendence degree. If \(b=1\), the degree-zero alternative goes directly to the coefficient-field argument and needs no power cover of a product of blocks.
+
+\subsection{A primitive with nonzero
+drift}\label{a-primitive-with-nonzero-drift}
+
+Let \(F\) be the differential field generated by \(P\) and the complex
+constants, and \(B\) its algebraic closure inside the chosen ambient
+algebraically closed differential field. Work in the nonzero-drift case
+and put \(s=Q(w)\) for the translate under consideration. Then \(Ds=P\)
+and translation by \(T\) adds a nonzero constant to \(s\). The infinitely
+many distinct translates of \(s\) show that it is transcendental over
+\(F\) and hence over \(B\). Moreover \(P\) has no primitive in \(B\).
+Indeed if one existed, taking its field trace divided by the degree over
+\(F\) would give a primitive in \(F\) (the derivation commutes with the
+embeddings). This would differ from \(s\) by a constant as a meromorphic
+function, contradicting nonzero drift.
+
+Suppose \(w\) is algebraic over \(B(s)\). Apply the divisorial argument
+of Section 5 over the ring \(B[s,s^{-1}]\). Each prime \(s-b\) with
+\(b\in B^\times\) is transverse since \(P-Db\ne0\). At each such prime
+the value \(Q(w)=s\) is a unit. Thus the same odd valuation and inertia
+arguments apply, including to all conjugates. The power-cover conclusion
+yields \(w=c s^r\) for some nonzero \(c\in B\) and rational \(r\). If
+\(r=0\), then \(s=Q(c)\in B\), impossible.
+
+Write \(r=M/N\) with \(N>0\). The meromorphic function \(c^N=w^N/s^M\)
+is algebraic over \(F\) and therefore periodic with period a positive
+multiple of \(T\). In the Puiseux variable \(s\), expand \(wD^kw=P\). Its
+possible exponents are \(2r-j\) for integers \(0\le j\le k\). The term
+with \(j=k\) has coefficient \(c^2(r)_{\underline k}P^k\). For negative
+\(r\) the entire expression has only negative powers. For a positive
+integral \(r\) the product, taken in the polynomial ring in \(s\), is
+divisible by \(s\). Both cases are impossible. Otherwise the bottom
+coefficient is nonzero, forcing \(2r=k\).
+
+The coefficient at exponent \(k\) now forces \(D^k c=0\). To justify the
+constant-field step, the field generated by meromorphic functions and
+their algebraic elements has no new constants: differentiating the monic
+minimal polynomial of an algebraic constant makes all its coefficients
+constant by minimality, and the complex numbers are algebraically
+closed. Hence \(c\) is a polynomial in the plane coordinate by
+successive integration. Periodicity of \(c^N\) makes \(c\) constant.
+Thus \(w^2=c^2 s^k\). Substituting this identity into the product
+equation as above, the coefficient at exponent \(k-1\) is
+\(c^2 r D^{k-1}P\), so \(P\) is a periodic polynomial and therefore
+constant. Then \(s\) is affine with one simple zero. The entire square
+\(w^2\) cannot have the odd order \(k\) there.
+
+This removes the last alternative in odd order, completing the proposed
+argument for every \(k\ge4\). The proof does not use a growth
+restriction. It remains a research draft pending independent review.
+
+
+\section*{Supporting checks and limitations}
+This draft concerns $f f^{(k)}$ only, with exponent one on the undifferentiated factor. It does not treat the family $f^n f^{(k)}$ for general $n$. The odd-order sections are required for the proposed result for every $k\ge4$. For an order-four reading, omit the odd first integrals and the odd descent, retaining the even part of the assembly.
+
+The Lean files check individual implications. In Section 6.1 these include inverse jet differentiation, agreement of derivations along a separable embedding, descent of an algebraic primitive, and a conditional conormal criterion. The last criterion requires the algebraicity of the transported normal component and the Laurent coefficient rule as inputs. The generic component, its series embedding, the analytic estimates and the complete theorem have not been formalized. The declarations were audited separately from the lower-order projects.
+
+For a finite adversarial test take $P=1$ over the complex numbers. An invariant irreducible polynomial $F$ away from $x_0=0$ can be taken prime to $x_0$. As in Section 3, $DF=cF$ with constant $c$. The leading homogeneous part is then an eigenvector of the locally nilpotent free translation derivation, forcing $c=0$. The script \texttt{check\_section6.py} computes the matrix of $x_0D$ on all nonconstant monomials of degree at most eight. It has full column rank modulo $1000003$ (494 columns for $k=4$, 1286 for $k=5$), hence also in characteristic zero. This test concerns hypersurfaces only.
+
+For surfaces the same script tests $x''=A(x,x')/x$ with arbitrary complex coefficients and total degree of $A$ at most two. On such a graph write $D_A=y\partial_x+(A/x)\partial_y$. Clearing powers of $x$ in $xD_A^{k-2}(A/x)=1$ gives respectively 15 and 21 coefficient equations. Both ideals have reduced Gr\"obner basis $\{1\}$ over the rationals. This rules out only this graph class. It says nothing about algebraic multivalued graphs, larger degrees or nonconstant $P$. The order-four transport test also checks the first variation for all 69 nonconstant monomials of degree at most four. None of these computations certifies the proposed proof.
+
+
+\section*{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \href{https://stacks.math.columbia.edu/tag/0BMB}{Stacks Project, Lemma
+  58.21.4, purity of branch locus}.
+\item
+  \href{https://www.jmilne.org/math/CourseNotes/LEC.pdf}{J. S. Milne,
+  Lectures on Étale Cohomology, Theorem 21.3}.
+\item
+  D. H. Zhao, S. S. Yang, C. C. Yang and L. W. Liao,
+  \href{https://arxiv.org/abs/2611.23511}{Periodicity of Entire
+  Solutions of \(ff''=H^2\)}, arXiv:2611.23511 (2026).
+\end{enumerate}
+\end{document}
