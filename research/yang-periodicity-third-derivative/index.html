@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>On Yang’s Periodicity Conjecture for the Third Derivative | uberfap</title>
-<meta name="description" content="A preprint on the third-order case of Yang’s periodicity conjecture for transcendental entire functions. Lean coming soon.">
+<meta name="description" content="A preprint on the third-order case of Yang’s periodicity conjecture for transcendental entire functions. Lean 4 formalization and source archive.">
 <meta name="citation_title" content="On Yang’s Periodicity Conjecture for the Third Derivative">
 <meta name="citation_author" content="uberfap">
 <meta name="citation_publication_date" content="2026/12/18">
@@ -23,6 +23,7 @@
 <p class="muted">uberfap · <time datetime="2026-12-18">18 December 2026</time> · v0.1</p>
 <div class="actions">
 <a class="primary" href="/papers/yang-periodicity-third-derivative/yang-periodicity-third-derivative.pdf" type="application/pdf">Read the preprint (PDF)</a>
+<a class="secondary" href="/lean/yang-periodicity-third-derivative/yang-periodicity-third-derivative-lean.zip" type="application/zip" download>Download Lean project (ZIP)</a>
 <a class="secondary" href="/papers/yang-periodicity-third-derivative/yang-periodicity-third-derivative.bib" download>Download BibTeX</a>
 </div>
 <p class="muted small">Preprint, not peer-reviewed. The work was developed with substantial AI assistance.</p>
@@ -39,8 +40,21 @@
 </div>
 </section>
 <section aria-labelledby="formalization">
-<h2 id="formalization">Lean coming soon</h2>
-<p>The Lean 4 formalization is in progress. The third-order theorem is not yet Lean-verified. The <a href="/research/yang-periodicity/#formalization">separate second-derivative theorem</a> has a verified Lean project.</p>
+<h2 id="formalization">Lean 4 formalization</h2>
+<p>Lean verifies the unrestricted theorem as <code>Yang.yang_periodicity_k3_entire</code>, using Lean and mathlib 4.24.0. The order-three audit covers 1,141 declarations in 39 modules. The theorem depends only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>, with no <code>sorry</code> or custom axioms.</p>
+<div class="actions">
+<a class="primary" href="/lean/yang-periodicity-third-derivative/yang-periodicity-third-derivative-lean.zip" type="application/zip" download>Lean project (ZIP)</a>
+<a class="secondary" href="/lean/yang-periodicity-third-derivative/ThirdOrderPeriodicity.lean" type="text/plain">Main theorem source</a>
+<a class="text-link" href="/lean/yang-periodicity-third-derivative/AuditThirdOrder.lean" type="text/plain">Axiom audit</a>
+<a class="text-link" href="/lean/yang-periodicity-third-derivative/yang-periodicity-third-derivative-lean.zip.sha256" download>Archive checksum</a>
+</div>
+<details class="paper-citation"><summary>Reproduce the build and audit</summary>
+<pre><code>lake exe cache get
+lake --wfail build Yang
+lake env lean -DwarningAsError=true AuditThirdOrder.lean</code></pre>
+<p class="muted small">Run from the root of the extracted Lean project, using its pinned toolchain.</p>
+</details>
+<p>The final zero count is reduced: each distinct zero of the periodic product is counted once. The formalization proves the weighted Taylor interpolation, including the denominator clearing and cancellation at actual dense zeros. For the nonzero-drift base case it uses a logarithmic derivative and a norm at infinity in place of the manuscript’s two-point Riemann–Hurwitz argument. Lean checks the theorem, not a line-by-line transcription of the preprint. The <a href="/research/yang-periodicity/">second-derivative result</a> remains a separate project page.</p>
 </section>
 <section aria-labelledby="scope">
 <h2 id="scope">Scope</h2>
