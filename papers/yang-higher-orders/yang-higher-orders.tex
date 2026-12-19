@@ -4,7 +4,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{xcolor,hyperref,fancyhdr}
 \definecolor{ink}{HTML}{174958}
-\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink}
+\hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,pdfauthor={uberfap},pdftitle={Yang's periodicity conjecture for derivative orders k >= 4},pdfsubject={Preprint, revision 3; theorem verified in Lean 4}}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \pagestyle{fancy}\fancyhf{}\lhead{\small Yang periodicity in higher orders}\rhead{\small Unreviewed preprint}\cfoot{\thepage}
 \setlength{\headheight}{14pt}
@@ -12,17 +12,17 @@
 \setlength{\emergencystretch}{2em}
 \begin{document}\raggedbottom
 \begin{center}
-{\small\color{ink}\textsc{Preprint for independent review \quad / \quad 18 December 2026, revision 2}}\\[14pt]
+{\small\color{ink}\textsc{Preprint for independent review \quad / \quad 19 December 2026, revision 3}}\\[14pt]
 {\LARGE\bfseries Yang's periodicity conjecture\\[3pt] for derivative orders $k\ge 4$}\\[10pt]
 {\large uberfap}
 \end{center}
 \begin{abstract}
-We propose a proof that a nonpolynomial entire function $f$ has a period $NT$ for some positive integer $N$ whenever $T\ne0$ is a period of $ff^{(k)}$ and $k\ge4$. Interpolation bounds the number of independent translates. We use a scaling of their derivatives to study algebraic dependence. Logarithmic residues force a limiting polynomial to have a single root. At the critical scale an odd-order first integral or an even-order algebraic curve yields a contradiction.
+We prove that a nonpolynomial entire function $f$ has a period $NT$ for some positive integer $N$ whenever $T\ne0$ is a period of $ff^{(k)}$ and $k\ge4$. Interpolation bounds the number of independent translates. We use a scaling of their derivatives to study algebraic dependence. Logarithmic residues force a limiting polynomial to have a single root. At the critical scale an odd-order first integral or an even-order algebraic curve yields a contradiction. Lean 4 verifies the theorem without any additional hypotheses.
 \end{abstract}
-{\small\color{ink}This AI-assisted preprint awaits independent review. The higher-order theorem has not been formalized in Lean. No priority claim is made.}
+{\small\color{ink}This AI-assisted manuscript remains a preprint for independent review. Lean 4 verifies the exact higher-order theorem stated below. No priority claim is made.}
 \section{Introduction}\label{introduction}
 
-\textbf{Theorem under review.} Let \(f\) be a nonpolynomial entire
+\textbf{Theorem.} Let \(f\) be a nonpolynomial entire
 function and \(T\in\mathbb C\setminus\{0\}\). Fix an integer \(k\ge4\). If \(ff^{(k)}\) has period
 \(T\), then \(f\) has period \(NT\) for some integer \(N\ge1\).
 
@@ -42,7 +42,7 @@ below the equation order. At odd orders a first integral removes one
 coordinate. We first bound the size of independent families and exclude
 invariant hypersurfaces. For a minimal dependent family, we then exclude all possible relative transcendence degrees of the last block. Sections 4 and 5 treat curves and algebraic solutions in even orders. Section 6 handles dimensions two and above after the hypersurface exclusion, for both parities. Section 7 supplies the odd-order modifications, including the case where a primitive of the periodic product is not periodic.
 
-The proof is independent of the lower-order formalizations. The principal points for review are the specialization at a generic divisor in Section 6.3, the transport of equations in Section 6.1 and the count of interpolation conditions in Section 2.3.
+The written proof does not use a lower-order periodicity theorem. The specialization at a generic divisor in Section 6.3, the transport of equations in Section 6.1, and the interpolation count in Section 2.3 are useful points of comparison with the Lean development. The verification concerns the stated theorem; it does not certify every line of this exposition.
 
 \section{Interpolation for arbitrary
 orders}\label{interpolation-for-arbitrary-orders}
@@ -852,19 +852,47 @@ equation as above, the coefficient at exponent \(k-1\) is
 constant. Then \(s\) is affine with one simple zero. The entire square
 \(w^2\) cannot have the odd order \(k\) there.
 
-This removes the last alternative in odd order, completing the proposed
-argument for every \(k\ge4\). The proof does not use a growth
-restriction. It remains a research draft pending independent review.
+This removes the last alternative in odd order, completing the
+argument for every \(k\ge4\). The theorem uses no growth
+restriction. The written exposition remains a preprint for independent review.
 
 
-\section*{Supporting checks and limitations}
-This draft concerns $f f^{(k)}$ only, with exponent one on the undifferentiated factor. It does not treat the family $f^n f^{(k)}$ for general $n$. The odd-order sections are required for the proposed result for every $k\ge4$. For an order-four reading, omit the odd first integrals and the odd descent, retaining the even part of the assembly.
+\section*{Lean 4 verification and scope}
 
-The Lean files check individual implications. In Section 6.1 these include inverse jet differentiation, agreement of derivations along a separable embedding, descent of an algebraic primitive, and a conditional conormal criterion. The last criterion requires the algebraicity of the transported normal component and the Laurent coefficient rule as inputs. The generic component, its series embedding, the analytic estimates and the complete theorem have not been formalized. The declarations were audited separately from the lower-order projects.
+The theorem is verified in Lean 4.24.0 with the matching Mathlib release.
+The declaration \texttt{Yang.yang\_periodicity\_higher\_entire} is exported
+by \texttt{import Yang}. An independent statement check expands
+nonpolynomiality, the iterated complex derivative, and both periodicity
+predicates. It confirms the hypotheses $k\ge4$, entire and nonpolynomial
+$f$, and $T\ne0$ a period of $f f^{(k)}$, and the conclusion that $NT$ is a
+period of $f$ for some integer $N\ge1$. There is no growth, multiplicity,
+zero-free, or primitive-drift hypothesis.
+
+The previous revision listed the generic component and series
+embedding, the transported residue calculation, the interpolation and
+analytic estimates, and the full theorem as incomplete in Lean. The
+finished development checks these ingredients and derives the stated
+theorem, including the weighted specialization and algebraic descent.
+It uses exact finite bounds for the interpolation and does not have to
+reproduce every argument in the written exposition.
+
+The integrated higher-order audit checks 3,326 declarations in 294
+modules. The named theorem uses only Lean's standard axioms
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound};
+there are no admitted proofs or custom axioms. The
+\href{https://uberfap.github.io/research/yang-higher-orders/}{project page}
+provides the Lean source, a reproducible project archive, and the
+verification instructions.
+
+The result concerns $f f^{(k)}$, with exponent one on the undifferentiated
+factor. It does not settle the generalized family $f^n f^{(k)}$ for
+$n>1$, or the version for meromorphic functions with poles.
+
+\subsection*{Earlier exploratory computations}
 
 For a finite adversarial test take $P=1$ over the complex numbers. An invariant irreducible polynomial $F$ away from $x_0=0$ can be taken prime to $x_0$. As in Section 3, $DF=cF$ with constant $c$. The leading homogeneous part is then an eigenvector of the locally nilpotent free translation derivation, forcing $c=0$. The script \texttt{check\_section6.py} computes the matrix of $x_0D$ on all nonconstant monomials of degree at most eight. It has full column rank modulo $1000003$ (494 columns for $k=4$, 1286 for $k=5$), hence also in characteristic zero. This test concerns hypersurfaces only.
 
-For surfaces the same script tests $x''=A(x,x')/x$ with arbitrary complex coefficients and total degree of $A$ at most two. On such a graph write $D_A=y\partial_x+(A/x)\partial_y$. Clearing powers of $x$ in $xD_A^{k-2}(A/x)=1$ gives respectively 15 and 21 coefficient equations. Both ideals have reduced Gr\"obner basis $\{1\}$ over the rationals. This rules out only this graph class. It says nothing about algebraic multivalued graphs, larger degrees or nonconstant $P$. The order-four transport test also checks the first variation for all 69 nonconstant monomials of degree at most four. None of these computations certifies the proposed proof.
+For surfaces the same script tests $x''=A(x,x')/x$ with arbitrary complex coefficients and total degree of $A$ at most two. On such a graph write $D_A=y\partial_x+(A/x)\partial_y$. Clearing powers of $x$ in $xD_A^{k-2}(A/x)=1$ gives respectively 15 and 21 coefficient equations. Both ideals have reduced Gr\"obner basis $\{1\}$ over the rationals. This rules out only this graph class. It says nothing about algebraic multivalued graphs, larger degrees or nonconstant $P$. The order-four transport test also checks the first variation for all 69 nonconstant monomials of degree at most four. These exploratory computations are not inputs to the Lean theorem.
 
 
 \section*{References}\label{references}
