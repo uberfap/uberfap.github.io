@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>adelica — Arithmetic tensor geometry in Rust</title>
+<meta name="description" content="Compute exact cut ranks and explore the geometry of sharing indices. Try a three-site example from the dependency-free Rust crate adelica.">
+<link rel="canonical" href="https://uberfap.github.io/adelica/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/portfolio-db198893.css">
+<style>
+.hero{padding-block:58px 50px}.lead{max-width:730px}.section h2{margin-bottom:20px}
+h1{font-size:clamp(64px,9vw,100px)}.featured{grid-template-columns:1.2fr 1fr}
+.featured h2{font-size:clamp(27px,4vw,36px)}.project-content{min-width:0}
+form{margin-top:24px}select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:4px 12px;background:var(--bg);margin-left:8px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0}
+dt{font-size:13px;color:var(--muted)}dd{margin:0;font:600 26px/1.5 var(--mono)}
+.math{font:14px/1.5 var(--mono);text-align:center;padding:0 12px 24px}
+.project-visual svg{max-height:270px}.project-visual{justify-content:space-between}
+.small{max-width:740px}.section:last-child{padding-top:0;border-top:0}
+@media(max-width:720px){.featured{grid-template-columns:1fr}.hero{padding-block:38px}.project-visual svg{max-height:200px}dt{font-size:12px}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell navigation"><a class="wordmark" href="/">uberfap<span>.</span></a><nav aria-label="Primary navigation"><a href="/">Home</a><a href="/research/">Research</a><a href="/#projects">Projects</a><a href="https://github.com/uberfap">GitHub <span aria-hidden="true">↗</span></a></nav></div></header>
+<main class="shell" id="main">
+<section class="hero"><p class="eyebrow">RUST LIBRARY · MIT · ZERO DEPENDENCIES</p>
+<h1>adelica</h1>
+<p class="lead">Arithmetic tensor geometry in Rust. Compute exact ranks across cuts and estimate the cost of sharing indices between sites in the plane.</p>
+<div class="actions"><a class="primary" href="https://docs.rs/adelica">API documentation ↗</a><a class="secondary" href="https://crates.io/crates/adelica">crates.io ↗</a><a class="text-link" href="https://github.com/uberfap/adelica">Source code ↗</a></div></section>
+<section class="section" aria-label="Worked example">
+<div class="featured"><div class="project-content">
+<p class="eyebrow">01 / INTERACTIVE EXAMPLE</p><h2>What does a shared bit cost?</h2>
+<p>A, B and C share a binary index. Its cost is half the triangle’s perimeter, or 6. The bold wire adds a second index shared only by A and B.</p>
+<form hidden id="controls"><label for="d">Values on AB</label><select id="d"><option>1</option><option>2</option><option selected>4</option><option>8</option><option>16</option><option>32</option></select></form>
+<dl aria-live="polite" aria-atomic="true"><div><dt>Total cost</dt><dd id="total">12</dd></div><div><dt>Rank at A</dt><dd id="rank">8</dd></div><div><dt>Rank at C</dt><dd>2</dd></div></dl>
+<p class="small">Isolating A cuts both indices. Isolating C cuts only the shared bit, so its rank stays at 2.</p>
+</div><div class="project-visual"><div class="visual-title"><span>PLANAR SITES</span><span>3–4–5</span></div>
+<svg viewBox="0 0 320 250" width="100%" role="img" aria-label="A right triangle. AB is 3 units, AC is 4 and BC is 5." style="display:block;max-width:380px;margin:auto">
+  <g fill="none" stroke="currentColor">
+    <path d="M75 207V27L210 207Z" stroke-width="1.8"/>
+    <path d="M75 196H86V207" opacity=".55"/>
+    <path d="M75 207H210" stroke-width="5"/>
+  </g>
+  <g fill="currentColor"><circle cx="75" cy="27" r="5"/><circle cx="75" cy="207" r="5"/><circle cx="210" cy="207" r="5"/></g>
+  <g fill="currentColor" font-family="monospace" font-size="16" text-anchor="middle">
+    <text x="54" y="214">A</text><text x="232" y="214">B</text><text x="54" y="33">C</text>
+    <text x="142" y="233">3</text><text x="54" y="124">4</text><text x="164" y="113">5</text>
+  </g>
+</svg>
+<div class="math" id="formula">6 + 3 × log₂(4) = 12</div></div></div>
+<p class="small muted">This interactive calculation uses the closed formulas for this triangle. The Rust example below reproduces the four-value case.</p>
+</section>
+<section class="section"><p class="eyebrow">02 / STABLE RUST</p><h2>Try it in Rust</h2>
+<p>Add the crate to a Cargo project and use the example in <code>src/main.rs</code>.</p>
+<pre>cargo add adelica</pre>
+<pre><code>use adelica::{Point, TensorProduct};
+
+fn main() {
+    let sites = [(0., 0.), (3., 0.), (0., 4.)]
+        .map(|(x, y)| Point::new(x, y).unwrap());
+    let mut t = TensorProduct::new(sites);
+    t.add_index(&amp;[0, 1, 2], 2).unwrap();
+    t.add_index(&amp;[0, 1], 4).unwrap();
+    assert_eq!(t.geometric_cost(), Some(12.));
+    let rank = t.cut_rank(&amp;[true, false, false]).unwrap();
+    assert_eq!(rank.checked_value(), Some(8));
+    let rank = t.cut_rank(&amp;[false, false, true]).unwrap();
+    assert_eq!(rank.checked_value(), Some(2));
+}</code></pre>
+<p class="small">For each independent index, multiply half the perimeter of its convex hull by the base-two logarithm of its number of values. For a wire, use its length. Across a cut, multiply the cardinalities of the indices that cross it.</p>
+</section>
+<section class="section" style="padding-top:40px"><p class="eyebrow">03 / FURTHER READING</p><h2>When do cuts tell the whole story?</h2>
+<p class="section-intro">For a product of independent shared indices, integrating logarithmic cut ranks recovers the geometric cost. For a sum of disjoint blocks the two can differ. The expression examples explore this gap and distinguish exact witnesses from numerical estimates.</p>
+<div class="actions"><a class="secondary" href="https://github.com/uberfap/adelica/tree/main/examples">Browse examples ↗</a>
+<a class="text-link" href="https://github.com/uberfap/adelica/releases">Releases ↗</a>
+<a class="text-link" href="https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026">Original preprint ↗</a></div>
+</section></main>
+<footer class="shell site-footer"><span>uberfap</span><div><a href="/research/">Research</a><a href="https://github.com/uberfap">GitHub</a></div></footer>
+<script>
+const input = document.getElementById('d');
+function update(){
+  const d = Number(input.value);
+  const cost = 6 + 3 * Math.log2(d);
+  document.getElementById('total').textContent = cost;
+  document.getElementById('rank').textContent = 2 * d;
+  document.getElementById('formula').textContent = '6 + 3 × log₂(' + d + ') = ' + cost;
+}
+input.addEventListener('change', update);
+document.getElementById('controls').hidden = false;
+update();
+</script></body></html>
