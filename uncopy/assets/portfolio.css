@@ -17,3 +17,20 @@
 .site-header :focus-visible {outline:2px solid var(--ink);outline-offset:3px}
 @media(max-width:720px){.site-header .shell{padding-inline:20px}}
 @media(max-width:600px){.site-header .wordmark{font-size:0}}
+
+/* Use the desktop mark, retaining the portfolio home link. */
+.site-header .wordmark::before {
+  background-image:url("uncopy.svg?v=mono1");
+  border:0;
+  border-radius:0;
+  inline-size:32px;
+  block-size:32px;
+  flex-basis:32px;
+}
+.site-header nav a[aria-current]:not(:hover) {
+  background:transparent;
+  font-weight:500;
+  color:var(--ink);
+  text-decoration:underline;
+  text-underline-offset:6px;
+}
