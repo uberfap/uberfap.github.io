@@ -2,7 +2,7 @@
 
 Portfolio and academic website of [uberfap](https://uberfap.github.io/). The
 [research index](research/) lists publications and their formalizations. Uncopy
-maintains a separate [project website](https://uberfap.github.io/uncopy/).
+and adelica are published here under [uncopy/](uncopy/) and [adelica/](adelica/). The Uncopy application, technical documentation and releases remain in [uberfap/uncopy](https://github.com/uberfap/uncopy).
 
 ## Research projects
 

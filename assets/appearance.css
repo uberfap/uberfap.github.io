@@ -1,0 +1,33 @@
+:root[data-theme=light] {
+  color-scheme:light;
+  --bg:#fff;--ink:#171717;--muted:#626262;--line:#dedede;--panel:#f6f6f6;
+  --strong:#171717;--on-strong:#fff;--track:#d8d8d8;--focus:#171717;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#111;--ink:#f1f1f1;--muted:#b0b0b0;--line:#373737;--panel:#1b1b1b;
+  --strong:#eee;--on-strong:#111;--track:#444;--focus:#eee;
+}
+.site-header .navigation nav { margin-left:auto; }
+#appearance {
+  background:transparent;
+  color:var(--ink);
+  border:0;
+  cursor:pointer;
+  border-radius:50%;
+  padding:0;
+  width:44px;
+  height:44px;
+  flex:none;
+}
+#appearance:hover { background:var(--panel); }
+#appearance:focus-visible { outline:2px solid var(--focus); }
+#appearance svg { vertical-align:middle; }
+#appearance[hidden], [data-theme=dark] .moon, [data-theme=light] .sun { display:none; }
+@media (max-width:600px) {
+  #appearance { margin-right:-9px; }
+  .site-header nav a:last-child { padding-right:6px; }
+}
+@media (max-width:350px) {
+  .site-header .navigation { padding-inline:12px; }
+}
