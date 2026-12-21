@@ -30,6 +30,11 @@
     button.href = base + "download/" + release.tag_name + "/" + filename;
     button.textContent = "Download Windows installer ↓";
     status.textContent = release.tag_name + (release.prerelease ? " · Prerelease" : "") + " · Windows x64";
+    const badge = document.getElementById("installer-release");
+    if (badge) {
+      badge.href = base + "tag/" + release.tag_name;
+      badge.textContent = release.tag_name;
+    }
   } catch {
     // Network, rate limits, disabled JavaScript or no asset: retain the
     // normal Releases link; never present a guessed direct download.
