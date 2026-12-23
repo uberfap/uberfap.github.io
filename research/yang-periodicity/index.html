@@ -57,7 +57,7 @@
 <a class="secondary" href="/lean/yang-periodicity/yang-periodicity-unified-lean.zip.sha256">SHA-256 checksum</a>
 <a class="secondary" href="https://github.com/uberfap/uberfap.github.io/tree/main/lean/yang-periodicity">Reproduction instructions</a>
 </div>
-<p><a href="https://github.com/uberfap/uberfap.github.io/pull/11">Public clean-build and supplementary kernel replay</a> of the exact archived source are tracked on GitHub.</p>
+<p><strong>Public verification passed.</strong> The <a href="https://github.com/uberfap/uberfap.github.io/actions/runs/51457396815">public GitHub Actions run</a> rebuilt the checksum-identified published source, repeated the 6,997-declaration axiom audit, compiled a <a href="https://github.com/uberfap/uberfap.github.io/blob/main/lean/yang-periodicity/Statement.lean">standalone Mathlib-only theorem statement</a> and checked its proof against Yang. Matching Lean 4.24.0 <code>lean4checker</code> replayed all 465 Yang modules through the kernel. <a href="https://github.com/uberfap/uberfap.github.io/tree/main/research/yang-periodicity/verification/51457396815">Permanent verification evidence</a> includes the timestamped audit, statement check and complete module replay list.</p>
 <p class="muted small">Extract the archive and follow its README to build and audit the unified theorem against the pinned dependencies. Formal theorem verification is distinct from independent review of the manuscript and is not a claim that every earlier handwritten argument was formalized.</p>
 <details class="paper-citation">
 <summary>Historical order-specific formalizations</summary>

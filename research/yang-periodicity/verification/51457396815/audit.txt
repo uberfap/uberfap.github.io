@@ -1,0 +1,6 @@
+2026-12-23T23:08:50.8988284Z 'Yang.yang_periodicity_entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-23T23:08:50.8995996Z 'Yang.yang_periodicity_k2_entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-23T23:08:50.8998116Z 'Yang.yang_periodicity_k3_entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-23T23:08:50.9000945Z 'Yang.yang_periodicity_higher_entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-23T23:08:50.9001720Z Unified Yang axiom audit: 6997 declarations in 465 Yang modules; only [propext, Quot.sound, Classical.choice].
+2026-12-23T23:08:50.9778641Z Unified Yang axiom audit: 6997 declarations in 465 Yang modules; only [propext, Quot.sound, Classical.choice].
