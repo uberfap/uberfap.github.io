@@ -1,7 +1,9 @@
 
-example : YangPeriodicityStatement := by
+theorem yangPeriodicityStatement_verified : YangPeriodicityStatement := by
   intro k hk f T hT entire transcendental periodicProduct
   obtain ⟨n, hn, per⟩ :=
     Yang.yang_periodicity_entire k hk f T hT entire transcendental
       (by simpa only [Function.Periodic, iteratedDeriv_eq_iterate] using periodicProduct)
   exact ⟨n, hn, mul_ne_zero (Nat.cast_ne_zero.mpr hn.ne') hT, per⟩
+
+#print axioms yangPeriodicityStatement_verified
