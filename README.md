@@ -6,18 +6,23 @@ and tensor-geometry are published here under [uncopy/](uncopy/) and [tensor-geom
 
 ## Research projects
 
+The research publications are authored by Skander Jeddi.
+
 | Project | PDF and citation | Lean |
 | --- | --- | --- |
 | [Dobbertin axis multiplicity](research/dobbertin-axis/) | [Preprint](papers/dobbertin-axis/dobbertin-axis.pdf) · [BibTeX](papers/dobbertin-axis/dobbertin-axis.bib) | [Source and reproduction instructions](lean/dobbertin-axis/) · [Main theorem](lean/dobbertin-axis/ApnRigidity/AxisTheorem.lean) · [Audit](lean/dobbertin-axis/Audit.lean) |
-| [Yang periodicity, all derivative orders k ≥ 2](research/yang-periodicity/) | [Consolidated preprint](papers/yang-periodicity/yang-periodicity-k-ge-2.pdf) · [Citation](research/yang-periodicity/#citation) | [Public second-order project](lean/yang-periodicity/) · [Formal verification scope](research/yang-periodicity/#formalization) |
+| [Yang periodicity, all derivative orders k ≥ 2](research/yang-periodicity/) | [Consolidated preprint](papers/yang-periodicity/yang-periodicity-k-ge-2.pdf) · [Citation](research/yang-periodicity/#citation) | [Unified Lean source package](lean/yang-periodicity/yang-periodicity-unified-lean.zip) · [SHA-256 checksum](lean/yang-periodicity/yang-periodicity-unified-lean.zip.sha256) · [Reproduction instructions](lean/yang-periodicity/) · [Formal verification scope](research/yang-periodicity/#formalization) |
 
 Both papers are preprints, not peer-reviewed. The Dobbertin formalization has
 explicit external hypotheses and does not resolve the unrestricted APN
 rigidity conjecture. The consolidated Yang manuscript covers every integer
-derivative order k ≥ 2 without a growth hypothesis, using separately checked
-Lean endpoints for k = 2, k = 3 and k ≥ 4. The public second-order Lean project
-is not a combined package for all orders. Earlier order-specific pages and
-PDFs remain available as historical versions.
+derivative order k ≥ 2 without a growth hypothesis. Its unified Lean source
+package provides the single theorem `Yang.yang_periodicity_entire`, combining
+the checked cases k = 2, k = 3 and k ≥ 4. An independently reproduced local
+clean build and audit covered 465 Lean modules and 6,997 kernel declarations,
+with only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+The [historical second-order Lean archive](lean/yang-periodicity/yang-periodicity-lean.zip),
+earlier order-specific pages and PDFs remain available for earlier citations.
 
 ## Research drafts
 
