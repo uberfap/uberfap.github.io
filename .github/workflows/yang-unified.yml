@@ -1,0 +1,76 @@
+name: Yang unified Lean verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lean/yang-periodicity/**'
+      - '.github/workflows/yang-unified.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'lean/yang-periodicity/**'
+      - '.github/workflows/yang-unified.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify published ZIP and manifest
+        run: |
+          cd lean/yang-periodicity
+          sha256sum -c yang-periodicity-unified-lean.zip.sha256
+          echo 'faf11958b4e1241639ea663e4fddf28af139b2b23ff10222457db25973e6beb1  yang-periodicity-unified-lean.zip' | sha256sum -c -
+          unzip -q yang-periodicity-unified-lean.zip -d "$RUNNER_TEMP/yang"
+          cd "$RUNNER_TEMP/yang/yang-periodicity-lean"
+          sha256sum -c MANIFEST.sha256
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.24.0
+          test "$(wc -l < SOURCE-MODULES.txt)" -eq 465
+          test ! -d .lake
+      - name: Install Elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build exact source archive and audit
+        run: |
+          cd "$RUNNER_TEMP/yang/yang-periodicity-lean"
+          lean --version
+          lake exe cache get
+          lake --wfail build Yang
+          lake env lean -DwarningAsError=true AuditUnified.lean | tee "$RUNNER_TEMP/yang-audit.log"
+          grep -F '6997 declarations in 465 Yang modules' "$RUNNER_TEMP/yang-audit.log"
+          sha256sum -c MANIFEST.sha256
+      - name: Check standalone statement and prove the exact proposition
+        run: |
+          cd "$RUNNER_TEMP/yang/yang-periodicity-lean"
+          cp "$GITHUB_WORKSPACE/lean/yang-periodicity/Statement.lean" Statement.lean
+          lake env lean -DwarningAsError=true Statement.lean
+          { echo 'import Yang'; cat Statement.lean; cat "$GITHUB_WORKSPACE/lean/yang-periodicity/StatementProof.txt"; } > CheckStatement.lean
+          lake env lean -DwarningAsError=true CheckStatement.lean
+      - name: Archive theorem audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: yang-unified-audit
+          path: ${{ runner.temp }}/yang-audit.log
+      - name: Build matching lean4checker
+        run: |
+          git clone https://github.com/leanprover/lean4checker.git "$RUNNER_TEMP/lean4checker"
+          cd "$RUNNER_TEMP/lean4checker"
+          git checkout --detach da26eb05e9959402afcb9bd6dfe5dc4f700f70d6
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.24.0
+          lake build lean4checker
+      - name: Replay Yang modules through the Lean kernel
+        env:
+          LEAN_NUM_THREADS: '2'
+        run: |
+          cd "$RUNNER_TEMP/yang/yang-periodicity-lean"
+          lake env "$RUNNER_TEMP/lean4checker/.lake/build/bin/lean4checker" --verbose Yang | tee "$RUNNER_TEMP/yang-kernel-replay.log"
+          test "$(grep -c '^replaying Yang' "$RUNNER_TEMP/yang-kernel-replay.log")" -eq 465
+      - name: Archive replay log
+        uses: actions/upload-artifact@v4
+        with:
+          name: yang-kernel-replay
+          path: ${{ runner.temp }}/yang-kernel-replay.log
