@@ -1,0 +1,2 @@
+2026-12-23T23:09:02.6526559Z 'yangPeriodicityStatement_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-23T23:09:02.7562323Z 'yangPeriodicityStatement_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
