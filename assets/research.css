@@ -6,7 +6,8 @@
 }
 
 .yang-paper + article,
-article + .yang-paper {
+article + .yang-paper,
+.research article + article {
   margin-block-start: 1.25rem;
 }
 
