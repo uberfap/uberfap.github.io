@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>tensor-geometry — Arithmetic tensor geometry in Rust</title>
-<meta name="description" content="Compute exact cut ranks and explore the geometry of sharing indices. Try four interactive experiments from the dependency-free Rust crate tensor-geometry.">
+<title>tensor-geometry — Exact tensor algebra and arithmetic tensor geometry in Rust</title>
+<meta name="description" content="Exact tensor algebra, sparse tensor networks, linear algebra, replayable certificates and arithmetic tensor geometry in Rust. Try four interactive mathematical experiments.">
 <link rel="canonical" href="https://uberfap.github.io/tensor-geometry/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/portfolio-db198893.css">
 <link rel="stylesheet" href="/assets/research.css?v=4dc967b881">
 <style>
 .hero{padding-block:58px 50px}.lead{max-width:730px}.section h2{margin-bottom:20px}
-h1{font-size:clamp(64px,9vw,100px)}.featured{grid-template-columns:1.2fr 1fr}
+h1{font-size:clamp(37px,7vw,100px);overflow-wrap:anywhere}h1 a{text-decoration:none}h1 a:hover{text-decoration:underline;text-underline-offset:.14em}.featured{grid-template-columns:1.2fr 1fr}
 .featured h2{font-size:clamp(27px,4vw,36px)}.project-content{min-width:0}
 form{margin-top:24px}select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:4px 12px;background:var(--bg);margin-left:8px}
 dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0}
@@ -52,6 +52,33 @@ dt{font-size:13px;color:var(--muted)}dd{margin:0;font:600 26px/1.5 var(--mono)}
   .hero .text-link{border:1px solid var(--line);border-radius:5px;text-decoration:none}
 }
 .hero .actions a{gap:6px}.hero .text-link svg{margin-left:4px;vertical-align:middle}
+
+/* Page-local additions, using the portfolio's existing theme variables. */
+.release-line{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font:13px/1.5 var(--mono)}
+.release-line a{color:var(--ink);font-weight:600}
+.workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.workflow-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:22px;border:1px solid var(--line);border-radius:8px}
+.workflow-card h3{font-size:23px}
+.workflow-card .eyebrow{margin-bottom:10px}
+.workflow-card p:not(.eyebrow){color:var(--muted);font-size:15px;margin-block:12px 18px}
+.workflow-card .text-link{margin-top:auto}
+.quickstart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:clamp(24px,4vw,48px);align-items:start}
+.quickstart h2{margin-bottom:14px}
+.quickstart p:not(.eyebrow){color:var(--muted)}
+.quickstart pre{margin:0 0 12px;border:1px solid var(--line);border-radius:5px}
+.quickstart pre code{font:inherit}
+.quickstart .install{margin-block:16px}
+.quickstart .small{margin-top:12px}
+.quickstart .example{min-width:0}
+.quickstart .example pre{white-space:pre;overflow-x:auto;overflow-wrap:normal;max-width:100%;font-size:clamp(11px,1.5vw,13px)}
+.quickstart .example .eyebrow{margin-bottom:12px}
+.quickstart .example .small{margin:6px 0 16px}
+.lab-heading{padding-bottom:0;border-bottom:0}
+.lab-heading .section-intro{margin-bottom:0}
+.scope-note{font-size:14px;color:var(--muted);margin-top:18px}
+.references{display:grid;gap:8px;padding-left:1.2rem;margin-block:12px 20px}
+@media(max-width:900px){.workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.quickstart{grid-template-columns:minmax(0,1fr);gap:24px}.workflow-grid{grid-template-columns:minmax(0,1fr);gap:10px}.workflow-card{padding:18px}.workflow-card h3{font-size:22px}.lab-heading{padding-bottom:0}.hero .actions a{white-space:normal}}
 </style><link rel="stylesheet" href="/assets/appearance.css?v=6590df5c53">
 <script src="/assets/appearance.js?v=65027d0821"></script>
 </head>
@@ -63,11 +90,62 @@ dt{font-size:13px;color:var(--muted)}dd{margin:0;font:600 26px/1.5 var(--mono)}
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
 </svg></button></div></header>
 <main class="shell" id="main">
-<section class="hero"><p class="eyebrow">RUST LIBRARY · MIT · ZERO DEPENDENCIES</p>
-<h1>tensor-geometry</h1>
-<p class="lead">Arithmetic tensor geometry in Rust. The first example represents a tensor with over 17 billion entries. tensor-geometry computes exact cut ranks from just nine wires.</p>
-<div class="actions"><a class="primary" href="https://docs.rs/tensor-geometry">API docs<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a><a class="secondary" href="https://crates.io/crates/tensor-geometry">crates.io<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a><a class="text-link" href="https://github.com/uberfap/tensor-geometry">Source<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a></div></section>
-<noscript>Enable JavaScript to try the experiments, or jump to the <a href="#rust">Rust example</a>.</noscript>
+<section class="hero"><p class="eyebrow">RUST LIBRARY · MIT · ZERO PRODUCTION DEPENDENCIES</p>
+<h1><a href="https://github.com/uberfap/tensor-geometry">tensor-geometry</a></h1>
+<p class="lead">Exact tensor algebra and arithmetic tensor geometry in Rust. Contract dense and sparse tensor networks, compute exact linear algebra, replay certificates, and explore the geometry of structured tensors.</p>
+<div class="release-line"><a href="https://crates.io/crates/tensor-geometry/0.14.0">Stable 0.14.0</a><span>Rust 1.85+</span><span>No unsafe Rust</span></div>
+<div class="actions"><a class="primary" href="https://docs.rs/tensor-geometry/0.14.0/tensor_geometry/">API reference<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a><a class="secondary" href="https://crates.io/crates/tensor-geometry">crates.io<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a><a class="text-link" href="https://github.com/uberfap/tensor-geometry">Source<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a></div></section>
+<section id="quickstart" class="section quickstart"><div>
+<p class="eyebrow">GET STARTED · 0.14.0</p><h2>Compute it exactly.</h2>
+<p>In an existing Cargo project, install the pinned release and paste this example into <code>src/main.rs</code>.</p>
+<pre class="install"><code>cargo add tensor-geometry@=0.14.0</code></pre>
+<p class="small">Run <code>cargo run</code>. The assertion checks the exact result; no floating-point tolerance is involved.</p>
+<div class="actions"><a class="secondary" href="https://github.com/uberfap/tensor-geometry/tree/v0.14.0/examples">Runnable examples ↗</a><a class="text-link" href="https://github.com/uberfap/tensor-geometry/blob/v0.14.0/CHANGELOG.md">Changelog ↗</a></div>
+</div><div class="example">
+<p class="eyebrow">EXACT RATIONAL CONTRACTION</p>
+<p class="small">Multiply and sum reduced fractions: ½ × ⅔ + ⅓ × ½ = ½.</p>
+<pre><code>use tensor_geometry::explicit::{
+    Limits, LinearValue, rational_tensor::RationalDenseTensor,
+};
+
+fn main() {
+    let q = |n, d| LinearValue::from_ratio(n, d).unwrap();
+    let limits = Limits::default();
+    let a = RationalDenseTensor::new(&amp;[2], &amp;[q(1, 2), q(1, 3)], limits).unwrap();
+    let b = RationalDenseTensor::new(&amp;[2], &amp;[q(2, 3), q(1, 2)], limits).unwrap();
+    let dot = a.contract(&amp;b, &amp;[(0, 0)], limits).unwrap();
+    assert_eq!(dot.entries(), &amp;[q(1, 2)]);
+}</code></pre>
+<a class="text-link" href="https://github.com/uberfap/tensor-geometry/blob/v0.14.0/examples/rational_tensor_execution.rs">Full example ↗</a>
+</div></section>
+<section class="section" id="capabilities"><p class="eyebrow">WORKFLOWS</p><h2>Built for exact results.</h2>
+<p class="section-intro">Choose the representation and algorithm that match the problem. The crate provides checked operations with explicit resource limits rather than silently switching arithmetic or approximating an exact result.</p>
+<div class="workflow-grid">
+
+<article class="workflow-card"><p class="eyebrow">01 / TENSORS</p><h3>Tensor networks</h3>
+<p>Dense and sparse signed-integer, prime-field and rational tensors. Contract pairs or labeled networks with explicit output axis order and restricted einsum notation. Sparse numeric joins do not allocate ambient dense arrays.</p><a class="text-link" href="https://github.com/uberfap/tensor-geometry/blob/v0.14.0/examples/big_rational_network.rs">Network example ↗</a></article>
+
+<article class="workflow-card"><p class="eyebrow">02 / MATRICES</p><h3>Linear algebra</h3>
+<p>Exact ranks, determinants, inverses and systems over rational numbers or validated prime fields. Dense arbitrary-precision rational systems return a particular solution and a nullspace basis, or a contradiction.</p><a class="text-link" href="https://github.com/uberfap/tensor-geometry/blob/v0.14.0/examples/big_rational_linear.rs">Linear system example ↗</a></article>
+
+<article class="workflow-card"><p class="eyebrow">03 / ARITHMETIC</p><h3>Integer structure</h3>
+<p>Bounded signed arbitrary-precision integers and modular reconstruction with sufficient bounds. Checked Smith normal form, valuation profiles and minimum-rank congruent integral lifts.</p><a class="text-link" href="https://github.com/uberfap/tensor-geometry/blob/v0.14.0/examples/smith_normal_form.rs">Smith form example ↗</a></article>
+
+<article class="workflow-card"><p class="eyebrow">04 / CERTIFICATES</p><h3>Independent verification</h3>
+<p>Replay rank, solution, inverse, inconsistency and placement witnesses against the trusted problem. Wide rational systems also provide in-memory row-operation replay.</p><a class="text-link" href="https://github.com/uberfap/tensor-geometry/blob/v0.14.0/examples/linear_algebra_certificate.rs">Certificate example ↗</a></article>
+
+<article class="workflow-card"><p class="eyebrow">05 / STRUCTURE</p><h3>Structured tensors</h3>
+<p>Compute exact cut ranks from shared indices and expression graphs without materializing entries. Specialized cut minimizers, prime-field tensor trains and fixed-order linear-code trellises have explicit assumptions and limits.</p><a class="text-link" href="https://github.com/uberfap/tensor-geometry/blob/v0.14.0/examples/prime_tensor_train.rs">Tensor train example ↗</a></article>
+
+<article class="workflow-card"><p class="eyebrow">06 / GEOMETRY</p><h3>Geometric analysis</h3>
+<p>Enclose planar cut integrals and spectral quantities in supported models. Search anchored placements and replay lower and feasible upper bounds; a zero gap certifies optimality.</p><a class="text-link" href="https://github.com/uberfap/tensor-geometry/blob/v0.14.0/docs/anchored-certificates.md">Placement certificates ↗</a></article>
+</div>
+<p class="scope-note">Version 0.14.0 adds rational tensor contraction and dense wide-rational matrix workflows. Network operands use the same coefficient representation and storage kind; sparse planning is heuristic, and arithmetic or resource limits can prevent completion.</p>
+<div class="actions"><a class="secondary" href="https://github.com/uberfap/tensor-geometry/blob/v0.14.0/README.md">Full feature guide ↗</a><a class="text-link" href="https://github.com/uberfap/tensor-geometry/blob/main/ROADMAP.md">Roadmap ↗</a></div>
+</section>
+<section class="section lab-heading" id="experiments"><p class="eyebrow">INTERACTIVE EXPERIMENTS</p><h2>See the mathematics.</h2>
+<p class="section-intro">Four small visual experiments show how tensor structure, arithmetic and geometry interact. The first describes a tensor with over 17 billion entries using just nine wires.</p></section>
+<noscript><p class="small muted">Enable JavaScript to try the experiments, or use the <a href="#quickstart">Rust example</a>.</p></noscript>
 <section id="cut" class="section lab">
 <div class="featured"><div class="project-content">
 <p class="eyebrow">01 / STRUCTURE</p><h2>Find the weakest cut</h2>
@@ -113,8 +191,8 @@ dt{font-size:13px;color:var(--muted)}dd{margin:0;font:600 26px/1.5 var(--mono)}
 <div id="costs" hidden aria-live="polite"></div></div></div>
 <p class="small">On a unit equilateral triangle the costs are 1.5 log₂(2m + 1) and log₂ m + 1.5 log₂ 3. Their difference grows without bound. This variation on the paper’s example keeps the wire blocks separate.</p>
 </section>
-<p class="small muted" style="padding-top:20px">Your browser calculates the first three examples as you go. The last uses exact ranks and rounded spectral costs precomputed with the former adelica 0.4.0 release.</p>
-<details id="rust"><summary style="cursor:pointer;padding-top:24px">Try a three-site example in Rust</summary><section class="section" aria-label="Worked example">
+<p class="small muted" style="padding-top:20px">These interactive illustrations use closed formulas, fixed matrix ranks and spectral costs. The last uses exact ranks and rounded spectral costs precomputed with the former adelica 0.4.0 release. They illustrate the mathematics rather than executing the Rust crate in your browser.</p>
+<details id="rust"><summary style="cursor:pointer;padding-top:24px">Additional Rust example: geometric cost and cut rank</summary><section class="section" aria-label="Worked example">
 <div class="featured"><div class="project-content">
 <p class="eyebrow">EXTRA / THREE SITES</p><h2>What does a shared bit cost?</h2>
 <p>A, B and C share a binary index. Its cost is half the triangle’s perimeter, or 6. The bold wire adds a second index shared only by A and B.</p>
@@ -137,9 +215,9 @@ dt{font-size:13px;color:var(--muted)}dd{margin:0;font:600 26px/1.5 var(--mono)}
 <div class="math" id="formula">6 + 3 × log₂(4) = 12</div></div></div>
 <p class="small muted">This interactive calculation uses the closed formulas for this triangle. The Rust example below reproduces the four-value case.</p>
 </section>
-<section class="section"><p class="eyebrow">STABLE RUST</p><h2>Try it in Rust</h2>
+<section class="section"><p class="eyebrow">STRUCTURED TENSORS</p><h2>Reproduce the geometry</h2>
 <p>Add the crate to a Cargo project and use the example in <code>src/main.rs</code>.</p>
-<pre>cargo add tensor-geometry@=0.5.0</pre>
+<pre>cargo add tensor-geometry@=0.14.0</pre>
 <pre><code>use tensor_geometry::{Point, TensorProduct};
 
 fn main() {
@@ -156,13 +234,18 @@ fn main() {
 }</code></pre>
 <p class="small">For each independent index, multiply half the perimeter of its convex hull by the base-two logarithm of its number of values. For a wire, use its length. Across a cut, multiply the cardinalities of the indices that cross it.</p>
 </section>
-</details><section class="section" style="padding-top:40px"><p class="eyebrow">FURTHER READING</p><h2>What did the cuts miss?</h2>
-<p class="section-intro">Set the wire dimension to 16. Both tensors have rank 33 across every cut, yet their spectral costs are about 7.57 and 6.38. The ranks alone can’t tell you how the three sites share information.</p>
-<p class="section-intro">OpenAI’s paper <em>Arithmetic Tensor Geometry</em> explores why this distinction matters. The Rust examples show how to measure the gap with tensor-geometry.</p>
-<div class="actions"><a class="secondary" href="https://github.com/uberfap/tensor-geometry/tree/main/examples">Browse examples ↗</a>
+</details><section class="section" style="padding-top:40px"><p class="eyebrow">MATHEMATICAL REFERENCES</p><h2>Beyond the computations.</h2>
+<p class="section-intro">Set the wire dimension to 16 in the last experiment. Both tensors have rank 33 across every cut, yet their spectral costs are about 7.57 and 6.38. Ranks alone do not describe how the three sites share information.</p>
+<p class="section-intro">The underlying context includes OpenAI's <em>Arithmetic Tensor Geometry</em>. The revised December 2026 volumes are AI-authored and have not been independently reviewed as complete books. The crate implements selected finite workflows; its tests do not independently validate the volumes' main research results.</p>
+<ul class="references">
+<li><a href="https://drive.google.com/file/d/1FOS-PoFtr0YxukRdV9SvJzzu4BUJVFJT/view">Volume I: Multilinear algebra and Diophantine approximation ↗</a></li>
+<li><a href="https://drive.google.com/file/d/1h-fTkHzh8B8temB1gvj5s6GIDwRd7Wma/view">Volume II: The modular plane ↗</a></li>
+<li><a href="https://drive.google.com/drive/mobile/folders/1e5Yf121oOEzIHhhOHv9O85xL77fxs7Pi">Both PDFs and LaTeX sources ↗</a></li>
+<li><a href="https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026">Arithmetic Tensor Geometry preprint (December 11, 2026) ↗</a></li>
+</ul>
+<div class="actions"><a class="secondary" href="https://github.com/uberfap/tensor-geometry/tree/v0.14.0/examples">Browse examples ↗</a>
 <a class="text-link" href="https://github.com/uberfap/tensor-geometry/releases">Releases ↗</a>
-<a class="text-link" href="https://crates.io/crates/adelica/versions">Earlier adelica releases ↗</a>
-<a class="text-link" href="https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026">Read the paper ↗</a></div>
+<a class="text-link" href="https://crates.io/crates/adelica/versions">Earlier adelica releases ↗</a></div>
 </section></main>
 <footer class="shell site-footer"><span>uberfap</span><div><a href="/research/">Research</a><a href="https://github.com/uberfap">GitHub</a></div></footer>
 <script>
