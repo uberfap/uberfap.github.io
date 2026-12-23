@@ -17,6 +17,9 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - name: Verify published ZIP and manifest
@@ -47,12 +50,13 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/yang/yang-periodicity-lean"
           cp "$GITHUB_WORKSPACE/lean/yang-periodicity/Statement.lean" Statement.lean
-          lake env lean -DwarningAsError=true -o Statement.olean Statement.lean
+          lake env lean -DwarningAsError=true -o .lake/build/lib/lean/Statement.olean Statement.lean
       - name: Verify the imported standalone proposition using Yang
         run: |
           cd "$RUNNER_TEMP/yang/yang-periodicity-lean"
           { printf 'import Statement\nimport Yang\n'; cat "$GITHUB_WORKSPACE/lean/yang-periodicity/StatementProof.txt"; } > CheckStatement.lean
-          lake env bash -c 'export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"; lean -DwarningAsError=true CheckStatement.lean' | tee "$RUNNER_TEMP/yang-statement.log"
+          lake env lean -DwarningAsError=true CheckStatement.lean | tee "$RUNNER_TEMP/yang-statement.log"
+          grep -Fx "'yangPeriodicityStatement_verified' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/yang-statement.log"
       - name: Archive theorem audit
         uses: actions/upload-artifact@v4
         with:
