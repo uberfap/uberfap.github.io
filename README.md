@@ -16,6 +16,14 @@ explicit external hypotheses and does not resolve the unrestricted APN
 rigidity conjecture. The Yang formalization covers the second derivative only
 and has no growth hypothesis.
 
+## Research drafts
+
+The following AI-assisted manuscripts are available for review. They are not independently peer-reviewed or submitted, and make no novelty or priority claim. Only the PDFs and summaries are hosted here.
+
+- [Diameter entropy and asymptotic interval min-plus rank for finite tree metrics](research/diameter-entropy-tree-metrics/) · [Review draft (PDF)](papers/diameter-entropy-tree-metrics/diameter-entropy-tree-metrics.pdf)
+- [Exact certificates for secant dimensions of Segre–Veronese varieties of bidegree (1, 2)](research/segre-veronese-nondefectivity/) · [Review draft (PDF)](papers/segre-veronese-nondefectivity/segre-veronese-nondefectivity.pdf)
+- [Four-column independence in hypothetical ternary [29, 9, 14] codes](research/ternary-29-9/) · [Review draft (PDF)](papers/ternary-29-9/ternary-29-9.pdf)
+
 ## Layout and deployment
 
 - `research/<project>/`: public project page.
