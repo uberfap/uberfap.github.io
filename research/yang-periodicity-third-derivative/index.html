@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>On Yang’s Periodicity Conjecture for the Third Derivative | uberfap</title>
+<title>On Yang’s Periodicity Conjecture for the Third Derivative (historical) | uberfap</title>
 <meta name="description" content="A preprint on the third-order case of Yang’s periodicity conjecture for transcendental entire functions. Lean 4 formalization and source archive.">
 <meta name="citation_title" content="On Yang’s Periodicity Conjecture for the Third Derivative">
 <meta name="citation_author" content="uberfap">
@@ -25,11 +25,13 @@
 </svg></button></div></header>
 <main id="main" class="shell research paper-page">
 <header class="research-hero paper-hero">
-<p class="eyebrow">COMPLEX ANALYSIS / PREPRINT</p>
+<p class="eyebrow">COMPLEX ANALYSIS / HISTORICAL PREPRINT</p>
 <h1>On Yang’s Periodicity Conjecture for the Third Derivative</h1>
 <p class="muted">uberfap · <time datetime="2026-12-18">18 December 2026</time> · v0.1</p>
+<p class="muted small">Historical order-specific page. The <a href="/research/yang-periodicity/">consolidated preprint for all derivative orders <i>k</i> ≥ 2</a> is the primary current research entry. The earlier materials and Lean artifacts below retain their original scope; they are not asserted to match the consolidated manuscript’s pinned snapshots.</p>
 <div class="actions">
-<a class="primary" href="/papers/yang-periodicity-third-derivative/yang-periodicity-third-derivative.pdf" type="application/pdf">Read the preprint (PDF)</a>
+<a class="primary" href="/research/yang-periodicity/">Current consolidated preprint</a>
+<a class="secondary" href="/papers/yang-periodicity-third-derivative/yang-periodicity-third-derivative.pdf" type="application/pdf">Historical preprint (PDF)</a>
 <a class="secondary" href="/lean/yang-periodicity-third-derivative/yang-periodicity-third-derivative-lean.zip" type="application/zip" download>Download Lean project (ZIP)</a>
 <a class="secondary" href="/papers/yang-periodicity-third-derivative/yang-periodicity-third-derivative.bib" download>Download BibTeX</a>
 </div>
@@ -61,7 +63,7 @@ lake --wfail build Yang
 lake env lean -DwarningAsError=true AuditThirdOrder.lean</code></pre>
 <p class="muted small">Run from the root of the extracted Lean project, using its pinned toolchain.</p>
 </details>
-<p>The final zero count is reduced: each distinct zero of the periodic product is counted once. The formalization proves the weighted Taylor interpolation, including the denominator clearing and cancellation at actual dense zeros. For the nonzero-drift base case it uses a logarithmic derivative and a norm at infinity in place of the manuscript’s two-point Riemann–Hurwitz argument. Lean checks the theorem, not a line-by-line transcription of the preprint. The <a href="/research/yang-periodicity/">second-derivative result</a> remains a separate project page.</p>
+<p>The final zero count is reduced: each distinct zero of the periodic product is counted once. The formalization proves the weighted Taylor interpolation, including the denominator clearing and cancellation at actual dense zeros. For the nonzero-drift base case it uses a logarithmic derivative and a norm at infinity in place of the manuscript’s two-point Riemann–Hurwitz argument. Lean checks the theorem, not a line-by-line transcription of the preprint. The <a href="/research/yang-periodicity/">consolidated preprint</a> now brings the derivative orders together.</p>
 </section>
 <section aria-labelledby="scope">
 <h2 id="scope">Scope</h2>

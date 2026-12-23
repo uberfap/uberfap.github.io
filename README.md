@@ -9,12 +9,15 @@ and tensor-geometry are published here under [uncopy/](uncopy/) and [tensor-geom
 | Project | PDF and citation | Lean |
 | --- | --- | --- |
 | [Dobbertin axis multiplicity](research/dobbertin-axis/) | [Preprint](papers/dobbertin-axis/dobbertin-axis.pdf) · [BibTeX](papers/dobbertin-axis/dobbertin-axis.bib) | [Source and reproduction instructions](lean/dobbertin-axis/) · [Main theorem](lean/dobbertin-axis/ApnRigidity/AxisTheorem.lean) · [Audit](lean/dobbertin-axis/Audit.lean) |
-| [Yang periodicity, second derivative](research/yang-periodicity/) | [Preprint](papers/yang-periodicity/yang-periodicity.pdf) · [BibTeX](papers/yang-periodicity/yang-periodicity.bib) | [Project archive and theorem](lean/yang-periodicity/) |
+| [Yang periodicity, all derivative orders k ≥ 2](research/yang-periodicity/) | [Consolidated preprint](papers/yang-periodicity/yang-periodicity-k-ge-2.pdf) · [Citation](research/yang-periodicity/#citation) | [Public second-order project](lean/yang-periodicity/) · [Formal verification scope](research/yang-periodicity/#formalization) |
 
 Both papers are preprints, not peer-reviewed. The Dobbertin formalization has
 explicit external hypotheses and does not resolve the unrestricted APN
-rigidity conjecture. The Yang formalization covers the second derivative only
-and has no growth hypothesis.
+rigidity conjecture. The consolidated Yang manuscript covers every integer
+derivative order k ≥ 2 without a growth hypothesis, using separately checked
+Lean endpoints for k = 2, k = 3 and k ≥ 4. The public second-order Lean project
+is not a combined package for all orders. Earlier order-specific pages and
+PDFs remain available as historical versions.
 
 ## Research drafts
 

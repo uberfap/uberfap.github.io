@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>On Yang’s Periodicity Conjecture for the Second Derivative | uberfap</title>
-<meta name="description" content="Preprint and Lean 4 proof of the second-order case of Yang’s periodicity conjecture.">
-<meta name="citation_title" content="On Yang’s Periodicity Conjecture for the Second Derivative">
+<title>On Yang’s Periodicity Conjecture for Derivative Orders k ≥ 2 | uberfap</title>
+<meta name="description" content="Consolidated preprint and separate Lean 4 theorem endpoints for every integer derivative order k ≥ 2 of Yang’s periodicity conjecture.">
+<meta name="citation_title" content="On Yang’s Periodicity Conjecture for Derivative Orders k ≥ 2">
 <meta name="citation_author" content="uberfap">
-<meta name="citation_publication_date" content="2026/12/18">
-<meta name="citation_pdf_url" content="https://uberfap.github.io/papers/yang-periodicity/yang-periodicity.pdf">
+<meta name="citation_publication_date" content="2026/12/23">
+<meta name="citation_pdf_url" content="https://uberfap.github.io/papers/yang-periodicity/yang-periodicity-k-ge-2.pdf">
 <link rel="canonical" href="https://uberfap.github.io/research/yang-periodicity/">
 <link rel="stylesheet" href="/assets/portfolio-db198893.css">
 <link rel="stylesheet" href="/assets/research.css?v=4dc967b881">
@@ -25,59 +25,75 @@
 </svg></button></div></header>
 <main id="main" class="shell research paper-page">
 <header class="research-hero paper-hero">
-<p class="eyebrow">COMPLEX ANALYSIS / PREPRINT</p>
-<h1>On Yang’s Periodicity Conjecture for the Second Derivative</h1>
-<p class="muted">uberfap · <time datetime="2026-12-18">18 December 2026</time> · v0.2</p>
+<p class="eyebrow">COMPLEX ANALYSIS / CONSOLIDATED PREPRINT</p>
+<h1>On Yang’s Periodicity Conjecture for Derivative Orders k ≥ 2</h1>
+<p class="muted">uberfap · <time datetime="2026-12-23">23 December 2026</time> · 15 pages</p>
 <div class="actions">
-<a class="primary" href="/papers/yang-periodicity/yang-periodicity.pdf" type="application/pdf">Read the preprint (PDF)</a>
-<a class="secondary" href="/papers/yang-periodicity/yang-periodicity.bib" download>Download BibTeX</a>
+<a class="primary" href="/papers/yang-periodicity/yang-periodicity-k-ge-2.pdf" type="application/pdf">Read the consolidated preprint (PDF)</a>
+<a class="secondary" href="#formalization">Formal verification</a>
 </div>
-<p class="muted small">Preprint, not peer-reviewed. The work was developed with substantial AI assistance.</p>
+<p class="muted small">Preprint, not independently peer-reviewed. The mathematical investigations, formal source development and writing involved substantial AI assistance.</p>
 </header>
 <section aria-labelledby="abstract">
 <h2 id="abstract">Abstract</h2>
-<p>Yang’s conjecture asks whether the periodicity of <i>f</i> <i>f</i><sup>(<i>k</i>)</sup> forces the entire function <i>f</i> itself to be periodic. This result treats <i>k</i> = 2.</p>
+<p>Yang’s conjecture asks whether periodicity of the differential product <i>f</i> <i>f</i><sup>(<i>k</i>)</sup> forces a transcendental entire function <i>f</i> itself to be periodic. The consolidated preprint treats every integer derivative order <i>k</i> ≥ 2 without growth or zero-multiplicity assumptions. It combines logarithmic-derivative estimates, algebraic independence of translated jets and interpolation at product zeros. The second and third derivatives require separate algebraic arguments; orders four and above are treated uniformly, with parity-dependent coordinates.</p>
+<p>The account explains the proof routes and their dependencies on three separately checked Lean theorem endpoints. The technical formal derivations are in the specified source snapshots rather than re-proved in full on paper.</p>
 </section>
 <section aria-labelledby="main-theorem">
 <h2 id="main-theorem">Main theorem</h2>
 <div class="theorem">
-<strong>Second-order Yang periodicity.</strong> Let <i>f</i> : ℂ → ℂ be entire and not a polynomial. If <i>T</i> ≠ 0 is a period of <i>f</i> <i>f</i>″, then some positive integer multiple of <i>T</i> is a period of <i>f</i>.
-<div class="formula" aria-label="There is a positive integer n such that f of z plus n T equals f of z for every complex z."><i>f</i>(<i>z</i> + <i>nT</i>) = <i>f</i>(<i>z</i>) &nbsp; for all <i>z</i> ∈ ℂ, &nbsp; for some <i>n</i> ≥ 1.</div>
+<strong>Yang periodicity for every integer <i>k</i> ≥ 2.</strong> Let <i>f</i> : ℂ → ℂ be entire and not a polynomial. If <i>T</i> ≠ 0 is a period of <i>f</i> <i>f</i><sup>(<i>k</i>)</sup>, then some positive integer multiple of <i>T</i> is a period of <i>f</i>.
+<div class="formula" aria-label="There is a positive integer N such that f of z plus N T equals f of z for every complex z."><i>f</i>(<i>z</i> + <i>NT</i>) = <i>f</i>(<i>z</i>) &nbsp; for all <i>z</i> ∈ ℂ, &nbsp; for some <i>N</i> ≥ 1.</div>
 </div>
 </section>
 <section aria-labelledby="formalization">
-<h2 id="formalization">Lean 4 formalization</h2>
-<p>The theorem <code>Yang.yang_periodicity_k2_entire</code> is in <code>Yang/YangPeriodicity.lean</code>. The project uses Lean and Mathlib v4.24.0. The theorem’s dependency audit reports only <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>; no mathematical hypothesis is assumed beyond those in the statement above.</p>
-<p>The Lean proof combines a logarithmic derivative estimate and interpolation at product zeros with algebraic descent on a one-variable velocity field. It includes a proof of the finite étale affine-line theorem. The preprint distinguishes the original phase-space argument from the route checked in Lean.</p>
+<h2 id="formalization">Formal verification</h2>
+<p>The theorem follows by the case split <i>k</i> = 2, <i>k</i> = 3 and <i>k</i> ≥ 4. Each case has a kernel-checked endpoint in its corresponding Lean 4.24.0 and Mathlib 4.24.0 source snapshot. The recorded audits report only the standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, with no admitted mathematical lemmas or <code>sorryAx</code>.</p>
+<ul>
+<li><strong><i>k</i> = 2:</strong> <code>Yang.yang_periodicity_k2_entire</code>; the second-order project and its reproduction instructions are publicly available below.</li>
+<li><strong><i>k</i> = 3:</strong> <code>Yang.yang_periodicity_k3_entire</code>; verified in its separate archived source snapshot.</li>
+<li><strong><i>k</i> ≥ 4:</strong> <code>Yang.yang_periodicity_higher_entire</code>; the uniform theorem is checked for arbitrary integer order, not a finite list of orders, in its separate archived source snapshot.</li>
+</ul>
+<p>The PDF identifies the exact snapshots and theorem types. There is no claim of a single combined Lean package for all three cases. Reproducing the third-order or higher-order checks requires the corresponding matching source snapshot; those pinned packages are not supplied by this page.</p>
 <div class="actions">
-<a class="primary" href="https://github.com/uberfap/uberfap.github.io/tree/main/lean/yang-periodicity">Lean project and instructions</a>
-<a class="secondary" href="/lean/yang-periodicity/yang-periodicity-theorem.lean">Main theorem source</a>
+<a class="primary" href="https://github.com/uberfap/uberfap.github.io/tree/main/lean/yang-periodicity">Public second-order Lean project and instructions</a>
+<a class="secondary" href="/lean/yang-periodicity/yang-periodicity-theorem.lean">Second-order theorem source</a>
 </div>
-<p class="muted small">For a local build and audit, <a href="/lean/yang-periodicity/yang-periodicity-lean.zip" type="application/zip" download>download the Lean project (ZIP)</a> and follow its README.</p>
+<p class="muted small">For the public second-order build and audit, <a href="/lean/yang-periodicity/yang-periodicity-lean.zip" type="application/zip" download>download the Lean project (ZIP)</a> and follow its README. Formal theorem verification is distinct from independent review of the manuscript and is not a claim that every earlier handwritten argument was formalized.</p>
 </section>
 <section aria-labelledby="scope">
 <h2 id="scope">Scope</h2>
-<p>No growth or finite-order assumption is required. The theorem does not assert that <i>T</i> itself is a period of <i>f</i>, and does not address other values of <i>k</i>.</p>
+<p>No growth, finite-order, zero-multiplicity or zero-drift assumption is required. The theorem gives a positive integer multiple of the marked period, not necessarily that period itself, and does not give a numerical bound for the multiplier. It concerns entire functions and the product <i>f</i> <i>f</i><sup>(<i>k</i>)</sup> only; orders <i>k</i> = 1, functions with poles and generalized products <i>f</i><sup>n</sup> <i>f</i><sup>(<i>k</i>)</sup> with <i>n</i> &gt; 1 are outside this result.</p>
+</section>
+<section aria-labelledby="citation">
+<h2 id="citation">Citation</h2>
+<p>uberfap. <cite>On Yang’s Periodicity Conjecture for Derivative Orders k ≥ 2</cite>. Consolidated preprint, 23 December 2026.</p>
+<details class="paper-citation">
+<summary>Show BibTeX</summary>
+<pre><code>@unpublished{uberfap2026yangall,
+  author = {uberfap},
+  title = {On {Yang}'s Periodicity Conjecture for Derivative Orders {$k \geq 2$}},
+  year = {2026},
+  month = dec,
+  note = {Consolidated preprint, 23 December 2026},
+  url = {https://uberfap.github.io/research/yang-periodicity/}
+}</code></pre>
+</details>
 </section>
 <section aria-labelledby="version-history">
 <h2 id="version-history">Version history</h2>
 <ul class="paper-history">
-<li><time datetime="2026-12-18">18 December 2026</time>: Preprint v0.2 and verified Lean project published.</li>
+<li><time datetime="2026-12-23">23 December 2026</time>: Consolidated preprint for all derivative orders <i>k</i> ≥ 2.</li>
+<li><time datetime="2026-12-18">18 December</time>–<time datetime="2026-12-19">19 December 2026</time>: Earlier order-specific preprints and verification records.</li>
 </ul>
-</section>
-<section aria-labelledby="citation">
-<h2 id="citation">Citation</h2>
-<p>uberfap. <cite>On Yang’s Periodicity Conjecture for the Second Derivative</cite>. Preprint, v0.2, 18 December 2026.</p>
-<details class="paper-citation">
-<summary>Show BibTeX</summary>
-<pre><code>@unpublished{uberfap2026yang,
-  author = {uberfap},
-  title = {On {Yang}'s Periodicity Conjecture for the Second Derivative},
-  year = {2026},
-  month = dec,
-  note = {Preprint, version 0.2, 18 December 2026},
-  url = {https://uberfap.github.io/research/yang-periodicity/}
-}</code></pre>
+<details class="paper-citation" id="archive">
+<summary>Historical order-specific manuscripts</summary>
+<p>Retained for earlier citations and direct-download links. These are previous versions, not separate current research entries. The consolidated preprint above is the primary manuscript.</p>
+<ul>
+<li>Second derivative · <a href="/papers/yang-periodicity/yang-periodicity.pdf" type="application/pdf">Historical PDF</a> · <a href="/papers/yang-periodicity/yang-periodicity.bib">Historical BibTeX</a></li>
+<li>Third derivative · <a href="/papers/yang-periodicity-third-derivative/yang-periodicity-third-derivative.pdf" type="application/pdf">Historical PDF</a> · <a href="/research/yang-periodicity-third-derivative/">Historical page</a></li>
+<li>Derivative orders <i>k</i> ≥ 4 · <a href="/papers/yang-higher-orders/yang-higher-orders.pdf" type="application/pdf">Historical PDF</a> · <a href="/research/yang-higher-orders/">Historical page</a></li>
+</ul>
 </details>
 </section>
 </main>
