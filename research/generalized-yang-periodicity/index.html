@@ -3,17 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generalized Yang periodicity — research tracker | uberfap</title>
-<meta name="description" content="A result-by-result progress tracker for generalized Yang periodicity, separating mathematical arguments, independent internal audits and Lean verification.">
+<title>On the Generalized Yang Periodicity Conjecture | uberfap</title>
+<meta name="description" content="Preprint and machine-checked Lean theorem for generalized Yang periodicity, for every positive integer exponent and derivative order.">
+<meta name="citation_title" content="On the Generalized Yang Periodicity Conjecture">
+<meta name="citation_author" content="Skander Jeddi">
+<meta name="citation_publication_date" content="2026/12/24">
+<meta name="citation_doi" content="10.5281/zenodo.25607714">
+<meta name="citation_pdf_url" content="https://zenodo.org/records/25607714/files/Generalized-Yang-Periodicity-Skander-Jeddi.pdf?download=1">
 <link rel="canonical" href="https://uberfap.github.io/research/generalized-yang-periodicity/">
 <link rel="stylesheet" href="/assets/portfolio-db198893.css">
-<link rel="stylesheet" href="/assets/research.css?v=review-drafts-20261223">
+<link rel="stylesheet" href="/assets/research.css?v=4dc967b881">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/appearance.css?v=6590df5c53">
 <script src="/assets/appearance.js?v=65027d0821"></script>
 <style>
+/* Small local additions to the shared research design. */
+.generalized-paper .formula { white-space: normal; overflow-wrap: anywhere; }
+.generalized-paper .actions > a { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+.generalized-paper .verification-stats {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; margin-block: 1.25rem;
+}
+.generalized-paper .verification-stats > div { min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 1rem; }
+.generalized-paper .verification-stats dt { color: var(--muted); font-size: .79rem; line-height: 1.4; }
+.generalized-paper .verification-stats dd { margin: .25rem 0 0; font: 650 clamp(1.3rem,4vw,1.9rem)/1.2 var(--mono); letter-spacing: -.05em; }
+.generalized-paper .proof-ranks { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-block: 1.25rem; }
+.generalized-paper .proof-ranks > div { min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 1rem; }
+.generalized-paper .proof-ranks dt { font-weight: 650; }
+.generalized-paper .proof-ranks dd { margin: .3rem 0 0; color: var(--muted); }
+.generalized-paper .verification-sha { display: block; margin-block: .35rem; overflow-wrap: anywhere; font-size: .8rem; }
+.generalized-paper .historical-panel { border: 1px solid var(--line); border-radius: 8px; padding: 1rem; min-width: 0; }
+.generalized-paper .historical-panel summary { font-weight: 650; }
+@media (max-width: 560px) {
+  .generalized-paper .verification-stats, .generalized-paper .proof-ranks { grid-template-columns: minmax(0,1fr); gap: .5rem; }
+  .generalized-paper .verification-stats > div { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+  .generalized-paper .verification-stats dd { margin: 0; flex: 0 0 auto; }
+}
+
 /* Local status tracker. Existing shared research and appearance styles are unchanged. */
-  .generalized-tracker .research-hero h1 { max-width:18ch; }
+
   .generalized-tracker .formula { white-space: normal; overflow-wrap:anywhere; }
   .generalized-tracker .tracker-legend { list-style:none; padding:0; display:grid; gap:.3rem; margin:1rem 0 0; }
   .generalized-tracker .tracker-legend li { display:flex; align-items:baseline; gap:.5rem; }
@@ -50,6 +77,7 @@
     .generalized-tracker .progress-table tbody td { grid-template-columns:minmax(0,1fr); gap:.2rem; }
     .generalized-tracker .progress-table td .tracker-note { grid-column:1; }
   }
+
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -59,33 +87,95 @@
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
 </svg></button></div></header>
-
-<main id="main" class="shell research paper-page generalized-tracker">
+<main id="main" class="shell research paper-page generalized-paper">
 <header class="research-hero paper-hero">
-<p class="eyebrow">COMPLEX ANALYSIS / LEAN VERIFIED</p>
-<h1>Generalized Yang periodicity</h1>
-<p class="lead">Extending the periodicity theorem from the product <i>f</i> <i>f</i><sup>(<i>k</i>)</sup> to arbitrary positive powers of <i>f</i>.</p>
-<p class="muted">Skander Jeddi · Tracker updated <time datetime="2026-12-24">24 December 2026</time></p>
+<p class="eyebrow">COMPLEX ANALYSIS / PREPRINT · LEAN 4</p>
+<h1>On the Generalized Yang Periodicity Conjecture</h1>
+<p class="muted">Skander Jeddi · <time datetime="2026-12-24">24 December 2026</time> · 51 pages · Version 1</p>
 <div class="actions">
-<a class="primary" href="#progress">View progress</a>
-<a class="secondary" href="/research/yang-periodicity/">Original Yang theorem</a>
+<a class="primary" href="https://doi.org/10.5281/zenodo.25607713">Read on Zenodo ↗</a>
+<a class="secondary" href="https://zenodo.org/records/25607714/files/Generalized-Yang-Periodicity-Skander-Jeddi.pdf?download=1" type="application/pdf" download="Generalized-Yang-Periodicity-Skander-Jeddi.pdf">Direct PDF download</a>
+<a class="secondary" href="#formalization">Formal verification</a>
 </div>
-<p class="muted small">Research with substantial AI assistance. The unrestricted theorem for all positive exponents and derivative orders has passed a clean Lean build and transitive axiom audit on 24 December 2026. Independent human peer review and public release of the generalized proof remain outstanding. No novelty or priority claim is made.</p>
+<p class="muted small">Preprint, not independently peer-reviewed. The mathematical investigations, formal source development and writing involved substantial AI assistance. No novelty or priority claim is made.</p>
 </header>
 
-<section aria-labelledby="question">
-<h2 id="question">The question</h2>
-<p>Let <i>f</i> : ℂ → ℂ be entire and not a polynomial, with positive integers <i>n</i> and <i>k</i>. If a nonzero complex number <i>T</i> is a period of <i>P</i> = <i>f</i><sup><i>n</i></sup> <i>f</i><sup>(<i>k</i>)</sup>, must some positive integer multiple of <i>T</i> be a period of <i>f</i>?</p>
-<div class="theorem">
-<strong>Lean-verified theorem.</strong>
-<div class="formula" aria-label="If P of z plus T equals P of z for every complex z, then there exists an integer N at least one such that f of z plus N T equals f of z for all complex z.">
-<i>P</i>(<i>z</i> + <i>T</i>) = <i>P</i>(<i>z</i>) &nbsp; ⇒ &nbsp; ∃ <i>N</i> ≥ 1&nbsp; : &nbsp;<i>f</i>(<i>z</i> + <i>NT</i>) = <i>f</i>(<i>z</i>).
-</div>
-</div>
-<p>The generalized problem was formulated by Liu, Wei and Yu (2020). The aim here is to establish this implication without growth or zero-multiplicity assumptions. The exponent-one theorem, already available in a separate consolidated preprint with a unified Lean archive, is a baseline rather than a new result on this page.</p>
+<section aria-labelledby="abstract">
+<h2 id="abstract">Abstract</h2>
+<p>Yang’s generalized periodicity problem asks whether periodicity of <i>f</i><sup><i>n</i></sup> <i>f</i><sup>(<i>k</i>)</sup> forces a transcendental entire function <i>f</i> to be periodic. The preprint establishes the implication for every positive integer exponent <i>n</i> and derivative order <i>k</i>, without growth or zero-multiplicity assumptions. It combines logarithmic-derivative proximity estimates with differential-algebraic elimination by the transcendence rank of the raw jet field.</p>
+<p>The exponent-one case for derivative orders <i>k</i> ≥ 2 was established in the <a href="/research/yang-periodicity/">earlier consolidated preprint</a>. The new manuscript treats arbitrary positive powers, with a uniform higher-order argument and the separately handled first- and second-order boundary cases.</p>
 </section>
-<section aria-labelledby="progress">
-<h2 id="progress">Progress tracker</h2>
+<section id="question" aria-labelledby="main-theorem">
+<h2 id="main-theorem">Main theorem</h2>
+<div class="theorem">
+<strong>Generalized Yang periodicity for all positive integers <i>n</i> and <i>k</i>.</strong> Let <i>f</i> : ℂ → ℂ be entire and not a polynomial. Suppose that a nonzero complex number <i>T</i> is a period of <i>P</i>(<i>z</i>) = <i>f</i>(<i>z</i>)<sup><i>n</i></sup> <i>f</i><sup>(<i>k</i>)</sup>(<i>z</i>). Then some positive integer multiple of <i>T</i> is a period of <i>f</i>.
+<div class="formula" aria-label="For every complex z, P of z plus T equals P of z. There exists a positive integer N such that for every complex z, f of z plus N T equals f of z.">
+<i>P</i>(<i>z</i> + <i>T</i>) = <i>P</i>(<i>z</i>) for all <i>z</i> ∈ ℂ
+<br>⇒ &nbsp; ∃ <i>N</i> ∈ ℕ, <i>N</i> ≥ 1: &nbsp;<i>f</i>(<i>z</i> + <i>NT</i>) = <i>f</i>(<i>z</i>) for all <i>z</i> ∈ ℂ.
+</div>
+</div>
+<p>The conclusion is an existence statement: it does not assert that <i>T</i> itself is a period or give a numerical bound for <i>N</i>.</p>
+</section>
+<section aria-labelledby="method">
+<h2 id="method">Proof structure</h2>
+<p>Under a hypothetical failure of the periodicity conclusion, normalized-jet proximity estimates show that the common periodic product is nonconstant and has a zero. For <i>n</i> ≥ 2 and <i>k</i> ≥ 3 the proof then separates according to the transcendence degree <i>r</i> of the field generated by <i>f</i>, <i>f</i>′, …, <i>f</i><sup>(<i>k</i>−1)</sup> over the field of <i>T</i>-periodic meromorphic functions.</p>
+<dl class="proof-ranks">
+<div><dt>Rank 0</dt><dd>A finite translation orbit already forces a multiple period.</dd></div>
+<div><dt>Full rank <i>r</i> = <i>k</i></dt><dd>Independent normalized jets give a nonzero shift-evaluation determinant; Taylor-order bounds and Jensen’s formula contradict it.</dd></div>
+<div><dt>Rank 1</dt><dd>Ramified Laurent expansions and a global rational trace obstruct the hypothetical differential-algebraic relation.</dd></div>
+<div><dt>Intermediate ranks</dt><dd>Amplitude deformation, an exact residue dimension and tame Puiseux charts reduce the remaining cases to twisted-residue obstructions.</dd></div>
+</dl>
+<p>The first derivative uses three translated logarithmic derivatives. Exponent one at higher orders uses the earlier theorem, and the generalized second-order case combines a Darboux-polynomial obstruction with full-rank exclusion.</p>
+</section>
+<section aria-labelledby="formalization">
+<h2 id="formalization">Formal verification</h2>
+<p>The integrated theorem <code>Yang.GeneralizedAllOrders.generalized_yang_periodicity_entire</code> states the conclusion above for every positive natural exponent and derivative order, with no supplied mathematical obligations. The independent Mathlib-only formulation is also matched directly against the proved theorem.</p>
+<dl class="verification-stats" aria-label="Clean build and kernel audit results">
+<div><dt>Clean build jobs passed</dt><dd>4,094</dd></div>
+<div><dt>Imported Yang declarations audited</dt><dd>9,843</dd></div>
+<div><dt>Generalized declarations (subset)</dt><dd>3,055</dd></div>
+</dl>
+<p>The source archive contains 638 Lean modules forming the exact theorem import closure. The integrated source passed a clean warnings-as-errors build and a transitive kernel axiom audit on 24 December 2026 using Lean 4.24.0 and pinned Mathlib. The axiom union was exactly <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>; no admitted proofs or custom axioms.</p>
+<div class="actions">
+<a class="primary" href="https://zenodo.org/records/25607714/files/generalized-yang-periodicity-lean.zip?download=1" type="application/zip" download="generalized-yang-periodicity-lean.zip">Lean source archive (ZIP)</a>
+<a class="secondary" href="https://zenodo.org/records/25607714/files/generalized-yang-periodicity-lean.zip.sha256?download=1" download="generalized-yang-periodicity-lean.zip.sha256">SHA-256 checksum</a>
+</div>
+<p class="muted small">Source archive: <code>generalized-yang-periodicity-lean.zip</code> (1,488,505 bytes). SHA-256:<code class="verification-sha">8dc9779dde6bdb27b0a485a7dabbc622e5d524a33dda88d8b95ef57933ed83d7</code></p>
+<p>The archive contains the independently formulated statement (<code>Yang/GeneralizedAllOrdersStatement.lean</code>), the expanded theorem and final axiom-audit script, the build and audit record (<code>BUILD-AUDIT.txt</code>), pinned dependencies, <code>README.md</code> and <code>reproduce.sh</code>. The formal theorem establishes the stated mathematical conclusion; it is not a claim that every exposition step in the paper was transcribed in Lean, or a substitute for independent human peer review.</p>
+</section>
+<section aria-labelledby="scope">
+<h2 id="scope">Scope</h2>
+<p>The theorem concerns nonpolynomial entire functions, with arbitrary positive integer powers and derivative orders. It requires no finite-order, hyper-order, growth, or zero-multiplicity condition. It does not cover meromorphic functions with poles or arbitrary polynomial differential expressions. The earlier theorem for <i>n</i> = 1 and <i>k</i> ≥ 2 remains available with its own <a href="/research/yang-periodicity/">paper and public verification record</a>.</p>
+</section>
+<section aria-labelledby="citation">
+<h2 id="citation">Citation</h2>
+<p>Skander Jeddi. <cite>On the Generalized Yang Periodicity Conjecture</cite>. Preprint, version 1, Zenodo, 24 December 2026. DOI: <a href="https://doi.org/10.5281/zenodo.25607714">10.5281/zenodo.25607714</a>.</p>
+<p class="actions"><a class="secondary" href="https://zenodo.org/records/25607714/files/generalized-yang-periodicity-manuscript-source.zip?download=1" type="application/zip" download="generalized-yang-periodicity-manuscript-source.zip">Manuscript source (ZIP)</a></p>
+<details class="paper-citation">
+<summary>Show BibTeX</summary>
+<pre><code>@unpublished{jeddi2026generalizedyang,
+  author = {Skander Jeddi},
+  title = {On the Generalized {Yang} Periodicity Conjecture},
+  year = {2026},
+  month = dec,
+  note = {Preprint, version 1, Zenodo},
+  doi = {10.5281/zenodo.25607714},
+  url = {https://doi.org/10.5281/zenodo.25607714}
+}</code></pre>
+</details>
+</section>
+<section aria-labelledby="history">
+<h2 id="history">Research history</h2>
+<ul class="paper-history">
+<li><time datetime="2026-12-23">23 December 2026</time>: Original exponent-one theorem consolidated in a single public preprint and Lean source archive.</li>
+<li><time datetime="2026-12-24">24 December 2026</time>: Generalized second-order endpoint; internally reviewed low-order results, including the uniform fourth-order theorem for all positive exponents, uniform-exponent and large-order arguments; the nonintegral critical obstruction removed the initial divisibility restriction. Separate rank-exclusion results; the square-power theorem is now mathematically complete at every derivative order k ≥ 2. Further formalization paused while global arguments are developed. Later the complete unrestricted mathematical synthesis passed an independent internal audit.</li>
+<li><time datetime="2026-12-24">24 December 2026</time>: The unrestricted Lean endpoint passed its clean hosted build and full axiom audit, covering all positive exponents and derivative orders.</li>
+
+<li><time datetime="2026-12-24">24 December 2026</time>: generalized manuscript and reproducible formal source released on <a href="https://doi.org/10.5281/zenodo.25607714">Zenodo</a>.</li>
+</ul>
+<details id="progress" class="paper-citation generalized-tracker historical-panel">
+<summary>Historical progress tracker (24 December 2026)</summary>
+<p class="muted small">The following is the last pre-publication research-status snapshot. References to work awaiting public release describe that historical stage. Earlier isolated proof routes are listed for context; the integrated theorem now covers every positive parameter pair. This tracker is not a claim of separate formal verification of each earlier argument.</p>
 <p>Each row records the exact mathematical scope, independent internal audit, and Lean status. The rows with complete arguments concern the periodicity implication above; overlapping families are listed separately to make the extent of progress clear. The final row records the unrestricted theorem. Earlier scopes are now covered by that single verified endpoint, even where an earlier order-specific route was not separately formalized.</p>
 <ul class="tracker-legend" aria-label="Status legend">
 <li><span class="tracker-mark checked" aria-hidden="true">✓</span> <span><strong>Checked</strong>: completed for the stated scope</span></li>
@@ -110,9 +200,7 @@
 <tr role="row"><th scope="row" role="rowheader"><span class="tracker-scope">All positive <i>n</i> and <i>k</i></span><span class="tracker-note">Complete unrestricted mathematical proof; the new all-order argument combines amplitude degeneration, frequency-isolated residues and the analytic determinant. The first-order boundary and previously verified exponent-one theorem are included.</span></th><td role="cell"><span class="tracker-mobile-label" aria-hidden="true">Mathematical proof</span><span class="tracker-status checked"><span class="tracker-mark" aria-hidden="true">✓</span><span>Complete</span></span></td><td role="cell"><span class="tracker-mobile-label" aria-hidden="true">Independent internal audit</span><span class="tracker-status checked"><span class="tracker-mark" aria-hidden="true">✓</span><span>Independent internal audit passed</span></span></td><td role="cell"><span class="tracker-mobile-label" aria-hidden="true">Lean</span><span class="tracker-status checked"><span class="tracker-mark" aria-hidden="true">✓</span><span>Verified</span></span><span class="tracker-note">Via the unrestricted theorem</span></td></tr>
 </tbody></table>
 <p class="muted small">All rows are now covered by the same unconditional Lean theorem for every positive n and k. This certifies the stated periodicity conclusions, not necessarily every earlier proof route independently.</p>
-</section>
-<section aria-labelledby="partial-results">
-<h2 id="partial-results">Supporting lemmas and earlier proof routes</h2>
+<h3 id="partial-results" style="margin-top:1.6rem;margin-bottom:.75rem">Supporting lemmas and earlier proof routes</h3>
 <p>These historical results concern algebraic phase ranks and critical scaling. They are not standalone periodicity theorems. The final global proof uses a shorter route: earlier conditional lemmas have not all been separately formalized and are no longer blockers.</p>
 <table class="progress-table" aria-describedby="partial-table-description" role="table">
 <caption id="partial-table-description" class="tracker-visually-hidden">Partial results, conditional steps and open proof candidates</caption>
@@ -132,29 +220,20 @@
 <strong>Remaining work.</strong>
 <p>There is no outstanding parameter pair in the unconditional Lean theorem. Independent human peer review and public release of the generalized manuscript and Lean source remain outstanding. This tracker makes no priority claim.</p>
 </div>
-</section>
-<section aria-labelledby="formalization">
-<h2 id="formalization">Formal verification</h2>
-<p><strong>Unrestricted theorem:</strong> <code class="tracker-code">Yang.GeneralizedAllOrders.generalized_yang_periodicity_entire</code> states the implication above directly for every positive integer n and k, with no supplied mathematical obligations, growth assumptions or zero-multiplicity assumptions. The final source compiled from a clean checkout with warnings treated as errors, using Lean 4.24.0 and pinned Mathlib, on 24 December 2026. All 4,094 build jobs passed, followed by a transitive audit of 9,843 imported Yang kernel declarations (3,055 generalized declarations). The only axioms used were <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>; no <code>sorryAx</code> or custom axioms. The generalized source and manuscript remain private pending a separate release decision.</p>
-<p><strong>Generalized second derivative:</strong> The full all-positive-exponent endpoint is <code class="tracker-code">Yang.GeneralizedSecondOrder.generalized_yang_periodicity_k2_all_positive</code>. The newly generalized <i>n</i> ≥ 2 argument is checked directly; the <i>n</i> = 1 case uses the existing theorem. A Mathlib-only standalone formulation is compiled independently and matched against the full theorem.</p>
-<p>The exact integrated endpoint passed a clean internal build and transitive audit of 703 generalized and 3,113 total imported Yang kernel declarations across the final 3,580-job clean build, including generated and private helpers, with only <code>propext</code>, <code>Quot.sound</code>, and <code>Classical.choice</code> as permitted axioms. The generalized source archive is not published here yet.</p>
-<p>The original exponent-one consolidated preprint and its public source, DOI and kernel replay record remain available on the <a href="/research/yang-periodicity/#formalization">original Yang periodicity page</a>. Their verification does not by itself certify any of the new higher-exponent cases.</p>
-</section>
-<section aria-labelledby="method">
-<h2 id="method">Research programme</h2>
-<p>The common approach pairs logarithmic-derivative estimates with finite shift-evaluation determinants and local Taylor parameter bounds. The remaining algebraic problems are addressed through differential phase varieties, weighted limits, residue fields, and trace obstructions. A separate normalized-Wronskian argument gives the uniform large-exponent bound.</p>
-<p>The aim is to replace order-specific calculations with general arguments wherever possible, while retaining independent mathematical checks and exact symbolic verification of finite identities. The final global argument combines finite shift determinants with the rank-one trace obstruction and the intermediate-rank amplitude degeneration, tame Puiseux graph and twisted-residue obstruction.</p>
-<p class="muted small">This page records research status rather than a published proof. A manuscript and generalized formalization archive will be linked after a separate release decision.</p>
-</section>
-<section aria-labelledby="history">
-<h2 id="history">Progress history</h2>
-<ul class="paper-history">
-<li><time datetime="2026-12-23">23 December 2026</time>: Original exponent-one theorem consolidated in a single public preprint and Lean source archive.</li>
-<li><time datetime="2026-12-24">24 December 2026</time>: Generalized second-order endpoint; internally reviewed low-order results, including the uniform fourth-order theorem for all positive exponents, uniform-exponent and large-order arguments; the nonintegral critical obstruction removed the initial divisibility restriction. Separate rank-exclusion results; the square-power theorem is now mathematically complete at every derivative order k ≥ 2. Further formalization paused while global arguments are developed. Later the complete unrestricted mathematical synthesis passed an independent internal audit.</li>
-<li><time datetime="2026-12-24">24 December 2026</time>: The unrestricted Lean endpoint passed its clean hosted build and full axiom audit, covering all positive exponents and derivative orders.</li>
-</ul>
+
+</details>
 </section>
 </main>
+<script>
+(function () {
+  var history = document.getElementById("progress");
+  function revealHistoricalTracker() {
+    if (location.hash === "#partial-results") history.open = true;
+  }
+  window.addEventListener("hashchange", revealHistoricalTracker);
+  revealHistoricalTracker();
+}());
+</script>
 <footer class="shell site-footer"><span>uberfap</span><div><a href="/research/">Research</a><a href="https://github.com/uberfap">GitHub</a></div></footer>
 </body>
 </html>
