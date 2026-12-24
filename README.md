@@ -24,6 +24,10 @@ with only the standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 The [historical second-order Lean archive](lean/yang-periodicity/yang-periodicity-lean.zip),
 earlier order-specific pages and PDFs remain available for earlier citations.
 
+## Research in progress
+
+- [Generalized Yang periodicity](research/generalized-yang-periodicity/): separate result-by-result tracker for mathematical proof, independent internal audit, and Lean status. The new manuscript is in preparation; no generalized proof archive is hosted yet. The original exponent-one preprint and archive remain unchanged.
+
 ## Research drafts
 
 The following AI-assisted manuscripts are available for review. They are not independently peer-reviewed or submitted, and make no novelty or priority claim. Only the PDFs and summaries are hosted here.
