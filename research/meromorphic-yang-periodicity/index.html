@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Generalized Yang periodicity for meromorphic functions with a pole | uberfap</title>
-<meta name="description" content="A formally verified generalized Yang periodicity theorem for meromorphic functions with a pole, covering all exponents and derivative orders at least two.">
+<meta name="description" content="A formally verified generalized Yang periodicity theorem for transcendental meromorphic functions, covering every positive exponent and derivative order.">
 <meta name="citation_title" content="Generalized Yang periodicity for meromorphic functions with a pole">
 <meta name="citation_author" content="Skander Jeddi">
 <meta name="citation_publication_date" content="2026/12/24">
-<meta name="citation_doi" content="10.5281/zenodo.25614324">
-<meta name="citation_pdf_url" content="https://zenodo.org/records/25614324/files/Generalized-Yang-Meromorphic-Periodicity-Skander-Jeddi.pdf?download=1">
+<meta name="citation_doi" content="10.5281/zenodo.25615728">
+<meta name="citation_pdf_url" content="https://zenodo.org/records/25615728/files/Generalized-Yang-Meromorphic-Periodicity-Skander-Jeddi.pdf?download=1">
 <link rel="canonical" href="https://uberfap.github.io/research/meromorphic-yang-periodicity/">
 <link rel="stylesheet" href="/assets/portfolio-db198893.css">
 <link rel="stylesheet" href="/assets/research.css?v=4dc967b881">
@@ -48,36 +48,36 @@
 <header class="research-hero paper-hero">
 <p class="eyebrow">COMPLEX ANALYSIS / PREPRINT · LEAN 4</p>
 <h1>Generalized Yang periodicity for meromorphic functions with a pole</h1>
-<p class="muted">Skander Jeddi · <time datetime="2026-12-24">24 December 2026</time> · 13 pages · Version 1</p>
+<p class="muted">Skander Jeddi · <time datetime="2026-12-24">24 December 2026</time> · 19 pages · Version 2</p>
 <div class="actions">
 <a class="primary" href="https://doi.org/10.5281/zenodo.25614323">Read on Zenodo ↗</a>
-<a class="secondary" href="https://zenodo.org/records/25614324/files/Generalized-Yang-Meromorphic-Periodicity-Skander-Jeddi.pdf?download=1" type="application/pdf" download="Generalized-Yang-Meromorphic-Periodicity-Skander-Jeddi.pdf">Direct PDF download</a>
+<a class="secondary" href="https://zenodo.org/records/25615728/files/Generalized-Yang-Meromorphic-Periodicity-Skander-Jeddi.pdf?download=1" type="application/pdf" download="Generalized-Yang-Meromorphic-Periodicity-Skander-Jeddi.pdf">Direct PDF download</a>
 <a class="secondary" href="#formalization">Formal verification</a>
 </div>
 <p class="muted small">Preprint, not independently peer-reviewed. The research, formalization and writing involved substantial AI assistance. No novelty or priority claim is made.</p>
 </header>
 <section aria-labelledby="abstract">
 <h2 id="abstract">Abstract</h2>
-<p>This companion to the <a href="/research/generalized-yang-periodicity/">generalized Yang theorem for entire functions</a> treats meromorphic functions on ℂ with at least one pole. It extends the normalized-jet determinant method to the joint reduced zero and pole divisor of the periodic product, using a one-parameter Laurent coefficient grading at common poles. The dependent-rank argument also simplifies: a pole of the product provides independence of its derivatives and leads to a direct principal-part obstruction in the mathematical manuscript.</p>
+<p>This companion to the <a href="/research/generalized-yang-periodicity/">generalized Yang theorem for entire functions</a> treats meromorphic functions on ℂ with at least one pole. Version 2 establishes the unified theorem for all transcendental meromorphic functions and all positive integer exponents and derivative orders. The pole-case proof extends the normalized-jet determinant method to the joint reduced zero and pole divisor of the periodic product, using a one-parameter Laurent coefficient grading at common poles. The dependent-rank argument also simplifies: a pole of the product provides independence of its derivatives and leads to a direct principal-part obstruction in the mathematical manuscript. The version 2 appendix proves the known first-order and exponent-one odd-order pole cases; the previously established entire theorem supplies the pole-free case.</p>
 </section>
 <section aria-labelledby="main-theorem">
 <h2 id="main-theorem">Main theorem</h2>
 <div class="theorem">
-<strong>Generalized Yang periodicity for meromorphic functions with a pole.</strong> Let <i>f</i> be meromorphic on ℂ with at least one pole, let <i>n</i>, <i>k</i> ≥ 2 be integers, and let <i>T</i> ≠ 0 be a complex number. If <i>P</i> = <i>f</i><sup><i>n</i></sup> <i>f</i><sup>(<i>k</i>)</sup> is <i>T</i>-periodic, then some positive integer multiple of <i>T</i> is a period of <i>f</i>.
+<strong>Unified generalized Yang periodicity.</strong> Let <i>f</i> be a nonpolynomial meromorphic function on ℂ, let <i>n</i>, <i>k</i> ≥ 1 be integers, and let <i>T</i> ≠ 0 be a complex number. If <i>P</i> = <i>f</i><sup><i>n</i></sup> <i>f</i><sup>(<i>k</i>)</sup> is <i>T</i>-periodic, then some positive integer multiple of <i>T</i> is a period of <i>f</i>.
 <div class="formula" aria-label="P of z plus T equals P of z implies there exists a positive integer q such that f of z plus q T equals f of z, as meromorphic functions.">
 <i>P</i>(<i>z</i> + <i>T</i>) = <i>P</i>(<i>z</i>)
 <br>⇒ &nbsp; ∃ <i>q</i> ∈ ℕ, <i>q</i> ≥ 1: &nbsp;<i>f</i>(<i>z</i> + <i>qT</i>) = <i>f</i>(<i>z</i>).
 </div>
 </div>
-<p>The equalities are identities of meromorphic functions, not arbitrary assigned values at poles. The pole hypothesis and periodic product also force transcendence, without assuming it separately. The theorem requires no growth or pole-multiplicity restrictions.</p>
+<p>The equalities are identities of meromorphic functions, not arbitrary assigned values at poles. The nonpolynomial hypothesis is necessary in the unified statement. For functions with a genuine pole, periodicity of the product forces transcendence automatically. The theorem requires no growth or pole-multiplicity restrictions.</p>
 <div class="theorem">
-<strong>Even-order scalar rigidity.</strong> For positive <i>n</i> and positive even <i>k</i>, the same pole and periodic-product hypotheses imply
+<strong>Even-order scalar rigidity.</strong> For positive <i>n</i> and positive even <i>k</i>, if <i>f</i> has at least one pole, the periodic-product hypothesis implies
 <div class="formula" aria-label="There exists a complex zeta such that zeta to the power n plus one equals one, and f of z plus T equals zeta times f of z.">
 ∃ ζ ∈ ℂ: &nbsp;ζ<sup><i>n</i>+1</sup> = 1, &nbsp;<i>f</i>(<i>z</i> + <i>T</i>) = ζ<i>f</i>(<i>z</i>).
 </div>
 Hence (<i>n</i>+1)<i>T</i> is a period. This scalar assertion is separately verified in Lean.
 </div>
-<p>The stronger scalar conclusion also holds mathematically when one pole is nonresonant, including odd <i>k</i> with <i>n</i> ≥ 2 and a pole of order <i>b</i> satisfying <i>k</i> &gt; <i>b</i>(<i>n</i>−1). This odd-order sharpening is a manuscript result, not a separately certified Lean theorem. In the general resonant odd-order case only existence of a positive multiplier is established.</p>
+<p>For first order, the scalar conclusion holds for every transcendental meromorphic function. For exponent one and odd derivative order with a genuine pole, translation acts by a sign; both boundaries are verified in version 2. The stronger scalar conclusion also holds mathematically when one pole is nonresonant, including odd <i>k</i> with <i>n</i> ≥ 2 and a pole of order <i>b</i> satisfying <i>k</i> &gt; <i>b</i>(<i>n</i>−1). This odd-order sharpening is a manuscript result, not a separately certified Lean theorem. In the general resonant odd-order case only existence of a positive multiplier is established.</p>
 </section>
 <section aria-labelledby="method">
 <h2 id="method">Proof structure</h2>
@@ -87,33 +87,35 @@ Hence (<i>n</i>+1)<i>T</i> is a period. This scalar assertion is separately veri
 <div><dt>Rank one</dt><dd>The earlier differential-algebraic trace argument applies directly to the meromorphic field; a pole ensures the product and its derivative are nonzero.</dd></div>
 <div><dt>Intermediate ranks</dt><dd>The amplitude and tame-chart construction remains applicable. The manuscript uses pole-induced independence to separate all Laurent principal-part coefficients and obtain an apolar contradiction.</dd></div>
 </dl>
-<p>The formalization reuses the established frequency obstruction after deriving its pole-induced hypotheses. It is not a claim that every exposition step or the streamlined principal-part argument is transcribed verbatim in Lean.</p>
+<p>Version 2 adds the first-order simple-level argument and exponent-one odd-order primitive, weighted holomorphic unit-bound and drift-elimination arguments. The formalization of the intermediate ranks reuses the established frequency obstruction after deriving its pole-induced hypotheses. It is not a claim that every exposition step or the streamlined principal-part argument is transcribed verbatim in Lean.</p>
 </section>
 <section aria-labelledby="formalization">
 <h2 id="formalization">Formal verification</h2>
-<p>The exact endpoint <code>Yang.GeneralizedMeromorphic.generalized_yang_periodicity_meromorphic_all_ge_two</code> proves the meromorphic-germ statement for <i>n</i>, <i>k</i> ≥ 2. The expanded function-level version <code>generalized_yang_periodicity_meromorphic_pole</code> covers <i>n</i> ≥ 2 and <i>k</i> ≥ 3; <code>meromorphic_even_scalar_return</code> and <code>meromorphic_even_sharp_return</code> establish the even-order conclusions separately.</p>
+<p>The unconditional endpoint <code>Yang.GeneralizedMeromorphic.unified_meromorphic_yang_all_positive</code> proves the meromorphic-germ statement for every positive <i>n</i>, <i>k</i> and every nonpolynomial meromorphic function. The expanded function-level version <code>generalized_yang_periodicity_meromorphic_all_positive</code> expresses equality on punctured neighborhoods at every point, including poles and removable exceptional values. Neither theorem assumes any unproved pole-case or entire-case input. The first-order and exponent-one odd-order pole boundaries and even-order scalar results are also verified.</p>
 <dl class="verification-stats" aria-label="Successful hosted build and kernel audit">
-<div><dt>Strict build jobs completed</dt><dd>3,674</dd></div>
-<div><dt>Imported Yang declarations audited</dt><dd>5,445</dd></div>
-<div><dt>New meromorphic declarations</dt><dd>453</dd></div>
-<div><dt>Exact source modules</dt><dd>287</dd></div>
+<div><dt>Strict build jobs completed</dt><dd>4,138</dd></div>
+<div><dt>Imported Yang declarations audited</dt><dd>10,454</dd></div>
+<div><dt>Meromorphic declarations</dt><dd>611</dd></div>
+<div><dt>Unified declarations</dt><dd>27</dd></div>
+<div><dt>Exact source modules</dt><dd>676</dd></div>
 </dl>
-<p>The exact theorem passed two local strict compilations with independent audits and a successful hosted build and axiom audit on 24 December 2026, using Lean 4.24.0 and pinned Mathlib. The complete audit allowed only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The source archive includes the exact transitive closure, formal statement and audit, source hashes and hosted verification excerpts.</p>
+<p>The exact unified theorem passed an independent local strict rebuild and audit and a successful hosted build and final axiom audit on 24 December 2026, using Lean 4.24.0 and pinned Mathlib. The complete audit allowed only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The source archive includes the exact transitive closure, formal statement and audit, source hashes and hosted verification excerpts.</p>
 <div class="actions">
-<a class="primary" href="https://zenodo.org/records/25614324/files/generalized-yang-meromorphic-lean.zip?download=1" type="application/zip" download="generalized-yang-meromorphic-lean.zip">Lean source archive (ZIP)</a>
-<a class="secondary" href="https://zenodo.org/records/25614324/files/generalized-yang-meromorphic-lean.zip.sha256?download=1" download="generalized-yang-meromorphic-lean.zip.sha256">SHA-256 checksum</a>
+<a class="primary" href="https://zenodo.org/records/25615728/files/generalized-yang-meromorphic-unified-lean.zip?download=1" type="application/zip" download="generalized-yang-meromorphic-unified-lean.zip">Lean source archive (ZIP)</a>
+<a class="secondary" href="https://zenodo.org/records/25615728/files/generalized-yang-meromorphic-unified-lean.zip.sha256?download=1" download="generalized-yang-meromorphic-unified-lean.zip.sha256">SHA-256 checksum</a>
 </div>
-<p class="muted small">Source archive: <code>generalized-yang-meromorphic-lean.zip</code> (779,307 bytes). SHA-256:<code class="verification-sha">f7fa71cb9fc05a7ceed1fe7e1dfb207c62f4ae16ef903d7e953b571d61365789</code></p>
+<p class="muted small">Source archive: <code>generalized-yang-meromorphic-unified-lean.zip</code> (1,607,267 bytes). SHA-256:<code class="verification-sha">913ea0376a6d631ba45b6907043873208cf773a463bd5e600cd575008b00e1f1</code></p>
 </section>
 <section aria-labelledby="scope">
 <h2 id="scope">Scope and related work</h2>
-<p>The theorem covers meromorphic functions with a pole and exponents and derivative orders at least two. First-order results and the exponent-one odd-order meromorphic case are known in the literature and are not claimed here as new formal results. There is no claim of an independently peer-reviewed proof or of a sharp period multiplier in every resonant case.</p>
+<p>The unified theorem covers every transcendental meromorphic function on ℂ and all positive integer exponents and derivative orders. First-order and exponent-one odd-order pole results are known in the literature; version 2 gives self-contained proofs of those boundaries and formally checks them in the unified development. No novelty or priority claim, independent human peer review, or universal sharp period multiplier is asserted.</p>
 <p>For the pole-free setting, see the earlier <a href="/research/generalized-yang-periodicity/">entire-function preprint and formalization</a>, which covers every positive integer exponent and derivative order for nonpolynomial entire functions.</p>
 </section>
 <section aria-labelledby="citation">
 <h2 id="citation">Citation</h2>
-<p>Skander Jeddi. <cite>Generalized Yang periodicity for meromorphic functions with a pole</cite>. Preprint, version 1, Zenodo, 24 December 2026. DOI: <a href="https://doi.org/10.5281/zenodo.25614324">10.5281/zenodo.25614324</a>.</p>
-<p class="actions"><a class="secondary" href="https://zenodo.org/records/25614324/files/generalized-yang-meromorphic-manuscript-source.zip?download=1" type="application/zip" download="generalized-yang-meromorphic-manuscript-source.zip">Manuscript source (ZIP)</a><a class="secondary" href="https://zenodo.org/records/25614324/files/generalized-yang-meromorphic-manuscript-source.zip.sha256?download=1" download="generalized-yang-meromorphic-manuscript-source.zip.sha256">Manuscript SHA-256 checksum</a></p>
+<p>Skander Jeddi. <cite>Generalized Yang periodicity for meromorphic functions with a pole</cite>. Preprint, version 2, Zenodo, 24 December 2026. DOI: <a href="https://doi.org/10.5281/zenodo.25615728">10.5281/zenodo.25615728</a>.</p>
+<p class="muted small">Earlier version: <a href="https://doi.org/10.5281/zenodo.25614324">Version 1</a>, 13 pages; <a href="https://doi.org/10.5281/zenodo.25614323">all versions (concept DOI)</a>.</p>
+<p class="actions"><a class="secondary" href="https://zenodo.org/records/25615728/files/generalized-yang-meromorphic-manuscript-source.zip?download=1" type="application/zip" download="generalized-yang-meromorphic-manuscript-source.zip">Manuscript source (ZIP)</a><a class="secondary" href="https://zenodo.org/records/25615728/files/generalized-yang-meromorphic-manuscript-source.zip.sha256?download=1" download="generalized-yang-meromorphic-manuscript-source.zip.sha256">Manuscript SHA-256 checksum</a></p>
 <details class="paper-citation">
 <summary>Show BibTeX</summary>
 <pre><code>@unpublished{jeddi2026meromorphicyang,
@@ -121,9 +123,9 @@ Hence (<i>n</i>+1)<i>T</i> is a period. This scalar assertion is separately veri
   title = {Generalized {Yang} periodicity for meromorphic functions with a pole},
   year = {2026},
   month = dec,
-  note = {Preprint, version 1, Zenodo},
-  doi = {10.5281/zenodo.25614324},
-  url = {https://doi.org/10.5281/zenodo.25614324}
+  note = {Preprint, version 2, Zenodo},
+  doi = {10.5281/zenodo.25615728},
+  url = {https://doi.org/10.5281/zenodo.25615728}
 }</code></pre>
 </details>
 </section>
