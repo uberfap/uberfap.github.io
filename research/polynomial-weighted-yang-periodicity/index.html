@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polynomial-weighted Yang periodicity for all positive derivative orders | uberfap</title>
+<meta name="description" content="Classical polynomial-weighted Yang periodicity theorem for nonpolynomial meromorphic functions and all positive derivative orders.">
+<meta name="citation_title" content="Polynomial-weighted Yang periodicity for all positive derivative orders">
+<meta name="citation_author" content="Skander Jeddi">
+<meta name="citation_publication_date" content="2026/12/25">
+<meta name="citation_doi" content="10.5281/zenodo.25635891">
+<meta name="citation_pdf_url" content="https://zenodo.org/records/25635891/files/Polynomial-Weighted-Yang-Periodicity-Skander-Jeddi.pdf?download=1">
+<link rel="canonical" href="https://uberfap.github.io/research/polynomial-weighted-yang-periodicity/">
+<link rel="stylesheet" href="/assets/portfolio-db198893.css">
+<link rel="stylesheet" href="/assets/research.css?v=4dc967b881">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/appearance.css?v=6590df5c53">
+<script src="/assets/appearance.js?v=65027d0821"></script>
+<style>
+.polynomial-paper .formula { white-space: normal; overflow-wrap: anywhere; }
+.polynomial-paper .actions > a { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+.polynomial-paper .verification-stats, .polynomial-paper .proof-ranks {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; margin-block: 1.25rem;
+}
+.polynomial-paper .verification-stats > div, .polynomial-paper .proof-ranks > div {
+  min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 1rem;
+}
+.polynomial-paper .verification-stats dt { color: var(--muted); font-size: .79rem; line-height: 1.4; }
+.polynomial-paper .verification-stats dd { margin: .25rem 0 0; font: 650 clamp(1.3rem,4vw,1.9rem)/1.2 var(--mono); letter-spacing: -.05em; }
+.polynomial-paper .proof-ranks dt { font-weight: 650; }
+.polynomial-paper .proof-ranks dd { margin: .3rem 0 0; color: var(--muted); }
+.polynomial-paper .verification-sha { display: block; margin-block: .35rem; overflow-wrap: anywhere; font-size: .8rem; }
+@media (max-width: 560px) {
+  .polynomial-paper .verification-stats, .polynomial-paper .proof-ranks { grid-template-columns: minmax(0,1fr); gap: .5rem; }
+  .polynomial-paper .verification-stats > div { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+  .polynomial-paper .verification-stats dd { margin: 0; flex: 0 0 auto; }
+}
+</style>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell navigation"><a class="wordmark" href="/" aria-label="uberfap home">uberfap<span>.</span></a><nav aria-label="Primary navigation"><a href="/research/" aria-current="location">Research</a><a href="/#projects">Projects</a><a href="https://github.com/uberfap">GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a></nav><button type="button" id="appearance" aria-label="Toggle theme" hidden>
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<g class="system"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></g>
+<path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg></button></div></header>
+<main id="main" class="shell research paper-page polynomial-paper">
+<header class="research-hero paper-hero">
+<p class="eyebrow">COMPLEX ANALYSIS / CLASSICAL PREPRINT</p>
+<h1>Polynomial-weighted Yang periodicity for all positive derivative orders</h1>
+<p class="muted">Skander Jeddi · <time datetime="2026-12-25">25 December 2026</time> · 19 pages</p>
+<div class="actions">
+<a class="primary" href="https://doi.org/10.5281/zenodo.25635891">Read on Zenodo ↗</a>
+<a class="secondary" href="https://zenodo.org/records/25635891/files/Polynomial-Weighted-Yang-Periodicity-Skander-Jeddi.pdf?download=1" type="application/pdf" download="Polynomial-Weighted-Yang-Periodicity-Skander-Jeddi.pdf">Direct PDF download</a>
+<a class="secondary" href="#verification">Verification status</a>
+</div>
+<p class="muted small">Classical AI-assisted preprint; four internal mathematical audits, no independent expert human peer review or new Lean certification. No novelty or priority claim is made.</p>
+</header>
+<section aria-labelledby="abstract">
+<h2 id="abstract">Abstract</h2>
+<p>The polynomial-weighted formulation extends the <a href="/research/meromorphic-yang-periodicity/">generalized monomial Yang theorem</a> by replacing a power of <i>f</i> with an arbitrary nonconstant complex polynomial evaluated at <i>f</i>. The manuscript establishes finite periodic return at every positive derivative order, without growth, omitted-value, zero-multiplicity or pole-multiplicity restrictions.</p>
+</section>
+<section aria-labelledby="main-theorem">
+<h2 id="main-theorem">Main theorem</h2>
+<div class="theorem">
+<strong>Polynomial-weighted Yang periodicity.</strong> Let <i>Q</i> ∈ ℂ[<i>X</i>] be a nonconstant polynomial, <i>f</i> a nonpolynomial meromorphic function on ℂ, <i>k</i> ≥ 1 an integer and <i>T</i> ≠ 0. If <i>P</i> = <i>Q</i>(<i>f</i>) <i>f</i><sup>(<i>k</i>)</sup> is <i>T</i>-periodic, then some positive integer multiple of <i>T</i> is a period of <i>f</i>.
+<div class="formula" aria-label="Periodicity of Q of f times the kth derivative of f implies a positive integer multiple period of f, as meromorphic functions.">
+<i>Q</i>(<i>f</i>(<i>z</i>+<i>T</i>)) <i>f</i><sup>(<i>k</i>)</sup>(<i>z</i>+<i>T</i>) = <i>Q</i>(<i>f</i>(<i>z</i>)) <i>f</i><sup>(<i>k</i>)</sup>(<i>z</i>)
+<br>⇒ &nbsp; ∃ <i>q</i> ∈ ℕ, <i>q</i> ≥ 1: &nbsp;<i>f</i>(<i>z</i>+<i>qT</i>) = <i>f</i>(<i>z</i>).
+</div>
+</div>
+<p>All equalities are identities of meromorphic functions. The nonpolynomial hypothesis excludes degenerate cases, such as a polynomial of degree less than the derivative order.</p>
+<div class="theorem">
+<strong>Power-weight corollary.</strong> For every nonconstant complex polynomial <i>Q</i><sub>0</sub> and positive integer <i>n</i>, periodicity of <i>Q</i><sub>0</sub>(<i>f</i>)<sup><i>n</i></sup> <i>f</i><sup>(<i>k</i>)</sup> also implies a period <i>qT</i>, by taking <i>Q</i> = <i>Q</i><sub>0</sub><sup><i>n</i></sup>.
+</div>
+<p><strong>Multiplier bound in specified cases:</strong> If <i>d</i> = deg <i>Q</i>, one may take 1 ≤ <i>q</i> ≤ <i>d</i>+1 when <i>k</i> = 1 or when <i>k</i> is even and <i>f</i> has at least one pole. No such universal bound is asserted for the general entire or odd-order pole case.</p>
+</section>
+<section aria-labelledby="method">
+<h2 id="method">Proof structure</h2>
+<dl class="proof-ranks">
+<div><dt>First derivative</dt><dd>Polynomial covers and disjoint branch loci eliminate nonzero translation drift of a polynomial primitive.</dd></div>
+<div><dt>Full rank</dt><dd>Normalized logarithmic derivatives of the linear factors of the weight and local Laurent parameter grading control the orbit determinant at zeros and poles.</dd></div>
+<div><dt>Rank one</dt><dd>A ramified rational trace rules out the dependent rank-one field.</dd></div>
+<div><dt>Intermediate ranks</dt><dd>The polynomial-weighted amplitude degeneration has the same first forcing term as the homogeneous weight. The transferred twisted-residue obstruction closes the remaining ranks.</dd></div>
+</dl>
+<p>The single-root weight case uses the previously established monomial theorem. The second-order proof uses residue and orbit-determinant methods; the higher-order argument transfers the existing homogeneous obstruction with the required interfaces proved for general polynomial weights.</p>
+</section>
+<section aria-labelledby="verification">
+<h2 id="verification">Verification status</h2>
+<p><strong>Classical proof, not Lean-certified.</strong> The manuscript was developed with substantial AI assistance and subjected to four internal mathematical audits. It has not received independent expert human peer review. The previous monomial theorem has a <a href="/research/meromorphic-yang-periodicity/#formalization">separate Lean verification</a>; that verification does not certify the new general polynomial-weighted argument.</p>
+</section>
+<section aria-labelledby="citation">
+<h2 id="citation">Citation and source</h2>
+<p>Skander Jeddi. <cite>Polynomial-weighted Yang periodicity for all positive derivative orders</cite>. Preprint, Zenodo, 25 December 2026. DOI: <a href="https://doi.org/10.5281/zenodo.25635891">10.5281/zenodo.25635891</a>.</p>
+<p class="actions"><a class="secondary" href="https://zenodo.org/records/25635891/files/polynomial-weighted-yang-manuscript-source.zip?download=1" type="application/zip" download="polynomial-weighted-yang-manuscript-source.zip">Manuscript source (ZIP)</a><a class="secondary" href="https://zenodo.org/records/25635891/files/SHA256SUMS.txt?download=1" download="SHA256SUMS.txt">SHA-256 checksums</a></p>
+<details class="paper-citation">
+<summary>Show BibTeX</summary>
+<pre><code>@unpublished{jeddi2026polynomialweightedyang,
+  author = {Skander Jeddi},
+  title = {Polynomial-weighted {Yang} periodicity for all positive derivative orders},
+  year = {2026},
+  month = dec,
+  note = {Preprint, Zenodo},
+  doi = {10.5281/zenodo.25635891},
+  url = {https://doi.org/10.5281/zenodo.25635891}
+}</code></pre>
+</details>
+</section>
+</main><footer class="shell site-footer"><span>uberfap</span><div><a href="/research/">Research</a><a href="https://github.com/uberfap">GitHub</a></div></footer>
+</body>
+</html>
