@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quotum — Unified AI subscription usage monitor for Windows</title>
+<meta name="description" content="Local-only Windows desktop, system tray, and CLI utility in Rust and Tauri 2 that aggregates AI subscription quotas across ChatGPT, OpenAI Dot, Gemini, Antigravity, and Claude.">
+<link rel="canonical" href="https://uberfap.github.io/quotum/">
+<link rel="icon" href="/quotum/assets/quotum.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/portfolio-db198893.css">
+<link rel="stylesheet" href="/assets/research.css?v=4dc967b881">
+<style>
+.hero{padding-block:58px 50px}.lead{max-width:740px}.section h2{margin-bottom:20px}
+h1{font-size:clamp(42px,7vw,96px);overflow-wrap:anywhere;display:flex;align-items:center;gap:.24em}
+h1 img{width:clamp(42px,6vw,72px);height:clamp(42px,6vw,72px);border-radius:14px}
+.release-line{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font:13px/1.5 var(--mono)}
+.workflow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.workflow-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:22px;border:1px solid var(--line);border-radius:8px}
+.workflow-card h3{font-size:21px}
+.workflow-card .eyebrow{margin-bottom:10px}
+.workflow-card p:not(.eyebrow){color:var(--muted);font-size:15px;margin-block:12px 0}
+.showcase{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,44px);align-items:center}
+.shot-frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#131314;max-width:440px;margin-inline:auto;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.shot-frame img{display:block;width:100%;height:auto}
+.provider-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14.5px}
+.provider-table th,.provider-table td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.provider-table th{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.quickstart{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,48px);align-items:start}
+.quickstart pre{margin:0 0 12px;border:1px solid var(--line);border-radius:6px;overflow-x:auto}
+.quickstart pre code{font:13px/1.55 var(--mono)}
+.principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.principle{padding:16px 18px;border:1px solid var(--line);border-radius:8px}
+.principle strong{display:block;margin-bottom:4px}
+.principle span{color:var(--muted);font-size:14.5px}
+@media(max-width:900px){.workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.showcase,.quickstart,.workflow-grid,.principles{grid-template-columns:minmax(0,1fr)}.hero{padding-block:36px}}
+</style>
+<link rel="stylesheet" href="/assets/appearance.css?v=6590df5c53">
+<script src="/assets/appearance.js?v=65027d0821"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell navigation"><a class="wordmark" href="/" aria-label="uberfap home">uberfap<span>.</span></a><nav aria-label="Primary navigation"><a href="/research/">Research</a><a href="/#projects" aria-current="location">Projects</a><a href="https://github.com/uberfap">GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a></nav><button type="button" id="appearance" aria-label="Toggle theme" hidden>
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<g class="system"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></g>
+<path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg></button></div></header>
+
+<main class="shell" id="main">
+<section class="hero">
+  <p class="eyebrow">WINDOWS UTILITY · RUST &amp; TAURI 2 · MIT</p>
+  <h1><img src="/quotum/assets/quotum.svg" alt="">quotum</h1>
+  <p class="lead">Unified AI subscription usage monitor for Windows. Track remaining 5-hour, daily, and weekly allowances across ChatGPT, OpenAI Dot, Gemini, Antigravity, and Claude in one compact monochrome desktop and system tray utility.</p>
+  <div class="release-line"><span>v0.1.0 (private preview)</span><span>Windows 10/11 x64</span><span>Local-only · Zero telemetry</span></div>
+  <div class="actions">
+    <a class="primary" href="#capabilities">Capabilities <span aria-hidden="true">↓</span></a>
+    <a class="secondary" href="#providers">Supported providers</a>
+    <a class="text-link" href="#architecture">CLI &amp; architecture</a>
+  </div>
+</section>
+
+<section class="section showcase">
+  <div>
+    <p class="eyebrow">01 / INTERFACE</p>
+    <h2>Analytical, monochrome, unobtrusive.</h2>
+    <p>Switching between AI providers for research, coding, and independent reviews shouldn't require keeping five usage dashboards open. <code>quotum</code> aligns every account and shared quota pool into one two-column grid: <strong>Current / 5-hour remaining</strong> and <strong>Weekly remaining</strong>.</p>
+    <p class="small muted" style="margin-top:14px">Color is reserved strictly for quota warnings (amber at &le;30%, crimson at &le;10%) and live connection indicators. Missing data is never fabricated as 0% remaining.</p>
+  </div>
+  <figure class="shot-frame">
+    <img src="/quotum/assets/desktop.png" alt="quotum desktop application displaying aligned 5-hour and weekly quota bars across ChatGPT, Gemini, Antigravity, and Claude" width="618" height="922" loading="lazy">
+  </figure>
+</section>
+
+<section class="section" id="capabilities">
+  <p class="eyebrow">02 / CAPABILITIES</p>
+  <h2>Built for multi-provider workflows.</h2>
+  <div class="workflow-grid">
+    <article class="workflow-card">
+      <p class="eyebrow">01 / ACCOUNTS</p>
+      <h3>Unlimited accounts</h3>
+      <p>Add, rename, reorder, enable, disable, and reconnect arbitrary accounts for every supported provider using stable identifiers persisted across restarts and updates.</p>
+    </article>
+    <article class="workflow-card">
+      <p class="eyebrow">02 / POOLS</p>
+      <h3>Shared pool deduplication</h3>
+      <p>Represent independent per-account allowances alongside shared family or organization pools (such as Google AI Pro family Antigravity quotas) without duplicating shared limits.</p>
+    </article>
+    <article class="workflow-card">
+      <p class="eyebrow">03 / DOT</p>
+      <h3>OpenAI Dot tracking</h3>
+      <p>Track Dot's independent daily work allowance nested underneath its ChatGPT account via passive observation on <code>chatgpt.com/dots</code>, manual reset fallback, and optional reset alerts.</p>
+    </article>
+    <article class="workflow-card">
+      <p class="eyebrow">04 / BROWSER</p>
+      <h3>Zen Browser companion</h3>
+      <p>Unified Firefox/Gecko-compatible WebExtension communicating over local Windows Native Messaging (<code>quotum-host.exe</code>) with explicit pairing tokens and Multi-Account Container isolation.</p>
+    </article>
+    <article class="workflow-card">
+      <p class="eyebrow">05 / WINDOWS</p>
+      <h3>Native window &amp; tray</h3>
+      <p>Native movable/resizable Windows title bar, DPI scaling, left-click compact tray popup, single-instance enforcement, remembered monitor-safe geometry, and optional minimized startup.</p>
+    </article>
+    <article class="workflow-card">
+      <p class="eyebrow">06 / PRIVACY</p>
+      <h3>Local-only by design</h3>
+      <p>No external servers, no telemetry, no cookie export, no conversation retention, and no artificial usage-generating prompts. Every observation stays in <code>%APPDATA%\quotum</code>.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="providers">
+  <p class="eyebrow">03 / PROVIDERS</p>
+  <h2>Accurate status across every tier.</h2>
+  <p class="section-intro"><code>quotum</code> distinguishes <em>Connected</em>, <em>Awaiting observation</em>, <em>Exhausted</em>, <em>Stale</em>, <em>Disconnected</em>, <em>Unsupported</em>, and <em>Reset info only</em>—never collapsing every error into an authentication failure.</p>
+  <table class="provider-table">
+    <thead>
+      <tr><th>Provider</th><th>Source</th><th>Quota representation</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ChatGPT — Plus / Codex</strong></td>
+        <td>Local Codex OAuth (<code>wham/usage</code>)</td>
+        <td>Shared 5-hour &amp; weekly metered limits (Instant unlimited), optional code-review &amp; credit fields</td>
+      </tr>
+      <tr>
+        <td><strong>OpenAI Dot</strong></td>
+        <td>Passive Zen companion (<code>chatgpt.com/dots</code>) + manual fallback</td>
+        <td>Standalone daily work allowance &amp; reset countdown nested beneath its ChatGPT account</td>
+      </tr>
+      <tr>
+        <td><strong>Gemini — Google AI Pro</strong></td>
+        <td>Zen companion (<code>CheckGeminiQuota</code> / <code>UsagePageQuery</code> / <code>/usage</code>)</td>
+        <td>Independent 5-hour &amp; weekly web/mobile quotas per Google account (<code>/u/0</code>, <code>/u/1</code>, &hellip;)</td>
+      </tr>
+      <tr>
+        <td><strong>Antigravity</strong></td>
+        <td><code>agy usage --json</code></td>
+        <td>Deduplicated shared family model groups (<code>Gemini Models</code>, <code>Claude and GPT models</code>, and discovered groups)</td>
+      </tr>
+      <tr>
+        <td><strong>Claude — Free</strong></td>
+        <td>Passive Zen companion (<code>message_limit</code> SSE &amp; <code>StreamTimeline</code>)</td>
+        <td>Independent 5-hour &amp; weekly native chat allowances across multiple accounts/containers</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="section quickstart" id="architecture">
+  <div>
+    <p class="eyebrow">04 / ARCHITECTURE &amp; CLI</p>
+    <h2>Shared Rust core, desktop &amp; CLI.</h2>
+    <p>The desktop UI, system tray, native messaging host, and command-line tool share one normalized Rust workspace:</p>
+    <ul style="padding-left:1.2rem;color:var(--muted);line-height:1.7">
+      <li><code>crates/core</code> — normalized quota observations, account config, freshness &amp; atomic persistence</li>
+      <li><code>crates/providers</code> — Antigravity, Codex, companion aggregation &amp; Windows registry helpers</li>
+      <li><code>crates/cli</code> — <code>quotum</code> CLI and <code>quotum-host</code> native messaging stdio bridge</li>
+      <li><code>src-tauri</code> + <code>dist/</code> — Tauri 2 desktop app, tray popup &amp; NSIS installer</li>
+      <li><code>browser-companion/zen</code> — signed-ready Zen / Firefox WebExtension</li>
+    </ul>
+  </div>
+  <div>
+    <p class="eyebrow">CLI COMMANDS</p>
+    <pre><code>quotum status
+quotum status --json
+quotum refresh
+quotum doctor
+quotum accounts
+quotum companion install
+quotum companion status</code></pre>
+    <p class="eyebrow" style="margin-top:18px">WINDOWS INSTALLER BUILD</p>
+    <pre><code>.\scripts\build-installer.ps1
+# Produces target\release\bundle\nsis\quotum_0.1.0_x64-setup.exe</code></pre>
+  </div>
+</section>
+
+<section class="section">
+  <p class="eyebrow">05 / PRIVACY BOUNDARIES</p>
+  <h2>Zero surprises.</h2>
+  <div class="principles">
+    <div class="principle"><strong>No artificial prompts</strong><span>Claude Free and OpenAI Dot are observed passively during normal use; quotum never sends background messages to probe limits.</span></div>
+    <div class="principle"><strong>No conversation retention</strong><span>Compressed chat reply frames are skipped unread; only quota percentages, flags, and reset timestamps are extracted.</span></div>
+    <div class="principle"><strong>No credential export</strong><span>Browser sessions remain inside Zen Browser; observations cross to quotum over local stdio Native Messaging with a pairing token.</span></div>
+    <div class="principle"><strong>No automatic overages</strong><span>quotum is strictly read-only with respect to billing and never enables paid overages or developer APIs.</span></div>
+  </div>
+</section>
+</main>
+
+<footer class="shell site-footer"><span>uberfap</span><div><a href="/">Portfolio</a><a href="/research/">Research</a><a href="https://github.com/uberfap">GitHub</a></div></footer>
+</body></html>
