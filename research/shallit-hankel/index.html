@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Shallit’s Four-Symbol Shifted Hankel Determinant Conjecture | uberfap</title>
+<meta name="description" content="A consolidated research account of Shallit’s four-symbol shifted Hankel determinant conjecture: exact finite certificates, partial structural results, and remaining obstructions.">
+<meta name="citation_title" content="On Shallit’s Four-Symbol Shifted Hankel Determinant Conjecture">
+<meta name="citation_author" content="Skander Jeddi">
+<meta name="citation_publication_date" content="2026/12/28">
+<link rel="canonical" href="https://uberfap.github.io/research/shallit-hankel/">
+<link rel="stylesheet" href="/assets/portfolio-db198893.css">
+<link rel="stylesheet" href="/assets/research.css?v=review-drafts-20261223">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/appearance.css?v=6590df5c53">
+<script src="/assets/appearance.js?v=65027d0821"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell navigation"><a class="wordmark" href="/" aria-label="uberfap home">uberfap<span>.</span></a><nav aria-label="Primary navigation"><a href="/research/" aria-current="location">Research</a><a href="/#projects">Projects</a><a href="https://github.com/uberfap">GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a></nav><button type="button" id="appearance" aria-label="Toggle theme" hidden>
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<g class="system"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></g>
+<path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+<g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+</svg></button></div></header>
+<main id="main" class="shell research paper-page">
+<header class="research-hero paper-hero">
+<p class="eyebrow">AUTOMATIC SEQUENCES / EXACT LINEAR ALGEBRA / OPEN PROBLEM</p>
+<h1>On Shallit’s Four-Symbol Shifted Hankel Determinant Conjecture</h1>
+<p class="muted">Skander Jeddi · <time datetime="2026-12-28">28 December 2026</time></p>
+<div class="actions">
+<a class="primary" href="#results">Results and scope</a>
+<a class="secondary" href="/research/">Research index</a>
+</div>
+<p class="muted small">AI-assisted research draft. Not independently peer-reviewed or submitted to a journal. No novelty or priority claim. The unrestricted conjecture remains open.</p>
+</header>
+<section aria-labelledby="problem">
+<h2 id="problem">The conjecture</h2>
+<p>Let <i>a</i> be the infinite fixed point beginning with 1 of the length-two substitution</p>
+<div class="theorem"><div class="formula" aria-label="One maps to one two, two maps to two three, three maps to one four, four maps to three two.">1 ↦ 12, &nbsp; 2 ↦ 23, &nbsp; 3 ↦ 14, &nbsp; 4 ↦ 32.</div>
+<p>For a shift <i>s</i> ≥ 0 and order <i>n</i> ≥ 1 define the shifted Hankel determinant</p>
+<div class="formula" aria-label="D n of s is the determinant of the matrix with entry a sub s plus i plus j, for zero less than or equal to i j less than n."><i>D</i><sub><i>n</i></sub>(<i>s</i>) = det(<i>a</i><sub><i>s+i+j</i></sub>)<sub>0≤<i>i,j</i>&lt;<i>n</i></sub>.</div>
+<p>Shallit asks whether <i>D</i><sub><i>n</i></sub>(<i>s</i>) ≠ 0 for <em>every</em> order and shift. A single genuine zero would disprove the conjecture.</p></div>
+<p>This is Problem 9 in Jeffrey Shallit’s <a href="https://cs.uwaterloo.ca/~shallit/Talks/bc4.pdf#page=35">Open Problems in Automata Theory</a>. Cora and Jeffrey Shallit’s <a href="https://arxiv.org/abs/2612.10148v3">December 2026 preprint, §4</a>, reports all-shift checks through order 4,000 for this same candidate. Their separate construction using eight (and subsequently seven) letters does not settle the four-symbol conjecture.</p>
+</section>
+<section aria-labelledby="results">
+<h2 id="results">Results</h2>
+<div class="theorem"><strong>Finite certificate, every shift.</strong>
+<div class="formula" aria-label="D n of s is nonzero for every integer s greater than or equal to zero and every n between one and sixteen thousand three hundred eighty-four inclusive."><i>D</i><sub><i>n</i></sub>(<i>s</i>) ≠ 0 &nbsp; for all <i>s</i> ≥ 0, &nbsp; 1 ≤ <i>n</i> ≤ 16,384.</div>
+<p>An exact legal-factor cover reduces the infinite shift range to nine finite substitution words. Modular condensation over the prime 2<sup>61</sup> − 1 checked <strong>7,247,904,768</strong> cells, including repeats, with nine independent full-order Gram recurrence comparisons. This is a finite-order result, not a proof for larger orders.</p></div>
+<p>The later structural work studies what a smallest singular order could look like, rather than merely extending the numerical bound. Selected conclusions include:</p>
+<ul>
+<li><strong>Covered periodic recurrences.</strong> If a first singularity of order <i>d</i> + 1 produced a reversible rational recurrence of exact degree <i>d</i> fitting 2<i>d</i> + 1 genuine letters, its continuation cannot have a positive minimal period <i>p</i> ≤ 2<i>d</i> + 1. This includes arbitrary odd radicals, with the asymptotic estimates connected effectively to the finite certificate.</li>
+<li><strong>Negative binomial covers.</strong> Such a characteristic polynomial cannot divide <i>X</i><sup><i>R</i></sup> + 1 for any positive integer <i>R</i>. Fully dilated positive odd-period covers are also excluded.</li>
+<li><strong>Genuine square-crossing families.</strong> Exact cyclic Smith and boundary-corner methods certify two unbounded families at every depth <i>h</i> ≥ 16: all legal phases of the indicated windows crossing a genuine square are nonsingular, including both predecessor contexts. These do not encompass every phase at arbitrary orders.</li>
+<li><strong>Arithmetic and spectral obstructions.</strong> A hypothetical primitive recurrence kernel must satisfy strong growth, modular radical, residue-lane, root-distribution and finite-contact constraints. The work rules out numerous structured kernels, including low-complexity ternary spectra, without assuming that all recurrences are periodic.</li>
+</ul>
+</section>
+<section aria-labelledby="scope">
+<h2 id="scope">What remains open</h2>
+<p>No genuine zero has been found, and no proof for all orders and shifts has been obtained. The central remaining obstacles are dense, high-energy or high-Mahler kernels and positive cyclotomic one-coset fits whose periods are not covered by the observed window. In the low-cubic-growth branch the latter have been narrowed to low dyadic heights, but the proportional-uncovered regime remains unresolved.</p>
+<p>The manuscript also distinguishes exact obstructions from limitations of proposed approaches. Singular altered recodings and artificial periodic templates are not counterexamples for the genuine four-symbol word.</p>
+</section>
+<section aria-labelledby="verification">
+<h2 id="verification">Verification status</h2>
+<p>The finite-range certificate and targeted structural checks use exact integer, rational and finite-field arithmetic, with explicit interval bounds where complex estimates arise. The mathematical investigations and writing involved substantial AI assistance. This is not a Lean-certified development or an independently refereed proof; the finite computational certificate does not extrapolate to the unrestricted conjecture.</p>
+<p>The consolidated manuscript is a research draft for assessment. No general solution, external prize claim, or independent human verification is asserted.</p>
+</section>
+<section aria-labelledby="citation">
+<h2 id="citation">Citation</h2>
+<p>Skander Jeddi. <cite>On Shallit’s Four-Symbol Shifted Hankel Determinant Conjecture</cite>. Research draft, 28 December 2026.</p>
+<details class="paper-citation"><summary>Show BibTeX</summary><pre><code>@unpublished{jeddi2026shallithankel,
+  author = {Skander Jeddi},
+  title = {On {Shallit}'s Four-Symbol Shifted {Hankel} Determinant Conjecture},
+  year = {2026},
+  month = dec,
+  note = {Research draft; unrestricted conjecture open},
+  url = {https://uberfap.github.io/research/shallit-hankel/}
+}</code></pre></details>
+</section>
+</main>
+<footer class="shell site-footer"><span>uberfap</span><div><a href="/research/">Research</a><a href="https://github.com/uberfap">GitHub</a></div></footer>
+</body>
+</html>
