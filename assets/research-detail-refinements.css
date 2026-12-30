@@ -158,3 +158,25 @@
     gap:2px 10px;
   }
 }
+
+/* Concise context pointer above the theorem; complete literature comparison below. */
+.research.paper-page .paper-hero .paper-context-note {
+  margin-block: 10px 8px;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--feature-line);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.research.paper-page .paper-context-note strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+.research.paper-page .paper-context-note a {
+  color: var(--ink);
+  text-decoration-color: var(--feature-line);
+  text-underline-offset: 3px;
+}
+.research.paper-page ~ .site-footer {
+  max-width: 900px;
+}

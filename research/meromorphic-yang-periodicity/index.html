@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="ink" data-appearance="system">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generalized Yang Periodicity for Meromorphic Functions: A Simplified Self-Contained Proof with a Pole | uberfap</title>
+<title>Generalized Yang Periodicity for Meromorphic Functions: A Simplified Self-Contained Proof with a Pole | Skander Jeddi</title>
 <meta name="description" content="Simplified classical proof of generalized Yang periodicity for meromorphic functions with a pole, with the earlier verified Lean theorem preserved.">
 <meta name="citation_title" content="Generalized Yang Periodicity for Meromorphic Functions: A Simplified Self-Contained Proof with a Pole">
 <meta name="citation_author" content="Skander Jeddi">
@@ -13,9 +13,9 @@
 <link rel="canonical" href="https://uberfap.github.io/research/meromorphic-yang-periodicity/">
 <link rel="stylesheet" href="/assets/portfolio-db198893.css">
 <link rel="stylesheet" href="/assets/research.css?v=4dc967b881">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/appearance.css?v=grouped-v8">
-<script src="/assets/appearance.js?v=grouped-v8"></script>
+<link rel="icon" href="/assets/skander-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/appearance.css?v=review-v8">
+<script src="/assets/appearance.js?v=review-v8"></script>
 <style>
 .meromorphic-paper .formula { white-space: normal; overflow-wrap: anywhere; }
 .meromorphic-paper .actions > a { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
@@ -36,15 +36,15 @@
   .meromorphic-paper .verification-stats dd { margin: 0; flex: 0 0 auto; }
 }
 </style>
-<link rel="stylesheet" href="/assets/research-detail-refinements.css?v=1">
-</head>
+<link rel="stylesheet" href="/assets/research-detail-refinements.css?v=2">
+<meta name="author" content="Skander Jeddi"><meta property="og:site_name" content="Skander Jeddi"></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="shell navigation"><a class="wordmark" href="/" aria-label="uberfap home">uberfap<span>.</span></a><nav aria-label="Primary navigation"><a href="/research/" aria-current="location">Research</a><a href="/#projects">Projects</a><a href="https://github.com/uberfap">GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a></nav><button type="button" id="appearance" aria-label="Toggle theme" hidden>
+<header class="site-header"><div class="shell navigation"><a class="wordmark" href="/" aria-label="Skander Jeddi home">Skander Jeddi</a><nav aria-label="Primary navigation"><a href="/research/" aria-current="location">Research</a><a href="/#projects">Projects</a><a href="https://github.com/uberfap">GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a></nav><button type="button" id="palette-toggle" aria-label="Color palette: Blue Ink. Switch to Original"><span class="palette-dot" aria-hidden="true"></span><span class="palette-ink">Blue Ink</span><span class="palette-original">Original</span></button><div class="theme-control"><button type="button" id="appearance" aria-haspopup="menu" aria-controls="theme-options" aria-expanded="false" aria-label="Toggle theme" >
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <g class="system"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></g>
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
-</svg></button></div></header>
+</svg></button><div id="theme-options" class="theme-options" role="menu" aria-label="Color theme" hidden><button role="menuitemradio" aria-checked="true" data-theme-choice="system" type="button">System</button><button role="menuitemradio" aria-checked="false" data-theme-choice="light" type="button">Light</button><button role="menuitemradio" aria-checked="false" data-theme-choice="dark" type="button">Dark</button></div></div></div></header>
 <main id="main" class="shell research paper-page meromorphic-paper">
 <header class="research-hero paper-hero">
 <nav class="paper-breadcrumbs" aria-label="Breadcrumb"><a href="/research/">Research</a><span aria-hidden="true">/</span><a href="/research/#r-yang">Yang periodicity</a></nav>
@@ -53,19 +53,15 @@
 <h1>Generalized Yang Periodicity for Meromorphic Functions: A Simplified Self-Contained Proof with a Pole</h1>
 <p class="muted">Skander Jeddi · <time datetime="2026-12-25">25 December 2026</time> · 14 pages · Version 3</p>
 <div class="actions paper-primary-actions" role="group" aria-label="Publication actions">
-<a class="primary" href="https://doi.org/10.5281/zenodo.25614323">Read on Zenodo <svg aria-hidden="true" focusable="false" class="paper-external-icon" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
+<a class="primary" href="https://doi.org/10.5281/zenodo.25614323" aria-label="Read preprint on Zenodo">Zenodo <svg aria-hidden="true" focusable="false" class="paper-external-icon" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
 <a class="secondary" href="https://zenodo.org/records/25635652/files/Meromorphic-Yang-Periodicity-Skander-Jeddi.pdf?download=1" type="application/pdf" download="Meromorphic-Yang-Periodicity-Skander-Jeddi.pdf">PDF</a>
 <a class="secondary" href="#formalization">Verification (V2)</a>
 </div>
-<p class="muted small">Preprint, not independently peer-reviewed. The research, formalization and writing involved substantial AI assistance. No novelty or priority claim is made.</p>
+<p class="paper-context-note"><strong>Literature</strong> · A later preprint by Zhao, Zhang, Yang and Liao states a broader differential-monomial result. <a href="#literature-addendum">Comparison and attribution</a></p>
+<p class="muted small paper-disclosure">Substantial AI assistance. Not independently human-peer-reviewed. Lean verification concerns the V2 proof; the V3 classical route is not separately kernel-verified. No novelty or priority claim.</p>
 <nav class="paper-jumps" aria-label="On this page"><span>On this page</span><a href="#main-theorem">Main theorem</a><a href="#scope">Scope</a><a href="#citation">Citation</a></nav>
 </header>
-<section aria-labelledby="literature-addendum">
-<h2 id="literature-addendum">Literature update</h2>
-<p><time datetime="2026-12-28">28 December 2026</time> · <a href="https://hexagonmath.org/2612.08490v3">Zhao, Zhang, Yang and Liao, Hexagon 2612.08490v3</a>. Their 26 December 2026 preprint states a finiteness theorem for general differential monomial equations, which implies this finite-return theorem. The public preprint dates and related proof methods are discussed in the addendum. The original manuscripts and verification artifacts remain unchanged; no priority claim is made.</p>
-<p><a href="/papers/yang-literature-addendum/yang-literature-addendum.pdf" type="application/pdf">Literature addendum (PDF)</a></p>
-<p><strong>Further literature:</strong> Zhao’s subsequent polynomial-factor finiteness preprint cites the <a href="/research/polynomial-weighted-yang-periodicity/#cited-by">polynomial-weighted extension by Skander Jeddi</a> (reference [4]). Its broader scope and the independent quantitative multiplier bound are discussed there.</p>
-</section>
+
 <section aria-labelledby="abstract">
 <h2 id="abstract">Abstract</h2>
 <p>This companion to the <a href="/research/generalized-yang-periodicity/">generalized Yang theorem for entire functions</a> treats meromorphic functions on ℂ with at least one pole. Version 3 gives a simplified self-contained classical proof of the genuine-pole case for all positive integer exponents and derivative orders; combining with the entire-function companion yields the unified result. The revised 14-page manuscript uses the joint zero and pole divisor, a regular pole divisor and finite truncation, and independence of successive derivatives of the periodic product. The previously verified Version 2 Lean proof remains available unchanged. The new Version 3 proof route has not itself been kernel-verified.</p>
@@ -122,6 +118,12 @@ Hence (<i>n</i>+1)<i>T</i> is a period. This scalar assertion is separately veri
 <p>The unified theorem covers every transcendental meromorphic function on ℂ and all positive integer exponents and derivative orders. First-order and exponent-one odd-order pole results are known in the literature; version 2 gives self-contained proofs of those boundaries and formally checks them in the unified development. No novelty or priority claim, independent human peer review, or universal sharp period multiplier is asserted.</p>
 <p>For the pole-free setting, see the earlier <a href="/research/generalized-yang-periodicity/">entire-function preprint and formalization</a>, which covers every positive integer exponent and derivative order for nonpolynomial entire functions.</p>
 </section>
+<section aria-labelledby="literature-addendum">
+<h2 id="literature-addendum">Literature update</h2>
+<p><time datetime="2026-12-28">28 December 2026</time> · <a href="https://hexagonmath.org/2612.08490v3">Zhao, Zhang, Yang and Liao, Hexagon 2612.08490v3</a>. Their 26 December 2026 preprint states a finiteness theorem for general differential monomial equations, which implies this finite-return theorem. The public preprint dates and related proof methods are discussed in the addendum. The original manuscripts and verification artifacts remain unchanged; no priority claim is made.</p>
+<p><a href="/papers/yang-literature-addendum/yang-literature-addendum.pdf" type="application/pdf">Literature addendum (PDF)</a></p>
+<p><strong>Further literature:</strong> Zhao’s subsequent polynomial-factor finiteness preprint cites the <a href="/research/polynomial-weighted-yang-periodicity/#cited-by">polynomial-weighted extension by Skander Jeddi</a> (reference [4]). Its broader scope and the independent quantitative multiplier bound are discussed there.</p>
+</section>
 <section aria-labelledby="citation">
 <h2 id="citation">Citation</h2>
 <p>Skander Jeddi. <cite>Generalized Yang Periodicity for Meromorphic Functions: A Simplified Self-Contained Proof with a Pole</cite>. Preprint, version 3, Zenodo, 25 December 2026. DOI: <a href="https://doi.org/10.5281/zenodo.25635652">10.5281/zenodo.25635652</a>.</p>
@@ -159,6 +161,6 @@ Hence (<i>n</i>+1)<i>T</i> is a period. This scalar assertion is separately veri
 </details>
 </details>
 </section>
-</main><footer class="shell site-footer"><span>uberfap</span><div><a href="/research/">Research</a><a href="https://github.com/uberfap">GitHub</a></div></footer>
+</main><footer class="shell site-footer"><span>Skander Jeddi</span><div><a href="/research/">Research</a><a href="https://github.com/uberfap">GitHub</a></div></footer>
 </body>
 </html>

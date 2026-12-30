@@ -1,82 +1,70 @@
 (() => {
+  'use strict';
   const root = document.documentElement;
+  root.classList.add('appearance-enabled');
   const system = matchMedia('(prefers-color-scheme: dark)');
-  const key = 'portfolio:theme';
+  const themeKey = 'portfolio:theme';
   const paletteKey = 'portfolio:palette';
-  let palette = 'ink';
-  const next = {system: 'light', light: 'dark', dark: 'system'};
-  let mode = 'system';
+  const modes = ['system','light','dark'];
+  let mode = 'system', palette = 'ink', menu, button;
+  const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const save = (key,value) => { try { localStorage.setItem(key,value); } catch {} };
   function apply() {
     const theme = mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
-    root.dataset.theme = theme;
-    root.dataset.palette = palette;
-    root.dataset.appearance = mode;
+    root.dataset.theme = theme; root.dataset.palette = palette; root.dataset.appearance = mode;
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = palette === 'ink' ? (theme === 'dark' ? '#10151d' : '#f7f8fb') : (theme === 'dark' ? '#111111' : '#ffffff');
-    const paletteButton = document.getElementById('palette-toggle');
-    if (paletteButton) { const label = palette === 'ink' ? 'Blue Ink' : 'Original'; paletteButton.querySelector('.palette-label').textContent = label; paletteButton.title = 'Palette: ' + label + '. Switch to ' + (palette === 'ink' ? 'Original' : 'Blue Ink'); paletteButton.setAttribute('aria-label',paletteButton.title); paletteButton.setAttribute('aria-pressed',String(palette === 'ink')); }
-    const button = document.getElementById('appearance');
-    if (!button) return;
-    button.hidden = false;
-    button.title = 'Theme: ' + mode + '. Switch to ' + next[mode] + ' mode';
-    button.setAttribute('aria-label', button.title);
+    const toggle = document.getElementById('palette-toggle');
+    if (toggle) {
+      const label = palette === 'ink' ? 'Blue Ink' : 'Original';
+      toggle.title = 'Color palette: ' + label + '. Switch to ' + (palette === 'ink' ? 'Original' : 'Blue Ink');
+      toggle.setAttribute('aria-label', toggle.title);
+    }
+    if (button) { button.title = 'Theme: '+mode; button.setAttribute('aria-label',button.title); }
+    if (menu) menu.querySelectorAll('[data-theme-choice]').forEach(x=>x.setAttribute('aria-checked',String(x.dataset.themeChoice===mode)));
   }
+  function sync() {
+    const saved=read(themeKey) ?? read('uncopy:appearance');
+    mode=modes.includes(saved)?saved:'system'; palette=read(paletteKey)==='original'?'original':'ink'; apply();
+  }
+  sync();
   function normalizeArrows() {
-    // Use one monochrome icon, not the emoji presentation of U+2197.
     document.querySelectorAll('a,button').forEach(el => {
+      const internal=el.tagName==='A' && new URL(el.href,location.href).origin===location.origin;
+      if(internal){el.removeAttribute('target');el.querySelectorAll('svg.external-arrow,svg.link-arrow').forEach(icon=>{icon.querySelector('path')?.setAttribute('d','M2 6h8M6 2l4 4-4 4')});}
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       let node, matches = [];
       while ((node = walker.nextNode())) if (node.nodeValue.includes('↗')) matches.push(node);
       for (node of matches) {
         const fragment = document.createDocumentFragment(), parts = node.nodeValue.split(/↗\uFE0F?/);
-        parts.forEach((part,i)=>{ if(part) fragment.append(document.createTextNode(part)); if(i<parts.length-1){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','external-arrow');svg.setAttribute('viewBox','0 0 12 12');svg.setAttribute('aria-hidden','true');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.5');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M2 10 10 2M2 2h8v8');svg.append(path);fragment.append(svg);}});
+        parts.forEach((part,i)=>{ if(part) fragment.append(document.createTextNode(part)); if(i<parts.length-1){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','external-arrow');svg.setAttribute('viewBox','0 0 12 12');svg.setAttribute('aria-hidden','true');svg.setAttribute('fill','none');svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.5');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',internal?'M2 6h8M6 2l4 4-4 4':'M2 10 10 2M2 2h8v8');svg.append(path);fragment.append(svg);}});
         node.replaceWith(fragment);
       }
     });
   }
+  function setupThemeMenu() {
+    button=document.getElementById('appearance');menu=document.getElementById('theme-options');
+    if(!button||!menu)return;
+    const options=[...menu.querySelectorAll('[data-theme-choice]')];
+    function close(restore=false){menu.hidden=true;button.setAttribute('aria-expanded','false');if(restore)button.focus()}
+    function open(){menu.hidden=false;button.setAttribute('aria-expanded','true');(options.find(x=>x.dataset.themeChoice===mode)||options[0]).focus()}
+    button.addEventListener('click',()=>menu.hidden?open():close(true));
+    button.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open()}});
+    for(const option of options){option.addEventListener('click',()=>{mode=option.dataset.themeChoice;save(themeKey,mode);apply();close(true)})}
+    menu.addEventListener('keydown',e=>{let i=options.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Home'||e.key==='End'){e.preventDefault();i=e.key==='Home'?0:e.key==='End'?options.length-1:(i+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;options[i].focus()}else if(e.key==='Escape'){e.preventDefault();close(true)}else if(e.key==='Tab'){close(true)}});
+    document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!button.contains(e.target))close(false)});
+  }
   function updateNavigation() {
-    function updateHeader(){const path = location.pathname;
-    document.querySelectorAll('.site-header nav a').forEach(link=>{
-      const target = new URL(link.href, location.href);
-      if(target.origin !== location.origin) return;
-      link.removeAttribute('aria-current');
-      if(target.pathname === '/research/' && path.startsWith('/research/')) link.setAttribute('aria-current',path==='/research/'?'page':'location');
-      else if(target.pathname === '/' && target.hash === '#projects' && (/^\/(uncopy|tensor-geometry|quotum)\//.test(path) || path==='/' && location.hash==='#projects')) link.setAttribute('aria-current','location');
-    });}
+    function updateHeader(){const path=location.pathname;
+      document.querySelectorAll('.site-header nav a').forEach(link=>{const target=new URL(link.href,location.href);if(target.origin!==location.origin)return;link.removeAttribute('aria-current');if(target.pathname==='/research/'&&path.startsWith('/research/'))link.setAttribute('aria-current',path==='/research/'?'page':'location');else if(target.pathname==='/'&&target.hash==='#projects'&&(/^\/(uncopy|tensor-geometry|quotum)\//.test(path)||path==='/'&&location.hash==='#projects'))link.setAttribute('aria-current','location')});
+    }
     updateHeader();addEventListener('hashchange',updateHeader);addEventListener('pageshow',updateHeader);
-    const groups = [...document.querySelectorAll('.programme-index')].map(nav=>[...nav.querySelectorAll('a[href^="#"]')].map(a=>({a,section:document.getElementById(a.hash.slice(1))})).filter(x=>x.section));
-    let pending = false;
-    function update(){pending=false;for(const group of groups){let current=null;for(const x of group){if(x.section.getBoundingClientRect().top<=Math.min(180,innerHeight*.28))current=x;}for(const x of group){if(x===current)x.a.setAttribute('aria-current','location');else x.a.removeAttribute('aria-current');}}}
+    const groups=[...document.querySelectorAll('.programme-index')].map(nav=>({nav,items:[...nav.querySelectorAll('a[href^="#"]')].map(a=>({a,section:document.getElementById(a.hash.slice(1))})).filter(x=>x.section)}));
+    let pending=false;
+    function update(){pending=false;for(const {nav,items} of groups){let current=null;const offset=Math.max(180,nav.getBoundingClientRect().bottom+40);for(const x of items){if(x.section.getBoundingClientRect().top<=Math.min(offset,innerHeight*.35))current=x}if(items.length&&Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight-4)current=items.at(-1);for(const x of items){if(x===current)x.a.setAttribute('aria-current','location');else x.a.removeAttribute('aria-current')}}}
     function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
     addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('hashchange',schedule);update();
   }
-  function sync() {
-    try {
-      const value = localStorage.getItem(key) ?? localStorage.getItem('uncopy:appearance');
-      mode = Object.hasOwn(next, value) ? value : 'system';
-      palette = localStorage.getItem(paletteKey) === 'original' ? 'original' : 'ink';
-    } catch { /* Keep this page's selection when storage is disabled. */ }
-    apply();
-  }
-  sync();
-  addEventListener('DOMContentLoaded', () => {
-    const appearance = document.getElementById('appearance');
-    if (!appearance) return;
-    const toggle = document.createElement('button');
-    toggle.type='button'; toggle.id='palette-toggle'; toggle.innerHTML='<span class="palette-dot" aria-hidden="true"></span><span class="palette-label">Blue Ink</span>';
-    appearance.before(toggle);
-    toggle.addEventListener('click',()=>{palette=palette==='ink'?'original':'ink';try{localStorage.setItem(paletteKey,palette)}catch{}apply()});
-    apply();
-    updateNavigation();
-    normalizeArrows();
-    appearance.addEventListener('click', () => {
-      mode = next[mode];
-      // Save system explicitly so a legacy uncopy preference cannot override it.
-      try { localStorage.setItem(key, mode); } catch { /* Session only. */ }
-      apply();
-    });
-  });
-  addEventListener('storage', sync);
-  addEventListener('pageshow', sync);
-  system.addEventListener('change', apply);
+  addEventListener('DOMContentLoaded',()=>{setupThemeMenu();const toggle=document.getElementById('palette-toggle');if(toggle)toggle.addEventListener('click',()=>{palette=palette==='ink'?'original':'ink';save(paletteKey,palette);apply()});apply();updateNavigation();normalizeArrows()});
+  addEventListener('storage',sync);addEventListener('pageshow',sync);system.addEventListener('change',apply);
 })();

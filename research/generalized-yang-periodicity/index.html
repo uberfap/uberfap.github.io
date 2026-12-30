@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="ink" data-appearance="system">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>On the Generalized Yang Periodicity Conjecture | uberfap</title>
+<title>On the Generalized Yang Periodicity Conjecture | Skander Jeddi</title>
 <meta name="description" content="Preprint and machine-checked Lean theorem for generalized Yang periodicity, for every positive integer exponent and derivative order.">
 <meta name="citation_title" content="On the Generalized Yang Periodicity Conjecture">
 <meta name="citation_author" content="Skander Jeddi">
@@ -13,9 +13,9 @@
 <link rel="canonical" href="https://uberfap.github.io/research/generalized-yang-periodicity/">
 <link rel="stylesheet" href="/assets/portfolio-db198893.css">
 <link rel="stylesheet" href="/assets/research.css?v=4dc967b881">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/appearance.css?v=grouped-v8">
-<script src="/assets/appearance.js?v=grouped-v8"></script>
+<link rel="icon" href="/assets/skander-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/appearance.css?v=review-v8">
+<script src="/assets/appearance.js?v=review-v8"></script>
 <style>
 /* Small local additions to the shared research design. */
 .generalized-paper .formula { white-space: normal; overflow-wrap: anywhere; }
@@ -79,15 +79,15 @@
   }
 
 </style>
-<link rel="stylesheet" href="/assets/research-detail-refinements.css?v=1">
-</head>
+<link rel="stylesheet" href="/assets/research-detail-refinements.css?v=2">
+<meta name="author" content="Skander Jeddi"><meta property="og:site_name" content="Skander Jeddi"></head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="shell navigation"><a class="wordmark" href="/" aria-label="uberfap home">uberfap<span>.</span></a><nav aria-label="Primary navigation"><a href="/research/" aria-current="location">Research</a><a href="/#projects">Projects</a><a href="https://github.com/uberfap">GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a></nav><button type="button" id="appearance" aria-label="Toggle theme" hidden>
+<header class="site-header"><div class="shell navigation"><a class="wordmark" href="/" aria-label="Skander Jeddi home">Skander Jeddi</a><nav aria-label="Primary navigation"><a href="/research/" aria-current="location">Research</a><a href="/#projects">Projects</a><a href="https://github.com/uberfap">GitHub <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a></nav><button type="button" id="palette-toggle" aria-label="Color palette: Blue Ink. Switch to Original"><span class="palette-dot" aria-hidden="true"></span><span class="palette-ink">Blue Ink</span><span class="palette-original">Original</span></button><div class="theme-control"><button type="button" id="appearance" aria-haspopup="menu" aria-controls="theme-options" aria-expanded="false" aria-label="Toggle theme" >
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
 <g class="system"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4M8 21h8"/></g>
 <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
 <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
-</svg></button></div></header>
+</svg></button><div id="theme-options" class="theme-options" role="menu" aria-label="Color theme" hidden><button role="menuitemradio" aria-checked="true" data-theme-choice="system" type="button">System</button><button role="menuitemradio" aria-checked="false" data-theme-choice="light" type="button">Light</button><button role="menuitemradio" aria-checked="false" data-theme-choice="dark" type="button">Dark</button></div></div></div></header>
 <main id="main" class="shell research paper-page generalized-paper">
 <header class="research-hero paper-hero">
 <nav class="paper-breadcrumbs" aria-label="Breadcrumb"><a href="/research/">Research</a><span aria-hidden="true">/</span><a href="/research/#r-yang">Yang periodicity</a></nav>
@@ -96,19 +96,15 @@
 <h1>On the Generalized Yang Periodicity Conjecture</h1>
 <p class="muted">Skander Jeddi · <time datetime="2026-12-25">25 December 2026</time> · 14 pages · Version 2</p>
 <div class="actions paper-primary-actions" role="group" aria-label="Publication actions">
-<a class="primary" href="https://doi.org/10.5281/zenodo.25607713">Read on Zenodo <svg aria-hidden="true" focusable="false" class="paper-external-icon" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
+<a class="primary" href="https://doi.org/10.5281/zenodo.25607713" aria-label="Read preprint on Zenodo">Zenodo <svg aria-hidden="true" focusable="false" class="paper-external-icon" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a>
 <a class="secondary" href="https://zenodo.org/records/25635032/files/Generalized-Yang-Periodicity-Skander-Jeddi.pdf?download=1" type="application/pdf" download="Generalized-Yang-Periodicity-Skander-Jeddi.pdf">PDF</a>
 <a class="secondary" href="#formalization">Verification</a>
 </div>
-<p class="muted small">Preprint, not independently peer-reviewed. The mathematical investigations, formal source development and writing involved substantial AI assistance. No novelty or priority claim is made.</p>
+<p class="paper-context-note"><strong>Literature</strong> · A later preprint by Zhao, Zhang, Yang and Liao states a broader differential-monomial result. <a href="#literature-addendum">Comparison and attribution</a></p>
+<p class="muted small paper-disclosure">Substantial AI assistance. Not independently human-peer-reviewed. No novelty or priority claim.</p>
 <nav class="paper-jumps" aria-label="On this page"><span>On this page</span><a href="#main-theorem">Main theorem</a><a href="#scope">Scope</a><a href="#citation">Citation</a></nav>
 </header>
-<section aria-labelledby="literature-addendum">
-<h2 id="literature-addendum">Literature update</h2>
-<p><time datetime="2026-12-28">28 December 2026</time> · <a href="https://hexagonmath.org/2612.08490v3">Zhao, Zhang, Yang and Liao, Hexagon 2612.08490v3</a>. Their 26 December 2026 preprint states a finiteness theorem for general differential monomial equations, which implies this finite-return theorem. The public preprint dates and related proof methods are discussed in the addendum. The original manuscripts and verification artifacts remain unchanged; no priority claim is made.</p>
-<p><a href="/papers/yang-literature-addendum/yang-literature-addendum.pdf" type="application/pdf">Literature addendum (PDF)</a></p>
-<p><strong>Further literature:</strong> Zhao’s subsequent polynomial-factor finiteness preprint cites the <a href="/research/polynomial-weighted-yang-periodicity/#cited-by">polynomial-weighted extension by Skander Jeddi</a> (reference [4]). Its broader scope and the independent quantitative multiplier bound are discussed there.</p>
-</section>
+
 
 <section aria-labelledby="abstract">
 <h2 id="abstract">Abstract</h2>
@@ -173,6 +169,12 @@
 <section aria-labelledby="scope">
 <h2 id="scope">Scope</h2>
 <p>The theorem concerns nonpolynomial entire functions, with arbitrary positive integer powers and derivative orders. It requires no finite-order, hyper-order, growth, or zero-multiplicity condition. This entire-function theorem does not itself cover meromorphic functions with poles or arbitrary polynomial differential expressions. The separate <a href="/research/meromorphic-yang-periodicity/">meromorphic companion paper</a> covers nonpolynomial meromorphic functions for every positive <i>n</i> and <i>k</i>, with its own verified Lean endpoint. The earlier theorem for <i>n</i> = 1 and <i>k</i> ≥ 2 remains available with its own <a href="/research/yang-periodicity/">paper and public verification record</a>.</p>
+</section>
+<section aria-labelledby="literature-addendum">
+<h2 id="literature-addendum">Literature update</h2>
+<p><time datetime="2026-12-28">28 December 2026</time> · <a href="https://hexagonmath.org/2612.08490v3">Zhao, Zhang, Yang and Liao, Hexagon 2612.08490v3</a>. Their 26 December 2026 preprint states a finiteness theorem for general differential monomial equations, which implies this finite-return theorem. The public preprint dates and related proof methods are discussed in the addendum. The original manuscripts and verification artifacts remain unchanged; no priority claim is made.</p>
+<p><a href="/papers/yang-literature-addendum/yang-literature-addendum.pdf" type="application/pdf">Literature addendum (PDF)</a></p>
+<p><strong>Further literature:</strong> Zhao’s subsequent polynomial-factor finiteness preprint cites the <a href="/research/polynomial-weighted-yang-periodicity/#cited-by">polynomial-weighted extension by Skander Jeddi</a> (reference [4]). Its broader scope and the independent quantitative multiplier bound are discussed there.</p>
 </section>
 <section aria-labelledby="citation">
 <h2 id="citation">Citation</h2>
@@ -280,6 +282,6 @@
   revealHistoricalTracker();
 }());
 </script>
-<footer class="shell site-footer"><span>uberfap</span><div><a href="/research/">Research</a><a href="https://github.com/uberfap">GitHub</a></div></footer>
+<footer class="shell site-footer"><span>Skander Jeddi</span><div><a href="/research/">Research</a><a href="https://github.com/uberfap">GitHub</a></div></footer>
 </body>
 </html>
