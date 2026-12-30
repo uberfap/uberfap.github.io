@@ -63,3 +63,11 @@
 @media(min-width:901px){.programme-index{position:sticky;top:0;z-index:8;background:var(--bg);padding-block:8px;margin-block:10px 18px;border-bottom:1px solid var(--line)}.programme,.product-group,.tensor-labs{scroll-margin-top:78px}}
 @media(max-width:650px){.site-header .wordmark{font-size:15px;gap:7px;margin-right:auto;min-width:0}.site-header .wordmark::before{width:30px;height:30px}.site-header #palette-toggle{min-width:80px}.theme-control{order:2}.site-header nav{order:3;flex:0 0 100%;min-height:44px}.site-header .navigation{gap:4px 8px}.theme-options{min-width:148px}}
 @media(max-width:350px){.site-header .navigation{padding-inline:10px;gap:3px 5px}.site-header .wordmark{font-size:13px;gap:5px}.site-header .wordmark::before{width:26px;height:26px}.site-header #palette-toggle{min-width:78px;padding-inline:4px}}
+
+/* Website-only project marks: exact original geometry, adaptive Blue Ink colors. */
+.project-logo .adaptive-project-logo{display:block;width:40px;height:40px;border-radius:8px}
+.product-head h1 .adaptive-project-logo{flex:none;width:clamp(42px,5vw,58px);height:auto;max-height:58px;border-radius:12px}
+:root[data-palette="ink"] .adaptive-project-logo{--logo-background:#f7faff;--logo-outline:#9eafc6;--logo-primary:#344e70;--logo-secondary:#7896bd}
+:root[data-palette="ink"][data-theme="dark"] .adaptive-project-logo{--logo-background:#22344f;--logo-outline:#546b8d;--logo-primary:#edf4ff;--logo-secondary:#91add5}
+:root[data-palette="ink"] .logo-quotum{--logo-secondary:#8ba3c1}
+:root[data-palette="ink"][data-theme="dark"] .logo-quotum{--logo-secondary:#6281aa}
