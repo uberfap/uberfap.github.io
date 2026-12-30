@@ -30,3 +30,22 @@
 @media(max-width:350px) {
   .site-header .navigation { padding-inline:12px; }
 }
+
+:root {--feature-bg:#f7f7f7;--feature-line:#b6b6b6;--feature-accent:#383838;--tile:#fff;--ambient-ink:72,72,72;--palette-dot:#808080}
+:root[data-theme=dark]{--feature-bg:#181818;--feature-line:#595959;--feature-accent:#e0e0e0;--tile:#111;--ambient-ink:195,195,195;--palette-dot:#a0a0a0}
+:root[data-palette=ink][data-theme=light]{--bg:#f7f8fb;--ink:#17232e;--muted:#526171;--line:#d5dde5;--panel:#edf1f6;--strong:#344e70;--on-strong:#fff;--track:#dae2eb;--focus:#315b90;--feature-bg:#eaf0f8;--feature-line:#9eafc6;--feature-accent:#344e70;--tile:#fff;--ambient-ink:73,100,152;--palette-dot:#7294c1}
+:root[data-palette=ink][data-theme=dark]{--bg:#10151d;--ink:#e9edf4;--muted:#a9b5c5;--line:#303b4b;--panel:#191f2b;--strong:#dce7f8;--on-strong:#111821;--track:#39485d;--focus:#adc7f0;--feature-bg:#192334;--feature-line:#546b8d;--feature-accent:#b2c7ee;--tile:#151c27;--ambient-ink:160,188,234;--palette-dot:#9fb9e5}
+#palette-toggle{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;background:transparent;color:var(--ink);border:0;cursor:pointer;border-radius:5px;padding:0 6px;font:600 11px/1.3 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;white-space:nowrap;flex:none}#palette-toggle:hover{background:var(--panel)}#palette-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.palette-dot{height:13px;width:13px;background:var(--palette-dot,#8c8c8c);border:1px solid currentColor;border-radius:50%;display:inline-block}@media(max-width:650px){#palette-toggle{width:36px;padding:0}.palette-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+
+/* Shared navigation controls: actual location and clear mobile palette label. */
+.site-header .navigation{max-width:1280px}
+#palette-toggle{min-width:44px;min-height:44px;padding-inline:8px;gap:6px;flex-shrink:0}
+.palette-label{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:nowrap}
+.site-header nav a[aria-current]{color:var(--ink);font-weight:640;text-decoration:underline;text-underline-offset:5px}
+.programme-index a:first-child{color:var(--muted);background:var(--bg);border-color:var(--line);font-weight:400}
+.programme-index a[aria-current="location"]{color:var(--feature-accent);background:var(--feature-bg);border-color:var(--feature-line);font-weight:630}
+.programme-index a:focus-visible,#palette-toggle:focus-visible,#appearance:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.external-arrow{display:inline-block;vertical-align:-.05em;flex:none;margin-inline-start:.16em;width:.8em;height:.8em;color:currentColor}
+@media(max-width:650px){.site-header .navigation{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px;padding-block:6px}.site-header .wordmark{order:0;margin-right:auto}.site-header nav{order:3;flex:0 0 100%;justify-content:space-between;margin:0;gap:12px;min-height:44px}.site-header #palette-toggle{order:1;width:auto;min-width:74px;padding-inline:7px}.site-header #appearance{order:2;margin-right:0}.site-header nav a{min-height:44px}.site-header .palette-label{position:static;clip-path:none;width:auto;height:auto;overflow:visible;font-size:12px}}
+
+.shell.product-view{max-width:1280px}
