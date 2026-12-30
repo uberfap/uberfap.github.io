@@ -398,3 +398,40 @@ dt{font-size:13px;color:var(--muted)}dd{margin:0;font:600 26px/1.5 var(--mono)}
 @media(max-width:850px){.compact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.product-head{padding:24px 0 18px}.product-head h1{font-size:clamp(36px,9vw,54px)}.product-lead{font-size:15px}.product-tagline{margin-top:8px}.product-index{margin:11px 0 14px}.product-group{padding:18px 0 20px}.featured-group{padding:13px}.compact-grid{grid-template-columns:1fr;gap:9px}.compact-grid .product-tile,.product-tile{padding:14px}.side-shot figure{margin-top:13px}}
 
+
+/* Product-only V7 polish: direct installation, evidence viewing, compact navigation and live results. */
+.installer-note{font-size:12px;line-height:1.55;color:var(--muted);margin:9px 0 0}
+.installer-note a{font-weight:550;text-underline-offset:3px}
+.evidence-link{display:block;color:inherit;line-height:0}
+.evidence-link:focus-visible{outline-offset:-3px}
+.evidence-shot figcaption a{margin-left:4px;font-weight:600;white-space:nowrap}
+.evidence-shot figcaption a.shot-dark,.evidence-shot figcaption a.shot-light{display:inline!important}
+:root[data-theme=light] .evidence-shot figcaption a.shot-dark,:root:not([data-theme=dark]) .evidence-shot figcaption a.shot-dark{display:none!important}
+:root[data-theme=dark] .evidence-shot figcaption a.shot-light{display:none!important}
+.product-tile .media-actions{margin-top:0;padding-top:11px}
+.side-shot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);grid-template-rows:auto;align-content:normal;align-items:start;gap:22px}
+.side-shot-copy{min-width:0;align-self:start}
+.side-shot-copy .actions{margin-top:0;padding-top:13px}
+.side-shot figure{grid-column:auto;grid-row:auto;max-width:340px;margin:0;justify-self:stretch;width:100%}
+@media (max-width:650px){
+ .product-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .product-index a{min-height:40px;padding:6px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25;white-space:normal}
+ .product-index:has(a:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .product-index:has(a:nth-child(5)) a{grid-column:span 2}
+ .product-index:has(a:nth-child(5)) a:nth-last-child(-n+2){grid-column:span 3}
+ .featured-group .programme-head .citation-badge{display:none}
+ .side-shot{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .side-shot figure{max-width:300px;align-self:center;margin:14px 0 0}
+ .tensor-labs .project-content .mobile-lab-result{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);text-align:left;color:var(--ink);font:600 14px/1.5 var(--mono)}
+ .tensor-labs .project-content .mobile-lab-result .big,.tensor-labs .project-content .mobile-lab-result.big{font:600 22px/1.2 var(--mono);letter-spacing:-.04em}
+ .tensor-labs .project-content .mobile-lab-result .num{font-size:12px}
+ .tensor-labs .project-content .mobile-lab-result:not(.big){overflow-wrap:anywhere}
+ .tensor-labs .project-content .mobile-lab-result>*{margin-top:3px}
+ .tensor-labs .project-visual:has(>.board){justify-content:start}
+}
+.installer-note a{display:inline-block;white-space:nowrap}
+@media (min-width:651px){
+ .side-shot{grid-template-columns:minmax(0,1fr) minmax(0,310px);align-items:center}
+ .side-shot-copy{align-self:center}
+ .side-shot figure{max-width:310px;justify-self:end}
+}

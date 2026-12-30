@@ -11,8 +11,8 @@
 
 
 <link rel="stylesheet" href="/assets/product-layout.css">
-<link rel="stylesheet" href="/assets/appearance.css?v=grouped-v6">
-<script src="/assets/appearance.js?v=grouped-v6"></script>
+<link rel="stylesheet" href="/assets/appearance.css?v=grouped-v8">
+<script src="/assets/appearance.js?v=grouped-v8"></script>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="shell navigation"><a class="wordmark" href="/" aria-label="uberfap home">uberfap<span>.</span></a><nav aria-label="Primary navigation"><a href="/research/">Research</a><a href="/#projects">Projects</a><a href="https://github.com/uberfap">GitHub <svg aria-hidden="true" width="12" height="12" viewbox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"></path></svg></a></nav><button type="button" id="appearance" aria-label="Toggle theme" hidden>
 <svg aria-hidden="true" width="19" height="19" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -62,7 +62,7 @@ fn main() {
 <div class="choices" id="field"><button>ℚ · Rational</button><button>𝔽₂ · Mod 2</button><button>𝔽₃ · Mod 3</button></div>
 <p id="reason" aria-live="polite"></p>
 </div><div class="project-visual"><div class="matrix" id="matrix" aria-label="Matrix rows"><div>1 1 0</div><div>0 1 1</div><div>1 0 1</div></div>
-<div id="rows" class="num"></div><div class="readout big" id="fieldrank"></div>
+<div id="rows" class="num"></div><div class="readout big" id="fieldrank" aria-live="polite"></div>
 </div></div></section>
 <section class="section lab" id="beyond"><div class="featured"><div class="project-content">
 <p class="eyebrow">04 / SPECTRAL COST</p><h2>Beyond cut ranks</h2>
@@ -73,7 +73,7 @@ fn main() {
 <p class="hint" id="progress"></p>
 <details><summary>Why do the ranks match?</summary><p>The shared index has 2m + 1 values. In the direct sum, the two wires crossing the cut each contribute m. The remaining block contributes 1. Each block has its own coordinates, so the three ranks add.</p></details>
 </div><div class="project-visual">
-<div class="num" id="chosen"></div><div class="pair"><div>Shared index<div id="single"></div><div id="singleRank"></div></div><div>Wire blocks<div id="blocks"></div><div id="blockRank"></div></div></div>
+<div class="num" id="chosen" aria-live="polite"></div><div class="pair"><div>Shared index<div id="single"></div><div id="singleRank"></div></div><div>Wire blocks<div id="blocks"></div><div id="blockRank"></div></div></div>
 <button class="solid" id="reveal" aria-expanded="false" aria-controls="costs">Reveal spectral costs</button>
 <div id="costs" hidden aria-live="polite"></div></div></div>
 <p class="small">On a unit equilateral triangle the costs are 1.5 log₂(2m + 1) and log₂ m + 1.5 log₂ 3. Their difference grows without bound. This variation on the paper’s example keeps the wire blocks separate.</p>
@@ -227,4 +227,30 @@ el('reveal').onclick=()=>{
   el('reveal').setAttribute('aria-expanded',!hidden);
   put('reveal',hidden?'Reveal spectral costs':'Hide spectral costs');
 };
+
+// Keep the same live readout adjacent to its controls on narrow screens.
+const compactLab = matchMedia('(max-width: 650px)');
+const mobileResults = [
+  [el('value').parentElement, el('cut').querySelector('.choices')],
+  [el('geo').parentElement, el('distance')],
+  [el('fieldrank'), el('field')],
+  [el('chosen'), el('wire')]
+].map(([result, control]) => {
+  const original = document.createComment('Desktop readout position');
+  result.before(original);
+  return {result, control, original};
+});
+function placeLabResults() {
+  for (const {result, control, original} of mobileResults) {
+    if (compactLab.matches) {
+      control.after(result);
+      result.classList.add('mobile-lab-result');
+    } else {
+      original.after(result);
+      result.classList.remove('mobile-lab-result');
+    }
+  }
+}
+compactLab.addEventListener('change', placeLabResults);
+placeLabResults();
 </script></body></html>
