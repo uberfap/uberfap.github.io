@@ -1,0 +1,486 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsfonts,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sphere}{\widehat{\mathbb C}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\spanlin}{\operatorname{span}_{\mathbb C}}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\kerlin}{\operatorname{ker}}
+\newcommand{\proj}{\operatorname{pr}_1}
+\title[Prescribed indicators of linear combinations]{Prescribed Indicators of Linear Combinations of Entire Functions of Exponential Type}
+\author{Skander Jeddi}
+\date{29 December 2026}
+\subjclass[2020]{30D15, 30F10, 30D20, 20E05, 54H05}
+\keywords{Phragm\'en--Lindel\"of indicator, Borel transform, convex carrier, monodromy, free group, finite linear feasibility}
+\hypersetup{
+  pdftitle={Prescribed Indicators of Linear Combinations of Entire Functions of Exponential Type},
+  pdfauthor={Skander Jeddi},
+  pdfsubject={Order-one indicator realization, convex carriers, and monodromy},
+  pdfkeywords={entire functions, exponential type, Borel transform, indicator diagram, monodromy}
+}
+\begin{document}
+\begin{abstract}
+We give a necessary-and-sufficient criterion for realizing prescribed indicators of linear combinations of entire functions at order one. For a finite family of linear forms and arbitrary compact convex conjugate indicator diagrams, each exposed-support test reduces to ordinary finite-dimensional linear feasibility on a free-group Cayley tree determined by the diagrams. The criterion remains valid for arbitrary, possibly uncountable, families in general position, by a finite-exclusion property of the common convex envelope. The central steps are partial analytic-germ transport on dual graphs, relocation of finitely many punctures to a fixed set of safe centers, and realization of the resulting monodromy constraints by meromorphic sections of a logarithmically extended flat bundle. A polynomial-tagging Baire argument attains maximal directional indicators simultaneously for all linear forms. Normal type of the individual coordinates is characterized separately. The results address the order-one indicator realization problem posed by Eremenko; no solution is claimed here for the signed higher-order problem or for completely regular growth.
+\end{abstract}
+\maketitle
+
+\begin{center}
+\small\itshape Preprint, version 2 (literature attribution revised), not externally peer reviewed.\\
+The mathematical investigation, proof development and manuscript preparation involved substantial AI assistance. No priority claim is made.
+\end{center}
+
+\section{Introduction and statement of the problem}
+For a nonzero entire function \(f\) of exponential type, write
+\[
+ h_f(\theta)=\limsup_{r\to\infty}\frac{\log|f(r\e^{\ii\theta})|}{r}.
+\]
+It is convenient to allow functions of zero type at order one and set \(h_0=-\infty\). For a nonempty compact convex set \(K\subset\C\), put
+\[
+ h_K(\theta)=\max_{\xi\in K}\Ree(\xi\e^{\ii\theta}).
+\]
+Our convention uses the \emph{conjugate} indicator diagram. The support function \(h_K\) is signed; in particular this article does not assume \(0\in K\).
+
+Let \(A\subset(\C^n)^*\) be a family of nonzero complex linear forms, given as rows, and let \(K_a\) be prescribed nonempty compact convex sets for \(a\in A\). We seek entire functions \(f_1,\ldots,f_n\) of finite exponential type satisfying
+\begin{equation}\label{eq:problem}
+ h_{a f}(\theta)=h_{K_a}(\theta)\qquad(a\in A,\ \theta\in\R),\qquad f=(f_1,\ldots,f_n)^t.
+\end{equation}
+We will also characterize when each \(f_j\) can be required to have order one and positive finite type. Eremenko formulated the indicator problem at general positive order, including a separate completely regular growth version, and gave the order-one reformulation in terms of convex analytic-continuation diagrams \cite{Eremenko}. In particular, he noted the necessary maximum condition in general position, its sufficiency for \(n=2\) at order one, and its failure for \(n\ge3\). The single-relation case is already characterized in Eremenko's earlier manuscript \emph{Linear combinations of entire functions}, dated 16 July 2026 \cite[Theorem~1]{EremenkoSingle}. For compact convex carriers \(K_1,\ldots,K_p\), let \(\Gamma\) be the boundary of the unbounded component of \(\C\setminus\bigcup_{i=1}^{p}K_i\). His theorem states that germs \(G_i\) at infinity with minimal carriers \(K_i\) and \(\sum_iG_i=0\) exist exactly when
+\[
+ \operatorname{ext}K_j\cap\Gamma\subseteq\bigcup_{i\ne j}K_i
+ \qquad(1\le j\le p).
+\]
+Subtracting the constants at infinity, if necessary, gives germs vanishing there without changing their carriers. For \(p=n+1\) rows in general position there is a unique linear relation up to scaling, with all coefficients nonzero; rescaling the scalar germs therefore reduces that case to Eremenko's theorem. The present paper treats arbitrary finite spanning row families, for which there may be several simultaneous linear relations, and arbitrary general-position row sets. Our aim is a criterion for the full order-one problem in this scope, rather than a new proof of the single-relation case.
+
+\subsection*{Outline of the result}
+An exposed point is a point which is the unique maximizer of some real linear functional on a convex compact set. For finite spanning families we associate, to each specified exposed point, a finite system of linear feasibility conditions (Sections~\ref{sec:test} and \ref{sec:tree}). We prove that the system is feasible exactly when the point can be attained by some compatible vector, under all the prescribed upper bounds. The analytic necessity proof does \emph{not} assume common analytic continuation of the coordinate functions through their carriers. The sufficiency proof uses finite-dimensional representations, not necessarily unitary or semisimple. A single vector attaining all the indicators follows by a Baire-category argument.
+
+For an arbitrary spanning \(A\) in general position, meaning any \(n\) distinct rows are linearly independent, one additionally requires that
+\begin{equation}\label{eq:envelope}
+ K_a\subset L \quad(a\in A),\qquad
+ \conv\left(\bigcup_{a\in I}K_a\right)=L
+ \quad\text{for every \(n\)-element subset \(I\subset A\)}
+\end{equation}
+for one compact convex set \(L\). This is equivalent to Eremenko's maximum condition. Under \eqref{eq:envelope}, we prove that only finitely many rows need be inspected for each local exposed-point test, even when \(A\) is uncountable. In either setting we treat exact coordinate normal type by an explicit additional boundary test.
+
+Our criterion consists of finite linear tests associated with specified geometric points. For a finite family of polygonal diagrams, finitely many exposed vertices suffice. For general convex compacts, it is enough to use a countable dense set of uniquely exposing directions for each row. This is a geometric characterization, not an assertion of a finite-time algorithm on arbitrary functions or on uncountable input. The computation for a given local test involves a finite system of complex linear equations with coefficients determined by the row entries and topological access words. No efficiency claim is made.
+
+\section{Borel correspondence and local support}
+We use the classical order-one Borel correspondence \cite{Eremenko,Levin}. An entire function \(f(z)=\sum_{k\ge0}c_kz^k\) of exponential type has the Laurent germ
+\[
+ B_f(w)=\sum_{k\ge0}\frac{k!\,c_k}{w^{k+1}}
+\]
+at infinity, with value zero there. Conversely, every holomorphic germ at infinity vanishing there is the Borel transform of an entire function of finite exponential type, by coefficient inversion. If \(G=B_f\) has a single-valued holomorphic extension to \(\sphere\setminus K\), then
+\begin{equation}\label{eq:cauchy}
+ f(z)=\frac{1}{2\pi\ii}\int_\gamma G(w)\e^{zw}\,dw,
+\end{equation}
+where \(\gamma\) encircles \(K\). For every \(\epsilon>0\) the contour can be chosen within the open \(\epsilon\)-neighborhood of \(K\), giving
+\begin{equation}\label{eq:uniform}
+ |f(z)|\le C_\epsilon\exp\!\big(|z|h_K(\arg z)+\epsilon|z|\big).
+\end{equation}
+The formula also says that if \(f\ne0\), its minimal convex carrier is uniquely determined by its indicator.
+
+For clarity, the upper-bound correspondence used below is
+\begin{equation}\label{eq:borel}
+ h_f\le h_K \quad\Longleftrightarrow\quad
+ B_f\in\mathcal O(\sphere\setminus K),\qquad B_f(\infty)=0.
+\end{equation}
+The reverse implication follows immediately from \eqref{eq:cauchy}. For the forward implication use the ray Laplace integrals
+\[
+ \e^{\ii\theta}\int_0^\infty
+ e^{-wt\e^{\ii\theta}} f(t\e^{\ii\theta})\,dt,
+ \qquad \Ree(w\e^{\ii\theta})>h_K(\theta).
+\]
+Each gives a holomorphic continuation of the Borel germ: termwise integration identifies it for sufficiently large positive real part in the rotated coordinate, and the identity theorem identifies it throughout the portion of the half-plane near infinity. Two such half-planes, when they meet, have an unbounded connected intersection and thus the continuations agree. Their union is \(\C\setminus K\) by convex separation. The classical fact that a finite indicator of a nonzero function of exponential type is continuous and is the support function of its conjugate indicator diagram gives the minimal-carrier assertion. Equivalently, it follows from the usual trigonometric convexity theorem for indicators at order one \cite{Levin} and \eqref{eq:borel}.
+
+A tuple \(G=(G_1,\ldots,G_n)^t\) of Borel germs vanishing at infinity is called \emph{compatible} if \(aG\) extends holomorphically to \(U_a=\sphere\setminus K_a\) for each row. An exposed-support witness for \(a_0\) and its uniquely exposed point \(p\) is a compatible tuple whose scalar germ \(a_0G\) does not extend holomorphically through \(p\) on the exterior branch. By \eqref{eq:borel}, it attains the specified support value in every direction uniquely exposing \(p\).
+
+\begin{lemma}[Exposed cap]\label{lem:cap}
+Suppose \(K\) is the minimal convex carrier of a nonzero Borel germ \(G\). If \(p\in K\) is uniquely exposed, the exterior branch is nonremovable through \(p\). Consequently, if \(p\) is uniquely exposed in the carrier of a target scalar germ and a finite collection of other compatible rows have carriers which omit \(p\), the target germ at any sufficiently close outward point cannot lie in their complex linear span.
+\end{lemma}
+\begin{proof}
+Suppose the exterior germ continued holomorphically into a disk about \(p\) from a supporting outward half-plane. Remove a sufficiently small cap by a parallel cut: the removed set lies in a smaller concentric disk by unique exposure and compactness. In the intersection of the cap half-plane and the larger disk, its portion outside \(K\) is connected. Indeed, separating an exterior point from \(K\) by a line, one may move parallel to the support line in a direction not decreasing the separating functional, to the outward circular annulus, then join paths there. The extension and original germ agree throughout this overlap by analytic continuation. Gluing would produce a continuation outside the compact convex truncation, contrary to minimality. The second assertion follows because every row omitting \(p\) is holomorphic near \(p\), and a linear combination of them would provide the extension.
+\end{proof}
+
+We will also use a boundary-support witness where the upper compact is not the actual carrier: \(p\) lies on a chosen supporting line of the upper compact and the scalar branch is nonremovable on the outward side. The necessity construction below only requires this boundary-witness property; unique exposure is used to infer it from exact attainment.
+
+\section{The geometric and algebraic local test}\label{sec:test}
+Fix a finite spanning row family \(A\), let \(m=|A|\), and prescribe the compacts \(K_a\). Fix \(a_0\in A\) and a uniquely exposed \(p\in K_{a_0}\). Let \(u\) be a unit outward normal in real planar coordinates, so \(K_{a_0}\subset\{x:(x-p)\cdot u\le0\}\). Put
+\[
+ B=\{b\in A:p\notin K_b\},\qquad J=B\cup\{a_0\}.
+\]
+We now define an entirely input-dependent finite test.
+
+Choose a large closed disk containing all carriers in its interior. Cover it by finitely many open balls, with finite centers \(S\) including \(p\), such that
+\begin{equation}\label{eq:safe}
+ x\in S,\quad x\notin K_a
+ \quad\Longrightarrow\quad
+ \overline{B_x}\cap K_a=\varnothing.
+\end{equation}
+Such a cover exists: at every center the finitely many compacts omitting it have positive distance. We call this a \emph{safe-center cover}. Choose a point \(q\) on the outward ray from \(p\) sufficiently close to \(p\) that the segment \(p q\), apart from \(p\), avoids the other centers, lies in \(U_{a_0}\), and lies in \(U_b\) for all \(b\in B\). Take
+\[
+ X=\sphere\setminus S,\qquad \Gamma=\pi_1(X,\infty).
+\]
+Since \(\infty\notin S\), this is a free group of rank \(|S|-1\); select a free basis. For each row \(a\), choose generators of the image
+\[
+ H_a=\operatorname{im}\big(\pi_1(U_a\setminus S,\infty)\to\Gamma\big).
+\]
+Such generators consist of based meridians around the finitely many points of \(S\setminus K_a\), using paths in \(U_a\). For each \(b\in J\) choose a path \(\gamma_b\) from \(\infty\) to \(q\) in \(U_b\setminus S\); choose a common reference path \(\gamma_*\) in \(X\) to \(q\). Write \(w_b=\gamma_b\gamma_*^{-1}\in\Gamma\), with concatenation in traversal order.
+
+\begin{definition}[Local monodromy test]\label{def:test}
+In a right representation \(\rho:\Gamma\to\mathrm{GL}(W)\), choose row vectors \(v_1,\ldots,v_n\in W\) and a linear functional \(\ell:W\to\C\), with \(v_a=\sum_j a_jv_j\). Require
+\begin{align}
+  v_a\rho(h)&=v_a
+    &&(a\in A,\ h\text{ a chosen generator of }H_a),\label{eq:invariance}\\
+  \ell(v_b\rho(w_b))&=0 &&(b\in B),\label{eq:vanish}\\
+  \ell(v_{a_0}\rho(w_{a_0}))&=1. \label{eq:nonzero}
+\end{align}
+Here \(W\) is finite-dimensional. In the spanning finite-family case, one may take \(\dim W\le m\). Padding with a trivial summand is harmless.
+\end{definition}
+
+The numbers involved are complex matrix variables, and \eqref{eq:invariance}--\eqref{eq:nonzero} at fixed dimension are polynomial equations after introducing inverse variables. More importantly, Section~\ref{sec:tree} gives an equivalent finite ordinary linear test, without solving nonlinear matrix equations.
+
+\begin{theorem}[Local criterion]\label{thm:local}
+For a finite spanning row family, arbitrary nonempty compact convex carriers, and an exposed target \(p\), a compatible exposed-support witness exists if and only if the local monodromy test is feasible. This holds for any choice of safe-center cover as above. The necessity direction also holds for a boundary-support witness in a nonexposed support face, provided the target germ on the specified outward side is nonremovable.
+\end{theorem}
+
+The proof occupies Sections~\ref{sec:suff}--\ref{sec:move}. Its main point is the necessity statement: the original compatible germs need not have finite-singularity continuation or any common monodromy representation.
+
+\section{Synthesis by a logarithmic flat bundle}\label{sec:suff}
+We first prove sufficiency for any finite puncture set \(S\) containing \(p\), with the path conditions of Definition~\ref{def:test}. A safe cover is not needed in this direction.
+
+Let \(W^*\) carry the dual convention that continuation of the scalar evaluation by \(v\in W\) along \(\gamma\) becomes evaluation by \(v\rho(\gamma)\). Form the associated holomorphic flat bundle on \(X\). At each puncture \(s\), use a local access frame and let \(M_s\) be the matrix of the corresponding local monodromy, acting on column values. Choose a logarithm \(A_s\) with
+\[
+ \exp(2\pi\ii A_s)=M_s,\qquad
+ 0\le \Ree(\alpha)<1\quad(\alpha\in\operatorname{spec} A_s).
+\]
+Choose the logarithm zero at eigenvalue \(1\), using finite Jordan-block calculus. This is a polynomial function of \(M_s\); in particular any row fixed by \(M_s\) annihilates \(A_s\). In a local coordinate \(t=w-s\), an equivariant column section has form
+\[
+ t^{A_s}u_s(t),\qquad t^{A_s}=\exp(A_s\log t).
+\]
+Declaring \(u_s\) the ordinary holomorphic local frame gives a holomorphic extension \(E\) of the bundle over the compact sphere. This is a local logarithmic construction, not a hypothesis of triviality of a global logarithmic connection.
+
+By \eqref{eq:invariance}, if a row omits \(s\), then in an access frame in its convex exterior its covector \(b\) satisfies \(bM_s=b\). Thus \(bA_s=0\) and
+\begin{equation}\label{eq:fixed}
+ b t^{A_s}u_s(t)=b\,u_s(t).
+\end{equation}
+A change of access frame conjugates the monodromy and the logarithm consistently.
+
+At \(p\), choose the reference frame reached by \(\gamma_*\) and the short outward segment. Conditions \eqref{eq:vanish}--\eqref{eq:nonzero} provide a column \(v\in W^*\) such that all transported outside covectors annihilate \(v\), and the transported target covector \(l\) satisfies \(l(v)=1\).
+
+We prescribe principal parts at \(p\) in the ordinary local frame \(u_p\) along this one column:
+\[
+ u_p(t)=\sum_{j=J}^N c_j t^{-j}v+\text{holomorphic part},\qquad J\ge1.
+\]
+At every other puncture require the ordinary local frame to be holomorphic, and at infinity require vanishing. Such sections are sections of meromorphic modifications of the bundle \(E(-\infty)\). The principal-parts exact sequence shows that the obstruction to realizing a prescribed principal part lies in \(H^1(\sphere,E(-\infty))\), of finite dimension by the standard finiteness theorem for holomorphic bundles on compact Riemann surfaces \cite[Chs.~7--8]{Narasimhan}. Explicitly, the exact sequence for poles of order at most \(N\) at \(p\) maps the vector space of possible local principal parts to this fixed cohomology group. Its restriction to the \(N-J+1\)-dimensional subspace of parts along \(v\) has a nonzero kernel when \(N-J+1>\dim H^1\). Choose a section realizing such a nonzero part. This argument only uses finiteness and exactness of the principal-parts sequence.
+
+Let the coordinate scalar germs at infinity be the projections of this section by the original \(v_j\). They vanish at infinity. The row scalar functions descend on their exteriors punctured by \(S\) by \eqref{eq:invariance}. At omitted punctures other than \(p\), \eqref{eq:fixed} makes them holomorphic. For every omitted row at \(p\), the same identity and the vanishing on \(v\) remove all principal coefficients, so it remains holomorphic there too.
+
+The target does have a genuine singularity at \(p\). To check this even with nontrivial local monodromy, let \(j_0\) be the largest index with \(c_{j_0}\ne0\). In the target expression
+\[
+ l\,t^{A_p}\Big(c_{j_0}t^{-j_0}v+
+             \sum_{j<j_0}c_jt^{-j}v+\text{holomorphic part}\Big),
+\]
+the coefficient \(l t^{A_p}v\) is a nonzero finite sum of fractional exponential powers times polynomials in \(\log t\): at the algebraic value \(\log t=0\) it equals \(l(v)\ne0\). The leading exponents have real parts in \([-j_0,-j_0+1)\), whereas all lower pole orders and ordinary holomorphic terms have larger real parts. Distinct eigenvalues in the chosen strip do not differ by nonzero integers. More formally, monodromy generalized-eigenspace projections separate the distinct exponent classes; a single-valued holomorphic function has only eigenvalue \(1\), no logarithmic terms, and no negative integer powers. A nonzero leading term here violates at least one of these conditions. Thus the target fails to extend holomorphically on the outward branch at \(p\).
+
+We have constructed compatible Borel germs and a local target witness. Formula \eqref{eq:cauchy} supplies the entire functions. This proves sufficiency in Theorem~\ref{thm:local}.
+
+\section{Partial continuation on a finite dual graph}\label{sec:graph}
+We prove necessity first for compact convex polygons, including segments and points. Suppose actual compatible Borel germs \(G_j\) are given, with the specified target boundary witness at \(p\). Choose a reference point \(q\) as in the local test, perturbing it within the outward half-plane if necessary to avoid all polygonal boundaries; the target germ at \(q\) is not in the span of outside-row germs there, by Lemma~\ref{lem:cap} or directly by the boundary-witness property.
+
+\subsection*{A simultaneous graph model of the exteriors}
+Triangulate the sphere conforming to all the prescribed polygonal carriers as subcomplexes. The point \(p\) is a primal vertex; \(\infty\) is in an exterior open triangle, and \(q\) belongs to an outward open triangle disjoint from all carriers of rows omitting \(p\). Such a finite triangulation is obtained by subdividing the planar arrangement of polygon edges, points and segments, refining near the target, and triangulating the exterior with no vertex at infinity. Mark all primal vertices as punctures. Its dual graph has a vertex at each triangle center, and two half-edges meeting at the midpoint of each shared primal edge. Choose the centers of the two relevant triangles to be \(\infty,q\).
+
+The dual graph \(D\) is a deformation retract of the punctured sphere. Moreover, for every row \(a\), the subgraph \(D_a\) consisting of triangle centers outside \(K_a\) and dual edges crossing primal edges outside \(K_a\) captures the full fundamental group and connectivity of \(U_a\) minus the punctures. Here is an explicit simultaneous retraction. In each triangle write barycentric coordinates \((\lambda_1,\lambda_2,\lambda_3)\), with \(t\) their minimum and \(u\) their middle value. Vertices are omitted, so \(u+t/2>0\). Put \(\sigma=(u-t)/(u+t/2)\). Send the unique smallest coordinate to \((1-\sigma)/3\) and the other two to \((2+\sigma)/6\), sending tied minima to the center. This continuous map fixes the dual Y star, sends every open edge to its midpoint, and maps interior points to interior points. The straight barycentric homotopy glues along edges. It preserves open primal simplices and therefore complements of all subcomplexes. When a chosen center is not its affine barycenter, precompose in that triangle with an interior homeomorphism fixing its boundary. Hence the stated graph models hold also for degenerate carriers.
+
+\subsection*{Extracting a representation without common continuation}
+At each dual vertex \(x\), take the finite-dimensional vector space \(E_x\) of actual scalar function germs spanned by \(aG\) for rows whose exteriors contain \(x\). Its dimension is at most \(m\).
+
+For an oriented dual edge from \(x\) to \(y\), restrict to the span at \(x\) of rows whose exteriors contain the entire edge. Ordinary analytic continuation along that edge sends the indicated row germs to the same indicated row germs at \(y\). It defines an isomorphism onto their span at \(y\): any linear relation among these germs propagates along the edge by the identity theorem, and the reverse edge gives its converse.
+
+Pad every local space \(E_x\) to a common dimension \(m\), retaining its named germs. Independently extend each partial edge isomorphism to a full invertible linear edge map by choosing bases of complementary subspaces. Set its reverse edge map to be its inverse. Since \(D\) is a graph, these choices define a representation of its path groupoid: the only path reductions cancel an edge and its reverse. Along paths in \(D_a\), transport of the initial row vector agrees exactly with its actual local scalar germ.
+
+At infinity the initial coordinate germs \(G_j\) belong to the span because \(A\) spans. Their labeled row combinations are the initial vectors \(v_a=\sum_j a_jv_j\). Every loop of \(D_a\) fixes \(v_a\), as the corresponding row function is single-valued. At \(q\) choose a linear functional annihilating the local outside-row germ span but nonzero on the target germ. Transport to a common base frame using a reference path, and rescale the functional. These are precisely conditions \eqref{eq:invariance}--\eqref{eq:nonzero}, with the primal vertices as punctures and dimension at most \(m\).
+
+Notice that no original coordinate germ has been continued through a carrier. Where continuation of a row is known, it is prescribed; on every other part of an edge's linear transport it is free to be chosen. This is the reason a finite-dimensional representation can be extracted from completely arbitrary compatible germs.
+
+\section{Relocation to the prescribed safe centers}\label{sec:move}
+The preceding polygonal argument still leaves the puncture set dependent on a triangulation. We now remove that dependence and prove the necessity direction of Theorem~\ref{thm:local} for arbitrary compact convex carriers.
+
+\subsection*{Outer approximants and assignment of punctures}
+Fix the original safe-center cover \eqref{eq:safe}, with centers \(S\). Choose compact convex outer polygons \(P_a\) arbitrarily close to \(K_a\), with \(K_a\) contained strictly in their interiors. For the target polygon, further intersect with the specified inner supporting half-plane at \(p\). It still contains \(K_{a_0}\) and \(p\) lies on its boundary; it need not be a vertex, since we insert it as one in the triangulation. In the exposed case, every other point of \(K_{a_0}\) lies strictly on the inner side of this supporting line. In the boundary-witness version there may also be other centers on the support line; their neighborhoods on the inner side still meet the polygon's interior.
+
+Choose the approximation sufficiently fine that every safe closed ball remains disjoint from \(P_a\) whenever its center omits \(K_a\). This is possible by finiteness and compact separation. Also arrange that \(q\) is exterior to the target polygon and every outside-\(p\) polygon. Choose the outer polygons generically so that the specified reference point \(q\) lies on none of their boundaries; for nontarget polygons this is achieved by arbitrarily small outward perturbation. For the target, \(q\) is already strictly exterior. Thus a reference point used in the dual-graph extraction can be the same as the one in the original test. The actual Borel germs satisfy the relaxed upper bounds \(P_a\), and the target separation at \(q\) remains valid because it refers to the original exterior branch. The dual-graph construction of Section~\ref{sec:graph} therefore yields a finite-dimensional representation on the punctured sphere with puncture set \(S_{\mathrm{old}}\) given by the primal vertices. The triangulation can be chosen with its finite vertices in the disk covered by the fixed safe balls, including \(p\), and with \(\infty\) and \(q\) as dual vertices.
+
+Assign each old puncture \(s\) to a safe ball containing it, with center \(x(s)\in S\), and assign the puncture \(p\) to itself. Property \eqref{eq:safe} for the outer polygons implies
+\begin{equation}\label{eq:monotone}
+ s\in P_a\ \Longrightarrow\ x(s)\in K_a,\qquad
+ x(s)\notin K_a\ \Longrightarrow\ \overline{B_{x(s)}}\cap P_a=\varnothing.
+\end{equation}
+
+Take disjoint small closed disks \(D_x\) around all the centers \(x\in S\). They lie within the safe balls, avoid \(\infty,q\), and can be as small as needed for the access paths below. We move each old puncture other than \(p\) to a distinct generic point \(s'\) in the corresponding disk \(D_{x(s)}\). Choose \(s'\) strictly inside every \(P_a\) with \(x(s)\in K_a\). Such choices exist in every sufficiently small disk: these outer polygons contain the center in their interiors, except possibly the target support line, where one may approach from the inner half-plane. They can be chosen successively away from finitely many points and forbidden collinearities, so that each straight segment from \(s\) to \(s'\) misses every other stationary puncture, \(p\), and \(q\). For example, at each choice avoid the lines through the starting point and all other original points, all previously chosen destinations and \(q\), and the constraints that this destination lie on the planned segment of another point are imposed at each later choice of destination. This ensures collision-free sequential motion.
+
+Move punctures one at a time along these straight segments. All trajectories lie in their assigned safe balls, by convexity of balls. For each row and each trajectory, membership in \(P_a\) is monotone: a puncture initially inside \(P_a\) stays inside by \eqref{eq:monotone} and convexity; a trajectory ending at a center omitting \(K_a\) stays outside \(P_a\); otherwise the polygon is entered at most once and never left.
+
+\subsection*{Why the row invariance and access data survive}
+Point-pushing along these finite collision-free paths produces an isotopy of the sphere, fixing the base point and \(q\); it transports the representation and hence the vector spaces at both fixed points. We claim that each row remains invariant under its exterior subgroup for the fixed outer polygon \(P_a\), and that the row vector transported along an exterior access path to \(q\) remains the original prescribed vector in that fiber (when \(q\) is in its exterior).
+
+It suffices to check a single point motion for a single row. If its track stays outside \(P_a\), choose the point-pushing isotopy supported in that exterior. The exterior subgroup and its access path classes are transported inside the same domain. If the track stays inside \(P_a\), finitely many exterior generators and necessary access paths have compact images away from the track; a sufficiently narrow support fixes them. If the track enters \(P_a\), the compact set \(P_a\) together with the track is star-shaped with respect to the endpoint inside \(P_a\). Its complement is connected and simply connected on the sphere. All the remaining exterior punctures and \(q\), when exterior, avoid the track. Choose their generating meridians and access paths in that complement. A narrow point-push fixes those paths, which were admissible also before motion. At the final position, they generate the exterior group, because they are a meridian basis in the simply connected complement of \(P_a\), with one exterior puncture removed from its generator list. A puncture initially on the boundary and moving inside is handled by the inside-track case.
+
+This row-specific point-push induces the same path-groupoid transport as the simultaneous chosen isotopy. Indeed, two isotopies following the same puncture trajectories and fixing the two marked evaluation points differ, after pullback, by an isotopy fixing the original punctures and evaluation points throughout. They induce the same identification of based loops and relative path classes. The row claim therefore holds simultaneously for all rows, even though its verification uses different convenient supports. At \(q\), the target transported vector remains separated from the outside-row span, under a common invertible change of fiber frame.
+
+\subsection*{Coalescing the clusters and returning to the original carriers}
+After motion every old puncture is in its assigned disk \(D_x\). Restrict the transported representation to the sphere minus all these disks; allow disks with no old punctures. This domain identifies its fundamental group with \(\pi_1(\sphere\setminus S,\infty)\), by radial deformation in the punctured disks, and its loops also give paths in the old punctured sphere. Thus restriction realizes a representation on exactly the predetermined safe-center set.
+
+For each row, let the \emph{core} be \(P_a\) together with all disks centered in \(K_a\). Its complement is connected: for a point \(z\) outside the core, let \(y\) be its nearest point in the convex polygon \(P_a\), and \(d=z-y\). For any disk center \(c\in P_a\),
+\[
+ (z-c)\cdot d\ge |d|^2>0 .
+\]
+The ray \(z+td\), \(t\ge0\), stays outside the polygon and moves away from every such disk center, hence remains outside the core. The core is connected, since every included disk meets \(P_a\), so its connected exterior in the sphere is simply connected. Disks centered outside \(K_a\) are disjoint from \(P_a\), by the safe-ball property, and from the core's included disks. Their meridians and an embedded exterior access tree give generators of the exterior of \(K_a\) punctured at \(S\); all these paths can be chosen in the complement of the core and the disks. To see the generator assertion, fill the exterior disks by punctured disks with their single center removed; the same meridians are the standard generators of the simply connected convex exterior minus these points. The paths thus lie in the old row exterior, avoid all moved punctures, and are fixed by the row vector by the previous step.
+
+The disks are chosen sufficiently small that \(q\) is outside the core and disks for all constrained rows \(b\in J\). Their new access paths to \(q\) may be chosen in the same exterior domains. Replacing the earlier transported access path by any such path leaves its row vector unchanged, because the two old exterior paths differ by a loop fixing that row. A change of common reference frame at \(q\) multiplies all row vectors by the same invertible map. Thus the zero conditions for outside rows and the nonzero condition for the target persist after this restriction.
+
+This proves necessity on the fixed safe-center set, without passing to a limit of monodromy matrices or imposing any hypothesis on the topology of intersections of curved convex boundaries. Together with Section~\ref{sec:suff} it proves Theorem~\ref{thm:local}.
+
+\section{Finite ordinary linear decision of the monodromy test}\label{sec:tree}
+Although Definition~\ref{def:test} is presented using representations, the local criterion can be decided by finite ordinary linear algebra. We give the construction in detail.
+
+\subsection*{The universal group module}
+Let \(\C[\Gamma]\) be the group algebra with basis indexed by all reduced words. Put
+\[
+ M=\C^{1\times n}\otimes\C[\Gamma],
+ \qquad
+ N=\sum_{a\in A}\ \sum_{h\in\mathcal{H}_a} a(h-1)\C[\Gamma],
+ \qquad \mathcal{M}=M/N,
+\]
+where \(\mathcal{H}_a\) is the chosen finite meridian generating list of \(H_a\). In formulas write \(a w\) for a row vector tensored with a word. This is a right module; the relation \(a(h-1)=0\) implies \(a h=a\). The target condition becomes
+\begin{equation}\label{eq:nonspan}
+ [a_0w_{a_0}]\notin
+ \spanlin\{[b w_b]:b\in B\}\quad\text{in }\mathcal{M}.
+\end{equation}
+If a representation witness exists, the map \(e_j\mapsto v_j\) factors through this module, so \eqref{eq:nonspan} follows. Conversely, algebraic linear separation in \(\mathcal{M}\) gives a functional with the required zero values and target value \(1\). Initially its module may be infinite-dimensional. It suffices to pass to a finite-dimensional representation preserving the finitely many specified words.
+
+\begin{lemma}[Finite prefix compression]\label{lem:prefix}
+Given a right representation of a free group on any complex vector space, finitely many vectors and finitely many prescribed word evaluations on them can all be preserved in a finite-dimensional representation.
+\end{lemma}
+\begin{proof}
+Take the finite-dimensional span of the given vectors and all their successive prefix images under the listed words. For each free generator \(x\), restrict its true invertible action to the span of those source vectors involved in a prescribed \(x\)-step; for a prescribed inverse step use its ending vector as the source for \(x\). The images are in the same finite-dimensional span, and the restriction is injective. Extend it to an invertible linear map of that span using complementary bases. Choose such an extension independently for each generator; the universal property of a free group gives a representation with the required word evaluations.
+\end{proof}
+Apply the lemma to the images of the standard coordinate rows in \(\mathcal{M}\), the generator relations for each row, and all access words, including their required prefix images. The linear functional restricted to the finite span gives the desired witness. Its dimension has a bound depending only on the lengths of the finitely many words and the number of specified vectors. This proves \eqref{eq:nonspan} equivalent to finite-dimensional feasibility; the analytic synthesis does not require the sharper dimension bound \(m\). In the geometric theorem, necessity already gives the bound \(m\).
+
+\subsection*{A finite local constraint system on the Cayley tree}
+The algebraic dual of \eqref{eq:nonspan} seeks a function \(F:\Gamma\to\C^n\) satisfying
+\begin{align}
+ a\big(F(hg)-F(g)\big)&=0
+  &&(a\in A,\ h\in\mathcal{H}_a,\ g\in\Gamma),\label{eq:global}\\
+ bF(w_b)&=0 &&(b\in B),\label{eq:globout}\\
+ a_0F(w_{a_0})&=1. \label{eq:globtarget}
+\end{align}
+These are exactly linear functionals on the group module. Let the rank of the free group be \(d\), with symmetric generator alphabet \(\mathcal X\) of size \(2d\). Use its left Cayley tree, edges from \(g\) to \(xg\). If the free group is trivial there is only one vertex and the problem is directly linear. Otherwise let \(L\ge0\) be the largest reduced length of the loops in all lists \(\mathcal{H}_a\) (take \(L=0\) for empty lists). Let \(B_L\) be the finite ball of reduced words of length at most \(L\). Introduce the finite state space
+\[
+ \mathcal W=(\C^n)^{B_L},\qquad
+ \mathcal C=\{U\in\mathcal W:
+      a(U(h)-U(1))=0\ \text{for every }a,h\}.
+\]
+At a tree vertex \(g\), a state \(U_g\in\mathcal C\) is intended to mean \(U_g(w)=F(wg)\). Across the edge from \(g\) to \(xg\) impose the linear relation
+\begin{equation}\label{eq:overlap}
+ (U_g,U_{xg})\in\mathcal R_x
+ \quad\Longleftrightarrow\quad
+ U_{xg}(w)=U_g(wx)\quad(w,wx\in B_L).
+\end{equation}
+Any true solution of \eqref{eq:global} yields such states. Conversely, if states satisfy all overlaps, define \(F(g)=U_g(1)\). For a reduced word \(w=x_k\cdots x_1\) of length at most \(L\), the successive vertices on the geodesic from \(g\) to \(wg\) prepend its letters starting with \(x_1\). Equation \eqref{eq:overlap}, applied with the remaining suffix in traversal order, successively removes the rightmost letter from the offset \(w\). It gives \(U_g(w)=U_{wg}(1)=F(wg)\). Thus \eqref{eq:global} holds.
+
+\begin{proposition}[Tree viability]\label{prop:tree}
+For every possible parent letter \(y\in\mathcal X\), define descending subspaces of \(\mathcal C\) by
+\[
+ V_y^0=\mathcal C,\qquad
+ V_y^{k+1}=\bigcap_{x\in\mathcal X\setminus\{y\}}
+ \proj\left(\mathcal R_x\cap
+                (\mathcal C\times V_{x^{-1}}^k)\right).
+\]
+After at most \(2d\dim\mathcal W\) strict steps the whole family stabilizes. Its final \(V_y\) consists exactly of the states that extend to the infinite rooted subtree in which the parent edge with letter \(y\) is excluded.
+\end{proposition}
+\begin{proof}
+At depth zero any state in \(\mathcal C\) is allowed. At depth \(k+1\), each child other than the parent must have an admissible depth-\(k\) state and satisfy the edge relation. These choices are independent since the graph is a tree. This proves the recurrence by induction. All operations are intersections and projections of linear subspaces. The family descends, so a nonstationary iteration reduces the sum of its dimensions by at least one; an equality step gives a fixed family. For the fixed family, recursively choose a compatible child state in each allowed direction. The tree has no cycles, so this gives an assignment at every descendant. Conversely, an infinite assignment belongs to every finite-depth viable subspace.
+\end{proof}
+
+Take the finite subtree \(T\) spanned by identity and all access word vertices. On \(T\), use state variables \(U_g\in\mathcal C\) and impose \eqref{eq:overlap} on its internal edges. On every boundary edge from \(g\) to \(xg\) outside \(T\), impose
+\[
+ U_g\in\proj\big(\mathcal R_x\cap
+              (\mathcal C\times V_{x^{-1}})\big).
+\]
+Finally impose \eqref{eq:globout}--\eqref{eq:globtarget} on the identity coordinates of the corresponding states. This is a single finite system of ordinary linear equations. Proposition~\ref{prop:tree} proves that a solution extends independently to all branches, hence solves the original infinite system. Restriction proves the converse. Therefore it decides \eqref{eq:nonspan}, and with Lemma~\ref{lem:prefix} and the bundle synthesis it is exactly the local analytic criterion. The number of states can grow rapidly with word length; this result is one of finiteness, not complexity.
+
+\section{From individual exposed support points to exact indicators}\label{sec:baire}
+For finite families a direct application of Baire category suffices. We prove a stronger maximal-attainment result, needed for arbitrary row sets and for coordinate type.
+
+For the next lemma fix an arbitrary family of normalized rows spanning \((\C^n)^*\), a positive order \(\rho\), and continuous profiles \(h_a\). Let \(E\) be the space of entire vectors with finite seminorms, for all positive integers \(m\),
+\[
+ p_m(f)=\sup_{\substack{a\in A\\z\in\C}}
+  |a f(z)|\exp\!\left(-|z|^\rho h_a(\arg z)
+                      -|z|^\rho/m\right).
+\]
+Use value zero for the homogeneous exponent at \(z=0\). The seminorms increase with \(m\), and a finite basis of rows controls the compact-open norms. Consequently \(E\) is Fr\'echet: a Cauchy sequence converges locally uniformly to entire coordinates, and the weighted estimates pass to the limit uniformly by taking suprema. Also \(E\) is closed under multiplication by polynomials, by using \(p_{2m}\) and bounding \(|P(z)|\exp(-|z|^\rho/(2m))\).
+
+For any row \(b\) define the directional maximal attainable indicator
+\[
+ H_b(\theta)=\sup_{f\in E}
+ \limsup_{r\to\infty}r^{-\rho}\log|b f(r\e^{\ii\theta})|,
+\]
+allowing \(-\infty\). It is bounded above by the growth bound of a finite basis. These maxima need not at this point be attained.
+
+\begin{lemma}[Simultaneous maximal attainment]\label{lem:baire}
+For any countable set of directions, a residual subset of \(E\) attains \(H_b(\theta)\) simultaneously for every nonzero row \(b\) and every direction in that set, even when the prescribed family is uncountable.
+\end{lemma}
+\begin{proof}
+Fix \(\theta\). The spaces
+\[
+ K_t=\{b:H_b(\theta)\le t\}\quad(t\in\R)
+\]
+are linear subspaces, nested as \(t\) increases, since indicators of sums are bounded by the maximum and scalar multiplication preserves the indicator of a nonzero form. There are only finitely many distinct finite levels of \(H_b(\theta)\): distinct levels give strict increases in the dimensions of these subspaces. Choose a countable dense set of thresholds avoiding all those levels.
+
+Fix one such \(t\). Work with the vector space of scalar function germs on the ray (at \(r=\infty\)), modulo the subspace of those with \(\limsup r^{-\rho}\log|u(r)|\le t\). This quotient is a vector space over the field \(\C(r)\), since any nonzero rational function has logarithm of its modulus \(o(r^\rho)\). For each \(f\in E\), mapping \(b\) to the class of \(b f(r\e^{\ii\theta})\) is complex linear; their kernels intersect in \(K_t\). A finite subcollection \(f_1,\ldots,f_s\) has this same intersection, by successive strict dimension decreases. If \(K_t\) is the whole row space there is nothing to prove for this threshold.
+
+The finitely many image spaces of these maps are finite-dimensional over \(\C\); their combined span over \(\C(r)\) is also finite-dimensional. Select a basis of that span over \(\C(r)\), and a common nonzero polynomial denominator for coordinates of a finite complex basis of each image. After multiplying by this denominator, all these coordinate vectors are polynomials of some degree at most \(D\). Multiplying the \(i\)-th group by \(r^{i(D+1)}\) separates their degree bands. Therefore
+\[
+ g(z)=\sum_{i=1}^{s}
+      \e^{-\ii\, i(D+1)\theta}z^{i(D+1)}f_i(z)
+      \in E
+\]
+has the property that \(b g\) has indicator greater than \(t\) on the ray for every \(b\notin K_t\). Here the \(i\) used as summation index is an integer; \(\ii\) denotes the imaginary unit. The polynomial tagging works over the rational-function field, and no synchronization of rays of large values is assumed.
+
+Since the threshold avoids finite levels, all rows in \(K_t\) have bounded weighted ray projections \(\e^{-tr^\rho}b f(r\e^{\ii\theta})\) for every \(f\in E\). Modulo bounded scalar germs, these weighted projections therefore define complex-linear maps on the fixed finite-dimensional row quotient by \(K_t\). The just-constructed \(g\) gives an injective map on that quotient. Injectivity is dense in \(E\): at any \(f_0\), choose a basis of the quotient and finitely many algebraic linear functionals on the germ quotient making the matrix of \(g\) invertible. The determinant for \(f_0+\lambda g\) is a polynomial in \(\lambda\) with nonzero leading coefficient, so arbitrarily small \(\lambda\) outside its finite zero set give injectivity.
+
+Injectivity is also a \(G_\delta\) condition. Fix a complex-linear complement of \(K_t\) and its compact unit sphere. For each positive integer \(N\), require that there exist finitely many real radii \(r\ge1\) such that the maximum of the weighted projection moduli over those radii exceeds \(N\), uniformly on this sphere. This is an open condition in \(E\) by continuity of finitely many evaluations and compactness of the sphere. The intersection over \(N\) expresses precisely that every nonzero complement row has unbounded weighted projection: the forward implication is immediate, and the converse uses a finite subcover of the sphere for each \(N\). Thus for a dense \(G_\delta\) subset all outside-threshold rows have indicator at least \(t\). Taking countably many dense thresholds and the countably many specified directions, Baire gives the claimed equality simultaneously for every row (take thresholds tending up to \(H_b(\theta)\)); the value \(-\infty\) needs no test.
+\end{proof}
+
+\begin{theorem}[Finite families]\label{thm:finite}
+Let \(A\) be a finite spanning family of nonzero rows and let \(K_a\) be arbitrary nonempty compact convex sets. Equation \eqref{eq:problem} has a solution if and only if the finite local linear test passes at every uniquely exposed point of every \(K_a\). Equivalently, it suffices to take such points in a countable dense set of exposing directions for each row. For polygonal diagrams it is enough to test each vertex.
+\end{theorem}
+\begin{proof}
+Necessity follows from Lemma~\ref{lem:cap} and Theorem~\ref{thm:local}. For sufficiency apply the local construction to obtain compatible witnesses. Since \(A\) is finite, \eqref{eq:uniform} places each of them in the Fr\'echet space \(E\) just defined with \(\rho=1\) and \(h_a=h_{K_a}\). The witness for each exposed direction attains the assigned bound on that direction. All compatible scalar indicators with upper bound \(K_a\), unless identically zero, are support functions of compact subsets of \(K_a\), so they are uniformly Lipschitz in angle with constant \(\max_{\xi\in K_a}|\xi|\). This extends the pointwise maximal-attainment assertion from dense uniquely exposing directions to all directions, whether or not a direction has a unique exposed maximizer. The maximal indicator for each prescribed row is therefore exactly \(h_{K_a}\) everywhere.
+
+Apply Lemma~\ref{lem:baire} on a single countable dense angular set. Every prescribed scalar combination in the resulting vector is nonzero (its finite assigned indicator is attained), and continuity of its indicator gives equality in all directions. If the carriers are polygons, points exposed in a unique-maximizer direction are vertices, and every vertex is exposed; the finite vertex conditions suffice by the same continuity argument.
+\end{proof}
+
+\section{Arbitrary general-position row sets}\label{sec:infinite}
+Assume now \(A\) spans \((\C^n)^*\), any \(n\) distinct rows are linearly independent, and the cardinality of \(A\) is unrestricted. Condition \eqref{eq:envelope} is necessary: every row is a linear combination of a basis, so its indicator is bounded above by the pointwise maximum of the indicators of that basis. Taking supports yields the common convex envelope \(L\).
+
+\begin{lemma}[Finite exclusions]\label{lem:excl}
+Under \eqref{eq:envelope}, for each \(x\in L\) the set \(\{a\in A:x\notin K_a\}\) is finite.
+\end{lemma}
+\begin{proof}
+If \(x\) is an extreme point of \(L\), at most \(n-1\) carriers can omit it. Otherwise a basis of \(n\) omitting carriers would have convex hull \(L\), but an extreme point of a finite convex hull of compact sets must belong to one member. In the plane every point of a nonempty compact convex set is a convex combination of at most three extreme points, by the finite-dimensional Minkowski--Carath\'eodory theorem (also valid for a segment or singleton). Every carrier containing those extreme points must contain their convex combination. Hence at most \(3(n-1)\) rows can omit any given \(x\in L\).
+\end{proof}
+
+Fix target \(a_0,p\) as before. At every center \(x\in L\), choose a ball avoiding all carriers that omit \(x\); this is possible by Lemma~\ref{lem:excl}. For centers outside \(L\), use balls whose closures avoid \(L\). Choose a finite safe cover of a large disk containing \(L\), with center set \(S=S_{\mathrm{in}}\cup S_{\mathrm{out}}\), split according to membership in \(L\), and containing \(p\in S_{\mathrm{in}}\). Put
+\[
+ A_0=\{\text{rows of any one basis}\}\cup\{a_0\}
+       \cup\bigcup_{x\in S_{\mathrm{in}}}
+                \{a\in A:x\notin K_a\}.
+\]
+Its size is at most \(n+1+3|S_{\mathrm{in}}|(n-1)\). It includes all outside-\(p\) rows. Perform the finite local test of Sections~\ref{sec:test} and \ref{sec:tree} on this \(A_0\) and the same safe centers. If there are finitely many auxiliary upper constraints, include them in \(A_0\) and choose balls to respect them as well; only the original general-position family is subject to Lemma~\ref{lem:excl}.
+
+\begin{lemma}[Local reduction for arbitrary families]\label{lem:localinf}
+The finite test on \(A_0\) is necessary for an arbitrary compatible vector with the specified exposed witness. Conversely a feasible test produces a witness respecting every prescribed upper bound in \(A\), with the uniform weighted bounds defining \(E\) at order one.
+\end{lemma}
+\begin{proof}
+Necessity is just Theorem~\ref{thm:local} applied to the finite sublist. For sufficiency construct the flat-bundle section using \(A_0,S\) from Section~\ref{sec:suff}. Let \(L_0=\conv(S_{\mathrm{in}})\subset L\). Choose meridians about all external centers with access tree in \(\sphere\setminus L\). These same meridians form a free generating system in the exterior of \(L_0\) punctured by the external centers: the convex exterior is simply connected before puncturing. Every row of the chosen basis fixes them since \(L\) contains each basis carrier. Hence every coordinate row fixes them and, by the logarithmic construction, is holomorphic at the external punctures on the exterior branch. Therefore the vector exterior germ continues holomorphically on \(\sphere\setminus L_0\).
+
+For \(a\notin A_0\), the carrier \(K_a\) contains every internal center, and hence \(L_0\). Its scalar projection thus has the required extension. For the finite \(A_0\), the uniform bounds follow from the individual contour estimates \eqref{eq:uniform}. For all remaining normalized rows, use the common coordinate contour bounds from \(L_0\), the inequality \(h_{L_0}\le h_{K_a}\), and \(\sum_j |a_j|\le\sqrt n\). This proves uniform finiteness of every seminorm \(p_m\) defining \(E\), not merely separate bounds for individual rows.
+\end{proof}
+
+\begin{theorem}[General-position arbitrary families]\label{thm:infinite}
+Let \(A\) be an arbitrary spanning family in general position. The order-one realization problem \eqref{eq:problem} has a vector of functions of finite exponential type if and only if \eqref{eq:envelope} holds and, for each row \(a_0\) and each uniquely exposed point of its prescribed compact, the finite test of Lemma~\ref{lem:localinf} is feasible. It suffices to use exposed points in a countable dense set of uniquely exposing directions separately for each row.
+\end{theorem}
+\begin{proof}
+The envelope condition and all the local tests are necessary, as shown above. Conversely the local witnesses belong to the common \(E\) by Lemma~\ref{lem:localinf}. For each row separately, its maximum attainable directional indicator equals the prescribed support function on a dense set of uniquely exposing directions. The corresponding nonzero witness indicators are uniformly Lipschitz with common bound from \(L\), so equality of the maximum holds at all directions. Apply Lemma~\ref{lem:baire} to one countable dense angular set, now using its simultaneous assertion for \emph{all} rows. Continuity of each nonzero scalar indicator yields the exact profiles. Thus no uncountable intersection of residual sets is used.
+\end{proof}
+
+\section{Normal type of the individual coordinates}
+If the coordinate form \(e_j\) is already one of the prescribed rows with a diagram other than \(\{0\}\), its normal type is immediate. More generally, a vector of finite exponential-type functions has all its coordinates of order one and positive finite type precisely when each coordinate has positive indicator in some direction.
+
+For finite spanning data use \(L=\conv(\bigcup_a K_a)\), and for arbitrary general-position data use the common envelope \(L\). Every compatible coordinate has upper carrier \(L\), by linear representation in a basis of rows. The exact additional condition for coordinate \(j\) is the existence of an auxiliary boundary witness of the following kind. Choose \(p\in L\) and \(\theta\) with
+\[
+ \Ree(p\e^{\ii\theta})>0,\qquad
+ K'_j=L\cap\{\xi:\Ree((\xi-p)\e^{\ii\theta})\le0\}.
+\]
+Add \(e_j\) as an auxiliary row with upper compact \(K'_j\), and apply the finite local test with target \(e_j,p\) and its outward support side. For the arbitrary-family case the finite local reduction includes this auxiliary row and requires the safe balls to respect it. The point \(p\) may lie in the interior of a support face of \(K'_j\), as permitted by the boundary-witness formulation.
+
+Necessity follows by choosing a uniquely exposed point of the actual positive-type coordinate diagram with positive supporting value; its actual diagram fits the auxiliary upper compact, and Lemma~\ref{lem:cap} supplies nonremovability. Conversely, feasibility supplies a compatible vector whose \(j\)-th coordinate has a nonremovable singular on that positive supporting line, hence its diagram contains \(p\) and the coordinate has positive type. These witnesses can differ for different \(j\). The maximal-attainment lemma combines them with all prescribed profile witnesses: include finitely many chosen positive directions, in addition to the countable angular set. Thus requiring one auxiliary success for each coordinate is necessary and sufficient for all coordinates to have normal type.
+
+If a finite original row family does not span, reduce first to its row-span rank by taking an independent basis of the specified forms as the effective coordinates. Coordinates already in the row span are fixed linear forms of that reduced vector and require the preceding positivity tests. If an original coordinate form is not in the row span, the common row kernel has a vector with that coordinate nonzero. A single generic vector in the kernel is nonzero in all such coordinates; add its scalar exponential multiple of sufficiently large positive type to a lift of the reduced solution. The prescribed combinations are unchanged, and the hitherto unconstrained coordinates become positive type. A zero prescribed row cannot have a finite-valued assigned indicator; this is a trivial impossibility. These observations cover the nonspanning finite case without extra geometric assumptions.
+
+\section{Example: why simple pointwise spectral cancellation does not suffice}
+Eremenko's earlier manuscript \cite[Example~1]{EremenkoSingle} already gives the triangle-side construction, with a fourth carrier contained in the interior. We include the following explicit specialization of his example to illustrate the importance of analytic continuation rather than atomic frequency cancellation alone. Put
+\[
+ u=1,\quad v=4,\quad w=1+3\ii,\quad p=2+\ii.
+\]
+For \(n=3\), take rows \(e_1,e_2,e_3,a_0=e_1+e_2+e_3\) and carriers
+\[
+ K_1=[u,v],\quad K_2=[v,w],\quad K_3=[w,u],\quad K_{a_0}=\{p\}.
+\]
+The point \(p\) lies strictly inside the triangle. A vector-valued finite sum of exponentials cannot realize these data: an atomic frequency \(p\) in the target projection would require a vector annihilated by all three coordinate rows, which must be zero.
+
+Nevertheless define
+\[
+ G_i(W)=\frac1{2\pi\ii}
+   \int_{\gamma_i}\frac{d\zeta}{(\zeta-p)(W-\zeta)}
+\]
+where \(\gamma_i\) is the \(i\)-th positively oriented edge of the triangle. Each germ is holomorphic outside its edge, and its two endpoint logarithms are nonremovable, as follows from
+\[
+ \frac1{(\zeta-p)(W-\zeta)}
+ =\frac1{W-p}\left(\frac1{\zeta-p}+\frac1{W-\zeta}\right).
+\]
+The residue theorem gives
+\[
+ G_1+G_2+G_3=\frac1{W-p}
+\]
+as germs on the exterior of the triangle. Thus their minimal convex carriers are exactly those prescribed; inversion gives the sought functions, all of normal type. Direct integral evaluation on the interior branch would give a different sum, which is why the exterior linear relation must not be transported through an unavailable domain by pointwise arguments. More complicated continuation mechanisms than simple contour transport can occur, so the criterion proved above allows general finite-dimensional monodromy.
+
+\section{Conclusion and scope}
+At order one, the realizability of specified signed directional indicators is characterized by finite linear tests on free-group data obtained from the conjugate indicator diagrams. Each local test is independent of any unknown functions, and its sufficiency is constructive through a holomorphic bundle with controlled principal parts. The necessity argument starts from arbitrary compatible Borel germs, not from an assumed algebraic or finite-monodromy construction. The general-position hypothesis for arbitrarily large families gives the finite-exclusion reduction; finite spanning families do not need that hypothesis.
+
+The theorem gives a necessary-and-sufficient characterization of the stated order-one inverse problem, with proofs presented for independent scrutiny. It does not assert that the criterion simplifies to the maximum condition alone, or to a small matrix test. No bound on complexity uniform in arbitrary geometry is claimed. It does not establish a classification of arbitrary signed profiles at orders other than one, nor realization with completely regular growth. The latter is a genuinely separate condition in the formulation of the original problem.
+
+\section*{Acknowledgments}
+I thank Alexandre Eremenko for kindly making his earlier manuscript \cite{EremenkoSingle} available to me and clarifying the previously known single-relation case.
+
+\begin{thebibliography}{9}
+
+\bibitem{Eremenko}
+A.~Eremenko, \emph{Indicators of linear combinations}, problem note,
+21 July 2026, 3 pp.,
+\url{https://www.math.purdue.edu/~eremenko/dvi/indi2.pdf}.
+The formulation and known special cases discussed in the introduction are taken from this note.
+
+\bibitem{EremenkoSingle}
+A.~Eremenko, \emph{Linear combinations of entire functions}, unpublished manuscript, 16 July 2026, 5 pp.,
+\url{https://www.math.purdue.edu/~eremenko/Pdf/indic.pdf}.
+
+\bibitem{Levin}
+B.~Ya.~Levin, \emph{Distribution of Zeros of Entire Functions},
+Translations of Mathematical Monographs, vol.~5, American Mathematical Society, Providence, RI, revised edition, 1980.
+
+\bibitem{Narasimhan}
+R.~Narasimhan, \emph{Compact Riemann Surfaces},
+Lectures in Mathematics ETH Z\"urich, Birkh\"auser, Basel, 1992.
+\url{https://doi.org/10.1007/978-3-0348-8617-8}.
+
+\end{thebibliography}
+\end{document}

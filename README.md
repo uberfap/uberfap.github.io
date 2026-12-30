@@ -10,10 +10,11 @@ The research publications are authored by Skander Jeddi.
 
 | Project | PDF and citation | Lean |
 | --- | --- | --- |
+| [Prescribed order-one indicators](research/prescribed-growth-indicators/) | [Preprint V2](papers/prescribed-growth-indicators/indicator-order-one-v2.pdf) · [LaTeX](papers/prescribed-growth-indicators/indicator-order-one-v2.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25765819) | Classical proof, not Lean-certified |
 | [Dobbertin axis multiplicity](research/dobbertin-axis/) | [Preprint](papers/dobbertin-axis/dobbertin-axis.pdf) · [BibTeX](papers/dobbertin-axis/dobbertin-axis.bib) | [Source and reproduction instructions](lean/dobbertin-axis/) · [Main theorem](lean/dobbertin-axis/ApnRigidity/AxisTheorem.lean) · [Audit](lean/dobbertin-axis/Audit.lean) |
 | [Yang periodicity, all derivative orders k ≥ 2](research/yang-periodicity/) | [Consolidated preprint](papers/yang-periodicity/yang-periodicity-k-ge-2.pdf) · [Citation](research/yang-periodicity/#citation) | [Unified Lean source package](lean/yang-periodicity/yang-periodicity-unified-lean.zip) · [SHA-256 checksum](lean/yang-periodicity/yang-periodicity-unified-lean.zip.sha256) · [Reproduction instructions](lean/yang-periodicity/) · [Formal verification scope](research/yang-periodicity/#formalization) |
 
-Both papers are preprints, not peer-reviewed. The Dobbertin formalization has
+These papers are preprints, not independently peer-reviewed. The Dobbertin formalization has
 explicit external hypotheses and does not resolve the unrestricted APN
 rigidity conjecture. The consolidated Yang manuscript covers every integer
 derivative order k ≥ 2 without a growth hypothesis. Its unified Lean source
