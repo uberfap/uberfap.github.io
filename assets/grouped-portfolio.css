@@ -145,3 +145,44 @@
 
 @media(min-width:901px){.research-disclosure{display:grid;grid-template-columns:205px minmax(0,1fr);align-items:start;gap:12px;padding:12px 16px}.research-disclosure p{margin:0;max-width:100ch}}
 @media(min-width:741px) and (max-width:1020px){.project-programme-core .project-tile:last-child .mini-visual{align-self:center;min-height:145px;width:100%;margin:0}}
+
+/* V8.1: purposeful hero, compact secondary collections. Main Yang and core cards remain the reference. */
+.portfolio-home .personal-hero,.compact-research-hero{display:block;grid-template-columns:none;gap:0}
+.portfolio-home .personal-hero{padding-block:33px 30px}
+.portfolio-home .personal-hero .identity-line{max-width:820px}.portfolio-home .personal-hero .lead{max-width:820px}
+.compact-research-hero{padding-block:29px 20px}
+/* Secondary community cards are narrower than the core columns and have smaller visual previews. */
+.secondary-project-grid{max-width:calc(66.6667% - 60px);margin-inline:auto;gap:12px}
+.secondary-project-tile{padding:15px;min-width:0}
+.secondary-project-tile .community-heading{gap:9px;margin-bottom:10px}
+.community-heading .status-row{margin-bottom:4px;gap:4px}.community-heading .status-badge{font-size:9px;padding:2px 5px}
+.community-heading :is(h3,h4){font-size:22px;line-height:1.15;letter-spacing:-.04em}
+.community-icon{width:30px;height:30px;border-radius:6px}.community-icon svg{width:21px;height:21px}
+.community-preview{min-height:96px;margin-bottom:11px;padding:8px 10px}.community-preview .mini-visual-label{margin-bottom:5px;font-size:8px}
+.community-preview-inner{min-height:68px}.concept-puzzle{width:min(72%,168px);gap:3px}.concept-puzzle span{height:15px;font-size:9px}.concept-crate{width:min(170px,75%);height:72px}
+.secondary-project-tile>p.community-description{font-size:13px;line-height:1.55}.secondary-project-tile .actions.project-tile-actions{padding-top:12px}
+.secondary-project-tile .actions.project-tile-actions a{font-size:12px;min-height:44px;padding-inline:11px}
+/* Other papers use the exact column measure of the Yang grid, with a calmer compact card rhythm. */
+.research .programme-other .publication-grid:not(.one-tile){max-width:calc(100% - 44px);margin-inline:auto;gap:13px}
+.research .programme-other .publication-grid:not(.one-tile) article,.research .programme-other .one-tile article{padding:17px 19px}
+.research .programme-other .publication-grid article .status-row{margin-bottom:9px;min-height:20px;gap:5px}
+.research .programme-other .publication-grid article .status-badge{padding:3px 6px;font-size:10px}
+.research .programme-other .publication-grid article :is(h3,h4){font-size:clamp(20px,2vw,23px);line-height:1.22;letter-spacing:-.037em;max-width:45ch}
+.research .programme-other .publication-grid article>p:not(.actions){margin-top:8px;font-size:14px;line-height:1.55}
+.research .programme-other .publication-grid article>p.muted{font-size:12px;line-height:1.45}
+.research .programme-other .publication-grid:not(.one-tile) article .actions{padding-top:13px}
+.research .programme-other .publication-grid article .actions a{min-height:44px;padding:7px 10px;font-size:12px}
+/* A singleton is the width of one Yang card, not a full-page tile; center the card under its normal programme heading. */
+.research .programme-other .one-tile article{display:flex;flex-direction:column;gap:10px;grid-template:none;align-items:stretch}
+.research .programme-other .one-tile article .singleton-identity,.research .programme-other .one-tile article .singleton-content{display:flex;flex-direction:column;min-width:0}
+.research .programme-other .one-tile article .singleton-identity :is(h3,h4){max-width:45ch;font-size:clamp(20px,2vw,23px);line-height:1.22}
+.research .programme-other .one-tile article .singleton-identity>p.muted{font-size:12px;line-height:1.45;margin:8px 0 0}
+.research .programme-other .one-tile article .singleton-content>p:not(.actions){font-size:14px;line-height:1.55;margin:0;max-width:65ch}
+.research .programme-other .one-tile article .singleton-content .actions{padding-top:12px;align-self:stretch;margin-top:auto}
+@media(min-width:901px){.research .programme-other:has(.one-tile){display:block;padding-block:22px 24px}.research .programme-other:has(.one-tile) .one-tile{max-width:calc(50% - 28px);margin-inline:auto}}
+@media(min-width:741px) and (max-width:1020px){.secondary-project-grid{max-width:calc(100% - 56px)}}
+@media(max-width:900px){.research .programme-other .one-tile{max-width:calc(100% - 44px);margin-inline:auto}.research .programme-other .one-tile article{padding:17px 18px}.research .programme-other .publication-grid:not(.one-tile) article{padding:17px 18px}}
+@media(max-width:740px){.secondary-project-grid{max-width:calc(100% - 30px)}.secondary-project-tile{padding:14px}.community-preview{min-height:92px}}
+@media(max-width:600px){.portfolio-home .personal-hero{padding-block:25px 20px}.compact-research-hero{padding-block:24px 17px}.research .programme-other .publication-grid:not(.one-tile),.research .programme-other .one-tile{max-width:calc(100% - 28px)}.research .programme-other .publication-grid:not(.one-tile) article,.research .programme-other .one-tile article{padding:15px}.research .programme-other .publication-grid article :is(h3,h4){font-size:21px}.research .programme-other .publication-grid article .actions a{font-size:11px;min-height:44px;padding-inline:7px}}
+
+@media(min-width:741px) and (max-width:900px){.research .programme-other .publication-grid:not(.one-tile) article :is(h3,h4){max-width:55ch}.research .programme-other .publication-grid:not(.one-tile) article .actions{padding-top:10px}}
