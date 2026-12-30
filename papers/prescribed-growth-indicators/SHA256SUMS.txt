@@ -1,0 +1,2 @@
+1f7e491ae09079b33df99d20581c1d9b39c0f13e58b7a057bf874374e99c3db6  indicator-order-one-v2.pdf
+c0725e01bb22e0f1a0b591e5015a15b0cca2c3ccc5d7f5e8277275e9af7fbb3f  indicator-order-one-v2.tex
