@@ -11,7 +11,8 @@ The research publications are authored by Skander Jeddi.
 | Project | PDF and citation | Lean |
 | --- | --- | --- |
 | [Prescribed order-one indicators](research/prescribed-growth-indicators/) | [Preprint V2](papers/prescribed-growth-indicators/indicator-order-one-v2.pdf) · [LaTeX](papers/prescribed-growth-indicators/indicator-order-one-v2.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25765819) | Classical proof, not Lean-certified |
-| [Dobbertin axis multiplicity](research/dobbertin-axis/) | [Preprint](papers/dobbertin-axis/dobbertin-axis.pdf) · [BibTeX](papers/dobbertin-axis/dobbertin-axis.bib) | [Source and reproduction instructions](lean/dobbertin-axis/) · [Main theorem](lean/dobbertin-axis/ApnRigidity/AxisTheorem.lean) · [Audit](lean/dobbertin-axis/Audit.lean) |
+| [Segre–Veronese secant dimensions](research/segre-veronese-nondefectivity/) | [Preprint V1](papers/segre-veronese-nondefectivity/segre-veronese-preprint-v1.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25774266) | Exact certificates and conditional reduction; full conjecture open |
+| [Dobbertin axis multiplicity](research/dobbertin-axis/) | [Preprint V1](papers/dobbertin-axis/dobbertin-axis-zenodo-v1.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25774465) · [BibTeX](papers/dobbertin-axis/dobbertin-axis-zenodo-v1.bib) | [Source and reproduction instructions](lean/dobbertin-axis/) · [Main theorem](lean/dobbertin-axis/ApnRigidity/AxisTheorem.lean) · [Audit](lean/dobbertin-axis/Audit.lean) |
 | [Yang periodicity, all derivative orders k ≥ 2](research/yang-periodicity/) | [Consolidated preprint](papers/yang-periodicity/yang-periodicity-k-ge-2.pdf) · [Citation](research/yang-periodicity/#citation) | [Unified Lean source package](lean/yang-periodicity/yang-periodicity-unified-lean.zip) · [SHA-256 checksum](lean/yang-periodicity/yang-periodicity-unified-lean.zip.sha256) · [Reproduction instructions](lean/yang-periodicity/) · [Formal verification scope](research/yang-periodicity/#formalization) |
 
 These papers are preprints, not independently peer-reviewed. The Dobbertin formalization has
@@ -35,7 +36,6 @@ The following AI-assisted manuscripts are available for review. They are not ind
 
 - [On Shallit’s Four-Symbol Shifted Hankel Determinant Conjecture: A Consolidated Research Report](research/shallit-hankel/): exact all-shift nonvanishing through order 16,384 and partial structural results. [52-page manuscript (PDF)](papers/shallit-hankel/shallit-hankel.pdf). The unrestricted conjecture remains open.
 - [Diameter entropy and asymptotic interval min-plus rank for finite tree metrics](research/diameter-entropy-tree-metrics/) · [Review draft (PDF)](papers/diameter-entropy-tree-metrics/diameter-entropy-tree-metrics.pdf)
-- [Exact certificates for secant dimensions of Segre–Veronese varieties of bidegree (1, 2)](research/segre-veronese-nondefectivity/) · [Review draft (PDF)](papers/segre-veronese-nondefectivity/segre-veronese-nondefectivity.pdf)
 - [Four-column independence in hypothetical ternary [29, 9, 14] codes](research/ternary-29-9/) · [Review draft (PDF)](papers/ternary-29-9/ternary-29-9.pdf)
 
 ## Layout and deployment
