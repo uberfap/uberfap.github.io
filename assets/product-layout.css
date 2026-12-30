@@ -435,3 +435,61 @@ dt{font-size:13px;color:var(--muted)}dd{margin:0;font:600 26px/1.5 var(--mono)}
  .side-shot-copy{align-self:center}
  .side-shot figure{max-width:310px;justify-self:end}
 }
+
+/* V8 project refinements: wider evidence, consistent touch targets, responsive controls and resources. */
+.product-view + .site-footer{max-width:1280px}
+.product-view + .site-footer a{display:inline-flex;align-items:center;min-height:44px}
+.product-view .product-head h1 .tensor-mark{flex:none;width:clamp(42px,5vw,58px);height:auto;max-height:58px;border-radius:12px}
+.product-view .product-index a,.product-view .product-tile .actions a,.product-view .resource-archive .actions a,.product-view .facts-top>a,.product-view .command-top button{min-height:44px}
+.product-view .command-top button{min-width:44px}
+.product-view .facts-top>a{display:inline-flex;align-items:center;gap:4px;padding-block:4px}
+.product-view .installer-note a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;vertical-align:middle}
+.product-view .installer-note{line-height:1.55;margin-top:3px}
+.product-view .uncopy-shot{width:100%;max-width:none;align-self:stretch}
+.product-view .side-shot{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:24px}
+.product-view .side-shot figure{width:100%;max-width:430px;justify-self:center}
+.product-view .side-shot-copy{align-self:center}
+.product-view .resource-archive{margin:14px 0 0;padding:12px 15px;background:var(--panel);border:1px solid var(--line);border-radius:8px;line-height:1.55}
+.product-view .resource-archive summary{cursor:pointer;font-size:14px;font-weight:650;min-height:44px;align-content:center;color:var(--ink)}
+.product-view .resource-archive p{font-size:13px;color:var(--muted);margin:7px 0 0}
+.product-view .resource-archive .actions{margin-top:10px;gap:6px;flex-wrap:wrap}
+.product-view .resource-archive .actions a{font-size:12px;padding:7px 10px;white-space:normal}
+.product-view .tensor-labs .lab button:not(.board button){min-height:44px;min-width:44px;padding:7px 10px;line-height:1.35;white-space:normal}
+.product-view .tensor-labs input[type=range]{min-height:44px}
+.product-view .tensor-labs .board button{min-width:44px;min-height:44px}
+@media (max-width:900px){
+ .product-view .product-head{display:block;padding:24px 0 18px}
+ .product-view .product-head h1{font-size:clamp(36px,8vw,60px)}
+ .product-view .product-facts{margin-top:16px;padding:12px 14px}
+ .product-view .product-facts dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:7px}
+ .product-view .product-facts dl div{display:block;border:0;padding:0 6px 0 0}
+ .product-view .product-facts dl div+div{border-left:1px solid var(--line);padding-left:8px}
+ .product-view .product-facts dt{font-size:12px;line-height:1.4}
+ .product-view .product-facts dd{font-size:13px;line-height:1.4;text-align:left;margin-top:3px;overflow-wrap:normal}
+ .product-view .tensor-labs .featured{grid-template-columns:1fr}
+ .product-view .tensor-labs .project-content{padding:18px}
+ .product-view .tensor-labs .project-visual{border-left:0;border-top:1px solid var(--line);padding:16px}
+ .product-view .tensor-labs .project-content .mobile-lab-result{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);text-align:left;color:var(--ink);font:600 14px/1.5 var(--mono)}
+ .product-view .tensor-labs .project-content .mobile-lab-result .big,.product-view .tensor-labs .project-content .mobile-lab-result.big{font:600 22px/1.2 var(--mono);letter-spacing:-.04em}
+ .product-view .tensor-labs .project-content .mobile-lab-result .num{font-size:12px}
+ .product-view .tensor-labs .project-content .mobile-lab-result:not(.big){overflow-wrap:anywhere}
+ .product-view .tensor-labs .project-content .mobile-lab-result>*{margin-top:3px}
+ .product-view .tensor-labs .lab .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:stretch}
+ .product-view .tensor-labs .lab .choices:is(#field,#isolate){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .product-view .tensor-labs .lab .choices button{min-width:0;text-align:center}
+ .product-view .side-shot{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .product-view .side-shot figure{align-self:center;max-width:430px;margin:14px 0 0}
+ .product-view .side-shot-copy{align-self:stretch}
+}
+@media (max-width:650px){
+ .product-view .product-head h1{font-size:clamp(28px,8.5vw,54px);gap:10px}
+ .product-view .product-head h1 .tensor-mark{width:38px}
+ .product-view .product-facts dt{font-size:11px}
+ .product-view .product-facts dd{font-size:12px}
+ .product-view .product-facts .facts-top{padding-bottom:5px}
+ .product-view .tensor-labs .project-content,.product-view .tensor-labs .project-visual{padding:14px}
+ .product-view .tensor-labs .lab .choices button{font-size:12px;padding:6px 4px;line-height:1.3}
+ .product-view .product-tile .actions a{padding:6px 8px;line-height:1.4}
+ .product-view .resource-archive{padding:9px 10px}
+ .product-view .resource-archive .actions a{padding:6px 8px}
+}
