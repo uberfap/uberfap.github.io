@@ -186,3 +186,61 @@
 @media(max-width:600px){.portfolio-home .personal-hero{padding-block:25px 20px}.compact-research-hero{padding-block:24px 17px}.research .programme-other .publication-grid:not(.one-tile),.research .programme-other .one-tile{max-width:calc(100% - 28px)}.research .programme-other .publication-grid:not(.one-tile) article,.research .programme-other .one-tile article{padding:15px}.research .programme-other .publication-grid article :is(h3,h4){font-size:21px}.research .programme-other .publication-grid article .actions a{font-size:11px;min-height:44px;padding-inline:7px}}
 
 @media(min-width:741px) and (max-width:900px){.research .programme-other .publication-grid:not(.one-tile) article :is(h3,h4){max-width:55ch}.research .programme-other .publication-grid:not(.one-tile) article .actions{padding-top:10px}}
+
+/* Programme frames: retain compact cards, but give every collection the same
+   surrounding rail as its featured counterpart. Featured borders and tint
+   remain stronger; the neutral panels use the active palette's panel color. */
+.research .programme-other,
+.home-collections .programme-other,
+.research .programme-other:has(.one-tile) {
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel);
+  padding:21px;
+  margin:0 0 18px;
+}
+.project-programme-secondary {
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--panel);
+  padding:21px;
+}
+/* The surrounding frame now supplies the original 22px inset; no second
+   width deduction inside it. A singleton remains one column on desktop. */
+.research .programme-other .publication-grid:not(.one-tile),
+.research .programme-other .one-tile {
+  max-width:none;
+  margin-inline:0;
+}
+@media(min-width:901px) {
+  .research .programme-other:has(.one-tile) .one-tile {
+    max-width:calc((100% - 13px) / 2);
+    margin-inline:auto;
+  }
+}
+/* Two community tiles match the width of two core columns on wide screens. */
+.project-programme-secondary .secondary-project-grid {
+  max-width:calc(66.6667% - 4.3333px);
+  margin-inline:auto;
+  gap:13px;
+}
+@media(max-width:1020px) {
+  .project-programme-secondary .secondary-project-grid {
+    max-width:none;
+    margin-inline:0;
+  }
+}
+@media(max-width:900px) {
+  .project-programme-secondary {padding:17px}
+  .project-programme-secondary .secondary-project-grid {gap:9px}
+}
+@media(max-width:600px) {
+  .research .programme-other,
+  .home-collections .programme-other,
+  .research .programme-other:has(.one-tile) {
+    padding:13px;
+    border-radius:8px;
+    margin:0 0 15px;
+  }
+  .project-programme-secondary {padding:13px}
+}
