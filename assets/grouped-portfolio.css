@@ -244,3 +244,31 @@
   }
   .project-programme-secondary {padding:13px}
 }
+
+/* Four-action publication cards: preserve readable labels and touch targets. */
+.research .publication-grid article .actions:has(> .hexagon-primary) {
+  flex-wrap:wrap;
+  gap:6px;
+}
+.research .publication-grid article .actions:has(> .hexagon-primary) > a {
+  box-sizing:border-box;
+  flex:0 0 auto;
+  min-width:max-content;
+  white-space:nowrap;
+  padding-inline:12px;
+  gap:8px;
+}
+.research .publication-grid article .actions:has(> .hexagon-primary) > a svg {
+  flex:none;
+}
+.research .publication-grid article .actions > a.hexagon-primary {
+  background:var(--strong);
+  border-color:var(--strong);
+  color:var(--on-strong);
+}
+@media (max-width:480px) {
+  .research .publication-grid article .actions:has(> .hexagon-primary) > a {
+    flex:1 0 calc((100% - 6px) / 2);
+    min-height:44px;
+  }
+}
