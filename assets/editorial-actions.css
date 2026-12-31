@@ -1,0 +1,221 @@
+/* Editorial finish shared by the portfolio, research papers and product sites.
+   Only groups of navigation/CTA links are normalized; interactive demos,
+   icon shapes, theme controls and textual links retain their semantics. */
+:root {
+  --editorial-edge: 2px;
+  --editorial-gap: 6px;
+}
+
+/* The most specific existing card selector in this list also gives the
+   shared rule enough specificity to supersede the older layout variants. */
+:is(
+  .research .publication-grid article .actions.publication-four-actions,
+  .research .publication-grid article .actions.publication-two-actions,
+  .portfolio-home .personal-hero .actions,
+  .project-tile .project-tile-actions,
+  .secondary-project-tile .actions.project-tile-actions,
+  .product-view .product-tile .actions,
+  .product-view .resource-archive .actions,
+  .research.paper-page .actions,
+  .actions
+) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(44px, 1fr);
+  align-items: stretch;
+  gap: var(--editorial-gap);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.actions:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+:is(
+  .research .publication-grid article .actions,
+  .project-tile .project-tile-actions,
+  .secondary-project-tile .actions.project-tile-actions,
+  .product-view .product-tile .actions,
+  .product-view .resource-archive .actions,
+  .research.paper-page .actions,
+  .actions
+):has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+:is(
+  .research .publication-grid article .actions,
+  .project-tile .project-tile-actions,
+  .secondary-project-tile .actions.project-tile-actions,
+  .product-view .product-tile .actions,
+  .product-view .resource-archive .actions,
+  .research.paper-page .actions,
+  .actions
+):has(> :nth-child(5):last-child) > :last-child {
+  grid-column: 1 / -1;
+}
+:is(
+  .research .publication-grid article .actions.publication-four-actions,
+  .research .publication-grid article .actions.publication-two-actions,
+  .portfolio-home .personal-hero .actions,
+  .project-tile .project-tile-actions,
+  .secondary-project-tile .actions.project-tile-actions,
+  .product-view .product-tile .actions,
+  .product-view .resource-archive .actions,
+  .research.paper-page .actions,
+  .actions
+) > :is(a, button, .publication-unavailable) {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--editorial-edge);
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.actions > :is(a, button) svg {
+  flex: none;
+}
+.actions > .publication-unavailable {
+  flex-direction: column;
+  gap: 2px;
+  cursor: default;
+  white-space: nowrap;
+}
+.actions:has(> :only-child) > :only-child {
+  grid-column: 1 / -1;
+}
+.personal-hero .actions,
+.product-head .head-actions,
+.paper-hero .paper-primary-actions {
+  max-width: 44rem;
+}
+@media (max-width: 480px) {
+  :is(
+    .research .publication-grid article .actions.publication-four-actions,
+    .research .publication-grid article .actions.publication-two-actions,
+    .portfolio-home .personal-hero .actions,
+    .project-tile .project-tile-actions,
+    .secondary-project-tile .actions.project-tile-actions,
+    .product-view .product-tile .actions,
+    .product-view .resource-archive .actions,
+    .research.paper-page .actions,
+    .actions
+  ) > :is(a, button, .publication-unavailable) {
+    padding-inline: 8px;
+  }
+}
+
+/* Programme and project section links remain navigation, but their widths,
+   baseline and touch targets are consistent instead of label-dependent. */
+:is(.programme-index, .product-index) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr));
+  gap: var(--editorial-gap);
+  align-items: stretch;
+}
+:is(.programme-index, .product-index) > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 7px 8px;
+  box-sizing: border-box;
+  border-radius: var(--editorial-edge);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Put the disclosure title and copy on a shared left edge. */
+.research-disclosure {
+  display: block;
+  padding: 13px 15px;
+  border-radius: var(--editorial-edge);
+}
+.research-disclosure strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.research-disclosure p {
+  margin: 5px 0 0;
+  max-width: 100%;
+  text-align: left;
+}
+
+/* Crisp, lightly eased corners on content surfaces. Preserve circular
+   board pieces, palette dots, marks, icons, and other meaningful shapes. */
+:is(
+  .research .programme-yang,
+  .research .programme-other:has(.one-tile),
+  .research .programme-other,
+  .home-collections .programme-yang,
+  .home-collections .programme-other,
+  .research .publication-grid article,
+  .home-collections .publication-grid article,
+  .research article,
+  .project-programme-core,
+  .project-programme-secondary,
+  .project-tile,
+  .secondary-project-tile,
+  .mini-visual,
+  .catalogue-cta,
+  .research-disclosure,
+  .featured,
+  .project,
+  .paper-card,
+  .ambient,
+  .ambient-btn,
+  .workflow-card,
+  .quickstart pre,
+  .product-facts,
+  .featured-group,
+  .product-tile,
+  .command,
+  .command-top button,
+  .evidence-shot,
+  .timeline-mini,
+  .inline-detail,
+  .inline-detail pre,
+  .tensor-labs>details,
+  .product-view .resource-archive,
+  .product-view .tensor-labs .project-content .mobile-lab-result,
+  .theme-options,
+  .theme-options button,
+  #palette-toggle,
+  .status-badge,
+  .citation-badge,
+  .status-tag,
+  .paper-status-badge,
+  select,
+  .lab button:not(.board button),
+  .primary,
+  .secondary,
+  .catalogue-cta a,
+  .hero .text-link
+) {
+  border-radius: var(--editorial-edge);
+}
+.citation-note .theorem {
+  border-radius: 0 var(--editorial-edge) var(--editorial-edge) 0;
+}
+
+/* Keep disabled archive slots legible, and sharpen the detail-page stats. */
+.research .publication-grid article .actions.publication-four-actions > .publication-unavailable {
+  gap: 2px;
+  padding-block: 5px;
+  white-space: nowrap;
+}
+:is(.verification-stats > div, .proof-ranks > div, .historical-panel,
+  .generalized-tracker .progress-table, .generalized-tracker .progress-table tbody tr) {
+  border-radius: var(--editorial-edge);
+}
