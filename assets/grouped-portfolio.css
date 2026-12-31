@@ -246,11 +246,11 @@
 }
 
 /* Four-action publication cards: preserve readable labels and touch targets. */
-.research .publication-grid article .actions.publication-four-actions {
+.research .publication-grid article .actions:is(.publication-four-actions,.publication-two-actions) {
   flex-wrap:wrap;
   gap:6px;
 }
-.research .publication-grid article .actions.publication-four-actions > :is(a,.publication-unavailable) {
+.research .publication-grid article .actions:is(.publication-four-actions,.publication-two-actions) > :is(a,.publication-unavailable) {
   box-sizing:border-box;
   flex:0 0 auto;
   min-width:max-content;
@@ -258,7 +258,7 @@
   padding-inline:12px;
   gap:8px;
 }
-.research .publication-grid article .actions.publication-four-actions > a svg {
+.research .publication-grid article .actions:is(.publication-four-actions,.publication-two-actions) > a svg {
   flex:none;
 }
 .research .publication-grid article .actions > a.hexagon-primary {
@@ -287,7 +287,7 @@
   font-weight:400;
 }
 @media (max-width:480px) {
-  .research .publication-grid article .actions.publication-four-actions > :is(a,.publication-unavailable) {
+  .research .publication-grid article .actions:is(.publication-four-actions,.publication-two-actions) > :is(a,.publication-unavailable) {
     flex:1 0 calc((100% - 6px) / 2);
     min-height:44px;
   }
