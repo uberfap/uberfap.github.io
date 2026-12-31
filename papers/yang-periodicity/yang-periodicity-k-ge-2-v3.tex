@@ -1,0 +1,1186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm,includeheadfoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor,booktabs,tabularx,array}
+\usepackage{fancyhdr}
+\usepackage[pdfauthor={Skander Jeddi},pdftitle={On Yang's Periodicity Conjecture for Derivative Orders k Greater Than One},colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!45!black,bookmarksopen=true]{hyperref}
+\usepackage{enumitem}
+\setlist{leftmargin=*}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Yang's periodicity conjecture}
+\fancyhead[R]{\small Preprint}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\NN}{\overline N}
+\newcommand{\der}{\mathrm D}
+\newcommand{\modu}[1]{\texttt{#1}}
+\newcommand{\src}[1]{\texttt{\small #1}}
+\allowdisplaybreaks[2]
+\title{\textbf{On Yang's Periodicity Conjecture\\for Derivative Orders \texorpdfstring{$k\geq 2$}{k >= 2}}}
+\author{Skander Jeddi}
+\date{23 December 2026 \quad\textbullet\quad Revised preprint (version 3, typography only)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(f\) be a transcendental entire function, \(k\geq2\) an integer,
+and \(T\ne0\) a period of \(f f^{(k)}\).
+We prove that \(f\) has a period \(NT\) for some positive
+integer \(N\), without an assumption on the growth of \(f\) or the
+multiplicities of the zeros of its differential product.
+The argument combines logarithmic-derivative estimates, algebraic
+independence of finite families of translated jets, and the construction of
+a nonzero constant-coefficient polynomial whose evaluation cancels the adverse
+Laurent terms at densely occupied zeros. The second and third derivatives
+require separate algebraic arguments; for \(k\geq4\) the retained jet field
+is treated uniformly, with a different set of coordinates according to parity.
+The unconditional statement is discharged by one kernel-checked Lean theorem
+for every \(k\geq2\), assembling the three proof routes in a single buildable
+package. This article consolidates the
+mathematical reduction and explains the actual formal proof routes; technical
+field-theoretic and interpolation lemmas are supplied by the specified formal
+source rather than re-proved in full on paper.
+\end{abstract}
+\noindent\textit{Keywords.} Entire functions; periodicity; differential
+algebra; Nevanlinna theory; polynomial interpolation; formal proof.\\
+\textit{MSC 2020.} 30D35, 30D30, 34M05, 12H05.
+
+\section{Introduction}
+
+Yang's conjecture concerns periodicity of transcendental entire functions
+whose product with one of their derivatives is periodic; see Liu and Korhonen
+\cite{LK} and Liu, Korhonen and Liu \cite{LKL}.
+The first-derivative case is due to Wang and Hu \cite{WH}, as
+recorded in \cite{LZ}; the identity \((f^2)'=2ff'\) is the
+starting observation. For higher orders, Liu and Yu \cite{LY}
+established periodicity under a nonzero Picard exceptional value.
+Liu, Wei and Yu \cite{LWY} formulated a generalized question for
+\(f^n f^{(k)}\). Latreuch and Zemirni \cite[Theorem 3.1]{LZ}
+proved, for positive \(n,k\), that \(f\) has period \(T\) or
+\((n+1)T\) if \(f^n f^{(k)}\) is \(T\)-periodic and \(f\) omits a
+nonzero value, or if it omits zero and has finite hyper-order.
+Theorem \ref{main} treats exponent \(n=1\) without either restriction.
+Zhao, Yang, Yang and Liao \cite{ZYYL} recently considered the second-order
+equation \(f f''=H^2\) for periodic entire \(H\).
+Yang, Zhao, Yang and Liao \cite{YZYL} address the non-entire meromorphic
+setting. Our treatment concerns the entire-function statement, with the
+period of the differential product marked in advance.
+
+\begin{theorem}[Yang periodicity for \(k\geq2\)]
+\label{main}
+Let \(k\in\N\), \(k\geq2\), let \(f:\C\to\C\) be a transcendental entire
+function, and let \(T\in\C\setminus\{0\}\). Suppose
+\begin{equation}
+ f(z+T)f^{(k)}(z+T)=f(z)f^{(k)}(z),\qquad z\in\C.
+ \label{eq:main}
+\end{equation}
+Then there exists \(N\in\N\), \(N\geq1\), such that
+\[
+ f(z+NT)=f(z)\qquad(z\in\C).
+\]
+\end{theorem}
+
+The conclusion uses an integer multiple of the marked period, not necessarily
+the marked period itself. For example, \(f(z)=\sin z\) and \(k=2\) give the
+product \(-\sin^2 z\), with period \(\pi\), although \(f\) has period
+\(2\pi\) rather than \(\pi\). The theorem does not give a numerical bound on
+\(N\).
+
+The proof separates three problems: controlling logarithmic jets on common
+radii, constructing an auxiliary polynomial that vanishes at every product
+zero, and proving that the polynomial's analytic evaluation is not the zero
+function. The last problem is differential-algebraic, and its solution
+changes with the derivative order. We first give the reductions common to all
+orders (\S\ref{sec:setup}--\ref{sec:analytic}), then give the verified
+second-order (\S\ref{sec:k2}), third-order (\S\ref{sec:k3}) and uniform
+higher-order arguments (\S\ref{sec:higher}). The final case split and the
+precise unified formal statement are in \S\ref{sec:proof} and
+\ref{sec:formal}. This is a formal-proof-based account: the named intermediate
+results identify the actual proof dependencies and the final statements
+require no supplementary premises. They are not assertions that every
+argument in the preceding separate handwritten manuscripts was formalized.
+
+\section{Common differential and analytic setup}\label{sec:setup}
+
+Put \(P=f f^{(k)}\). Since \(T\ne0\), replacing \(f\) by \(g(w)=f(Tw)\)
+gives \(g g^{(k)}(w)=T^k P(Tw)\), a function of period one.
+A positive integer period of \(g\) gives the asserted multiple period of
+\(f\). Nonpolynomiality is preserved by this change of variable.
+We work with period one where convenient; the third-order source works
+directly with \(T\).
+
+The product \(P\) is not identically zero: \(f\) is not identically zero,
+and \(P=0\) on the whole plane would force \(f^{(k)}=0\) by the identity
+theorem, so that \(f\) would be a polynomial of degree less than \(k\).
+
+Fix a finite window of translates
+\[
+ u_i(z)=f(z+iT),\quad 0\leq i<n.
+\]
+Every translate satisfies \(u_i u_i^{(k)}=P\). If the theorem's conclusion
+fails, no two distinct translates can be equal or opposite, since either
+equality yields a positive integer return (twice the difference of indices
+in the opposite case). Define
+\begin{equation}
+ R_{i,j}=\frac{u_i^{(j)}}{u_i},\quad
+ h_i=R_{i,1},\quad s_i=R_{i,k}=\frac{P}{u_i^2}.
+ \label{eq:logjets}
+\end{equation}
+These are meromorphic functions; expressions at poles are understood as
+meromorphic germs. Let \(K_T\) be the field of \(T\)-periodic
+meromorphic functions with its usual differentiation. The formal source
+realizes this field and its translation automorphism in a field of
+meromorphic germs.
+
+\begin{lemma}[Finite translation orbit]
+\label{lem:orbit}
+If a translate \(u_i\) is algebraic over \(K_T\), then \(f\) has a positive
+integer multiple of \(T\) as a period.
+\end{lemma}
+\begin{proof}
+A nonzero polynomial over \(K_T\) vanishing on \(u_i\) also vanishes on
+each subsequent translate. There are finitely many roots in the field of
+meromorphic functions, so two translates coincide there. Analytic
+continuation gives their equality on the whole plane; subtracting their
+indices gives the required return.
+\end{proof}
+In particular under the negation of the conclusion, all the positions
+\(u_i\) are transcendental over \(K_T\). This alone does not establish
+independence of their higher jets.
+
+\subsection{Parity and the primitive level}
+
+At odd order \(k=2m+1\), the differential polynomial
+\begin{equation}
+ Q_k(u)=\sum_{j=0}^{m-1}(-1)^j u^{(j)}u^{(2m-j)}
+          +\frac{(-1)^m}{2}\bigl(u^{(m)}\bigr)^2
+ \label{eq:primitive}
+\end{equation}
+satisfies \(Q_k(u)'=u u^{(k)}\): after differentiating, consecutive cross
+terms cancel and the last cross term is canceled by the derivative of the
+square. Therefore \(Q_k(f)(z+T)-Q_k(f)(z)=c\), a constant, and
+\begin{equation}
+ Q_k(u_i)=Q_k(f)+ic,\qquad Q_k(u_i)'=P .
+ \label{eq:drift}
+\end{equation}
+The higher-order Lean source uses twice the normalization
+in \eqref{eq:primitive}. Over \(K_T(Q_k(f))\), this equation allows the
+last raw derivative \(u_i^{(k-1)}\) to be recovered rationally from the
+position and the lower derivatives: its coefficient in \(Q_k(u_i)\) is
+\(u_i\ne0\). The retained raw block thus has size
+\[
+ d_k=k-(k\bmod 2).
+\]
+For \(k=3\) it is the position and velocity. For even orders, the block
+contains derivatives from order zero through \(k-1\); for odd orders it
+contains derivatives from order zero through \(k-2\).
+
+If \(c=0\), the primitive level is already periodic. If \(c\ne0\), it
+is transcendental over \(K_T\): iterating the shift gives infinitely many
+distinct roots of any putative polynomial for \(Q_k(f)\).
+One must therefore establish the needed transcendence and descent over the
+enlarged field; it is not legitimate to treat the primitive itself as
+periodic in this case.
+
+\section{A common analytic contradiction}\label{sec:analytic}
+
+\subsection{Growth of normalized jets}
+
+Write \(m(r,v)\) and \(\mathcal T(r,v)\) for Nevanlinna proximity and
+characteristic; conventions can be found in Hayman \cite{Hayman} and
+Laine \cite{Laine}. For clarity use natural logarithms and write \(\mathcal Z(P)=\{a\in\C:P(a)=0\}\)
+for the set of \emph{distinct} zeros of the nonzero entire function \(P\).
+Its reduced integrated zero count is
+\[
+ \NN(r,P)=\sum_{\substack{a\in\mathcal Z(P)\\0<|a|\le r}}\log\frac r{|a|}
+           +\boldsymbol{1}_{\{0\in\mathcal Z(P)\}}\log r,\quad r\ge1.
+\]
+Each zero contributes once, irrespective of its multiplicity; the origin,
+if present, is counted once by the separate logarithmic term.
+The following bound is the analytic input shared by the proof routes.
+It is established in the specified formal sources with their native
+logarithmic-derivative theorem, not assumed as a growth hypothesis.
+
+\begin{lemma}[Translated-jet growth]\label{lem:growth}
+For a finite family \(u_i\) of entire functions with common nonzero product
+\(u_i u_i^{(k)}=P\), suppose every \(u_i\) has a partner \(u_j\) with
+\(u_j\ne\pm u_i\). Outside a set of radii of finite linear measure and
+for sufficiently large \(r\), the retained normalized jets obey
+\begin{equation}
+ m(r,R_{i,j})\le C_{i,j}\,
+   \bigl(\log\max(1,\NN(r,P))+\log r+1\bigr).
+ \label{eq:jetgrowth}
+\end{equation}
+The count in \eqref{eq:jetgrowth} is the reduced zero count, not the
+multiplicity-weighted count. The constants and exceptional radii may depend on the fixed family
+and derivative order.
+\end{lemma}
+
+Here the second- and third-order developments use this estimate for
+\(h_i,s_i\); the higher-order development proves it for every
+\(0\le j\le k\). We explain the mechanism, with the detailed estimates
+performed in the accompanying formal lemmas.
+
+For \(u=u_i\), \(v=u_j\), \(q=v/u\), Leibniz's rule and
+\(v v^{(k)}=u u^{(k)}\) give
+\begin{equation}
+ R_k=-\sum_{a=1}^k \binom{k}{a}\,
+      \frac{q q^{(a)}}{q^2-1}\,R_{k-a},
+ \qquad R_j=\frac{u^{(j)}}{u}.
+ \label{eq:paired}
+\end{equation}
+The denominator is not identically zero by the partner condition.
+The normalized derivatives satisfy \(R_0=1\) and
+\[
+ R_{j+1}=\sum_{b=0}^j \binom{j}{b}h^{(j-b)}R_b,\qquad h=u'/u .
+\]
+This follows by applying the product rule to \(u'=hu\). Quotient characteristic comparisons use \(q^2=s_u/s_v\).
+For \(a\ge1\), the paired coefficient admits the decomposition
+\[
+ \frac{q q^{(a)}}{q^2-1}
+ =\frac12\left(\frac{(q-1)^{(a)}}{q-1}
+               +\frac{(q+1)^{(a)}}{q+1}\right).
+\]
+Thus the scalar logarithmic-derivative bounds, iterated on a common
+set of radii, control these coefficients as well as \(h^{(a)}/h\).
+Write \(h^{(a)}=h(h^{(a)}/h)\) for \(a\ge1\). Inductively the
+term \(hR_j\) in the Bell recurrence is monic of degree \(j+1\)
+in the formal variable \(h\); the terms with \(b<j\) have degree
+at most \(j\) when the derivative ratios are treated as coefficients.
+The paired equation expresses \(R_k\) in lower jets, so its leading
+\(h^k\) term cannot cancel. The resulting monic equation has coefficients
+formed by finite sums and products of proximity-controlled functions.
+The formal proof uses triangular elimination instead of expanding a
+determinant: the vector \((R_0,\ldots,R_{k-1})\) satisfies a matrix
+eigenvalue equation with eigenvalue \(h\) and controlled entries.
+It is nonzero because \(R_0=1\); taking its largest coordinate in
+absolute value gives a bound for \(|h|\) by the sum of the absolute
+values of the matrix entries. See \modu{GlobalBellElimination} and
+\modu{GlobalSmallEigenvalue}. This yields proximity estimates with weight
+\[
+ B(r)=\sum_i \mathcal T(r,h_i),\qquad
+ L_B(r)=\log\max(1,B(r))+\log r+1.
+\]
+The scalar theorem is implemented by disk factorization of meromorphic
+functions, the Jensen characteristic, estimates for the zero-free factor
+and signed divisors, and a finite-measure growth exceptional set.
+For the lower orders the corresponding two-solution eliminations are
+the paired Riccati identities (\(k=2\)) and a monic cubic (\(k=3\)).
+For the uniform higher-order estimate the precise source is
+\src{GlobalGrowth.family\_reduced\_growth}.
+
+The crucial absorption uses the fact that \(h_i\) has a simple pole at
+each zero of \(u_i\) and no other poles. Such zeros lie among the zeros
+of \(P\); hence
+\[
+ B(r)\le C L_B(r)+n\NN(r,P).
+\]
+This implies \(L_B(r)\le C'(\log\max(1,\NN(r,P))+\log r+1)\), by
+absorbing the logarithmic term for large \(B\). Since the family is finite,
+all estimates hold on common radii; no window grows with \(r\).
+The corresponding proofs are in \modu{R7Global}, \modu{ThirdOrderScalar},
+and \modu{GlobalGrowthFamily}. This yields \eqref{eq:jetgrowth}.
+
+\subsection{The zero-free branch}
+
+If \(P\) has no zeros, every quotient \(s_i=P/u_i^2\) is entire and
+zero-free. Under the assumed failure of a multiple period, two
+distinct translates supply the partners in the growth bound. In that case
+\(m(r,s_0)=O(\log r)\) on arbitrarily large radii. By the Poisson estimate
+for the subharmonic function \(\log^+|s_0|\), its maximum on the disk of
+radius \(r/2\) is at most \(3m(r,s_0)\). Cauchy's coefficient bounds
+along these radii imply that \(s_0\) is a polynomial; being zero-free, it is
+a nonzero constant. Thus \(P=s_0 f^2\), giving
+\(f(z+T)^2=f(z)^2\); the identity theorem yields a signed return and
+hence period \(2T\). The \modu{AnalyticGrowth},
+\modu{ThirdOrderScalar}, and \modu{GlobalGrowthEndpoint} modules establish
+the corresponding branch in the three developments.
+
+\subsection{The auxiliary function when the product has a zero}
+
+\begin{lemma}[Auxiliary criterion]\label{lem:aux}
+In the absence of a multiple period, suppose \(P\) has at least one zero.
+If a fixed polynomial in the controlled jets, with constant complex
+coefficients, evaluates as a nonzero meromorphic function having no poles
+and positive order at every zero of \(P\), a contradiction follows.
+\end{lemma}
+\begin{proof}
+Let \(A\) denote the entire extension of the meromorphic evaluation.
+For a fixed polynomial \(F\), the elementary polynomial proximity
+bound expresses \(m(r,A)\) as at most a constant plus a finite sum of
+proximities of its coordinates, with fixed degree factors. By
+\eqref{eq:jetgrowth},
+\[
+ m(r,A)\le C(\log\max(1,\NN(r,P))+\log r+1).
+\]
+The distinct zeros of \(P\) are among the zeros of \(A\). The ordinary
+integrated count \(N(r,1/A)\) counts the latter with multiplicities, so
+Jensen's formula (with the leading Taylor coefficient if \(A(0)=0\)) gives
+\[
+ \NN(r,P)\le N(r,1/A)\le m(r,A)+O(1).
+\]
+If \(P(a_0)=0\), its zeros include \(a_0+jT\) for every integer \(j\).
+There are at least \(c_0r\) distinct such points in the disk of radius
+\(r/2\) for sufficiently large \(r\); their contributions give
+\(\NN(r,P)\ge c_1r\) with \(c_1>0\).
+The upper bound is impossible along arbitrarily large radii outside the
+exceptional set, because \(\log r=O(\log\NN(r,P))\) there.
+\end{proof}
+
+The remaining work is therefore to produce an actual \(A\) satisfying
+Lemma \ref{lem:aux}. In every case \(A\) is analytic outside the
+zeros of \(P\), because a zero of a translate is a zero of \(P\).
+The local task is to prove positive order at those exceptional points,
+and the global algebraic task is to prove nonvanishing of the fixed
+polynomial's meromorphic evaluation. These obligations are distinct:
+having solved a system of linear Taylor cancellation conditions does not
+by itself prove that the resulting function is nonzero.
+
+\subsection{Local orders and interpolation}
+
+Let \(z_0\) be a zero of \(P\), \(p=\ord_{z_0}P>0\) and
+\(a_i=\ord_{z_0}u_i\ge0\). Then \(a_i\le p\),
+\(\ord_{z_0}s_i=p-2a_i\), and every slot
+\(R_{i,j}\) for \(j\le k\) has pole order at most \(\min(k,a_i)\).
+If \(a_i\ge k\), differentiation shows \(p=2a_i-k\).
+For \(a_i<k\), \(2a_i\le p+k\) follows from \(a_i\le p\).
+
+At most one \(a_i\) can be at least \(k\) in a family distinct up to sign.
+Indeed, two such solutions \(u,v\) have the same order \(a\),
+with equal squared leading coefficient determined by \(P\).
+After adjusting a sign, if \(H=u-v\) is not zero, it has order \(b>a\).
+From the common equation it satisfies
+\[
+ H^{(k)}+\frac{P}{uv}H=0.
+\]
+The first nonzero coefficient gives
+\((b)_k+(a)_k=0\) where \((t)_k=t(t-1)\cdots(t-k+1)\).
+This is impossible for integers \(b>a\ge k\).
+Identity continuation gives \(u=\pm v\), contrary to the distinct
+translate condition. These arguments underlie the formal high-zero
+rigidity lemmas.
+
+At high and sparsely occupied zeros, multiplicative factors in \(A\)
+usually provide the required vanishing. Dense zeros of low order are the
+remaining obstruction. Write \(t=z-z_0\) and factor the Taylor series as
+\[
+ P=t^p B(t),\qquad u_i=t^{a_i}U_i(t),\quad B(0)U_i(0)\ne0.
+\]
+The common equation gives
+\begin{equation}
+ U_i\,\mathcal D_{a_i,k}(U_i)=t^{p+k-2a_i} B,\qquad
+ \mathcal D_{a,k}(U)=\sum_{j\ge0}(a+j)_k U_j t^j
+ \label{eq:taylor}
+\end{equation}
+if \(U=\sum U_jt^j\). The formula follows from differentiating
+\(t^aU(t)\) termwise. At each finite truncation, coefficients can be
+solved recursively whenever the corresponding multiplier is nonzero;
+when it vanishes the coefficient is retained as a parameter.
+The formal proofs clear the denominators, encode all the bounded
+multiplicity patterns and actual series, and impose finitely many linear
+conditions on the coefficients of one polynomial. The dimension gap
+is verified at explicit finite scales or established by a uniform
+existence argument. Importantly, the coefficient polynomial is chosen
+\emph{once} before a site is specialized. For odd orders its coefficients
+may depend on the fixed primitive increments \(ic\), but not on the
+particular zero \(z_0\). The size of a chosen window is not a bound for
+the resulting period.
+
+\section{The second derivative}\label{sec:k2}
+
+For \(k=2\), take a scale \(n=1024\cdot2^j\), \(j\ge100000\), and
+\(D=\lfloor n^2/100\rfloor\). The large threshold ensures the strict
+dimension gap in \modu{InterpolationBudget} uniformly over the dense
+patterns; no effort is made to optimize it. For a nonzero constant polynomial
+\(F(h_0,s_0,\dots,h_{n-1},s_{n-1})\) of total degree at most \(D\),
+the auxiliary expression in this case is
+\begin{equation}
+ A_2=\left(\prod_i s_i\right)^{2n}
+       \prod_{i<j}(h_i-h_j)\,
+       F(h_0,s_0,\dots,h_{n-1},s_{n-1}).
+ \label{eq:aux2}
+\end{equation}
+The polynomial \(F\) is not a separate choice at each zero.
+
+\subsubsection*{Interpolation and local divisor estimates}
+The theorem \src{exists\_universal\_vanishing} in
+\modu{TaylorVanishing} produces a nonzero polynomial of degree
+at most \(D\) with its cleared formal evaluations divisible by
+\(t^{4n^2}\), for all the dense simple-zero patterns and all specializations.
+A simple product zero is dense here if at least \(n/4\) translates have
+a simple zero there. The equation and analytic Taylor transfer
+(\modu{DenseJetNormalization}, \modu{DenseSpecialization} and
+\modu{GlobalOnly}) give
+\[
+ \ord_{z_0} F(h_i,s_i)\ \ge 4n^2-D
+\]
+at these sites (the source uses the real/integer degree bound
+\(n^2/100\)). At a simple product zero, \(a_i\le1\), so each \(s_i\) and each
+difference \(h_i-h_j\) has pole order at most one. The two prefactors
+in \eqref{eq:aux2} therefore lose at most \(2n^2+n(n-1)/2\) in total.
+Consequently
+\[
+ \ord_{z_0}A_2\ge 4n^2-D-2n^2-n(n-1)/2>0,
+\]
+since \(D\le n^2/100\).
+\modu{LocalAuxiliary} treats the complementary sparse and multiple
+zero cases and proves that the entire extension has positive order at
+every zero of \(P\). \modu{AuxiliaryAssembly} checks that the full
+auxiliary is indeed the evaluation of a fixed polynomial, so that the
+proximity bound applies.
+
+\paragraph{Joint independence.}
+Let \(K\) be a differential coefficient field of characteristic zero
+containing \(P\ne0\). The relevant raw coordinates are \(x=u\) and
+\(y=u'\), with \(x'=y\) and \(y'=P/x\).
+The single-position result is that \(x\) transcendental over \(K\)
+forces \(x,y\) algebraically independent.
+The native formal argument analyzes differential-invariant polynomials
+in the position--velocity plane: the only nonzero invariant
+polynomials, up to scalar, are powers of the position. A nontrivial
+algebraic relation for a transcendental position would yield a
+primitive invariant relation inconsistent with that classification
+(\modu{JetDarboux}, \modu{JetPlaneDivisor}, \modu{JetRelationKernel}).
+
+To pass from one solution to several, consider an additional solution
+algebraic over the field of previously independent positions and
+velocities. The verified descent uses one generic velocity line,
+rather than a purity theorem for an entire product of phase spaces.
+For background on \'etale geometry and discrete valuation fields see
+\cite{SGA,Serre,Stacks}; the native affine-line route does not use a
+postulated general purity or affine-line theorem.
+After adjoining the other independent coordinates to the coefficient
+field, take the algebraic closure of the position field and regard the
+velocity as an indeterminate. Transversality of the actual finite
+velocity points allows the solution and its inverse to be integral
+in the finite normalization and establishes its finite \'etaleness.
+The relevant formal steps include \modu{ActualPhaseLocalization},
+\modu{ManyPairTransversality}, \modu{VelocityNormalizedSquares}, and
+\modu{ActualVelocityGeometry}. The affine-line theorem is proved
+within the pinned package (\modu{AffineLineNative}):
+ordinary differentiation is lifted through the finite \'etale algebra;
+the Laurent chart at infinity and the norm of conjugates yield local
+nilpotence, after which a polynomial slice gives the triviality needed
+for descent. No external affine-line assertion is a premise of the
+endpoint.
+
+Consequently the extra position is algebraic over the position alone.
+Differential coefficient comparison
+(\modu{AffineSolutionClassification}) yields the alternatives of an
+algebraic element of the coefficient field or a signed prior position.
+Peeling the independent blocks inductively
+(\modu{JointInduction}) shows that every finite family of raw position
+and velocity pairs for distinct translates, under the negation of the
+conclusion, is algebraically independent over \(K_T\).
+Lemma \ref{lem:orbit} and the signed-return observation eliminate
+the exceptional alternatives.
+
+Nonvanishing of \eqref{eq:aux2} now follows through the normalized
+jet bridge: \(h_i=y_i/x_i,\ s_i=P/x_i^2\) generate a field over
+\(K_T\) over which every \(x_i,y_i\) is algebraic. Thus the
+\(2n\) normalized coordinates are independent as well.
+The nonzero factors in the polynomial algebra remain nonzero
+on evaluation; the auxiliary is not the zero meromorphic function.
+
+\paragraph{Discharge.}
+The resulting analytic and algebraic inputs meet Lemma \ref{lem:aux},
+including the separate zero-free branch. In the formal source the
+complete assembly is
+\[
+ \texttt{fullK2\_of\_affineLineTrivial}
+      \bigl(\texttt{AffineLineNative.affine\_line\_trivial}\bigr).
+\]
+This is the proof of \src{Yang.yang\_periodicity\_k2}; the public-facing
+entire-function statement is
+\src{Yang.yang\_periodicity\_k2\_entire}. No separate conjectural
+geometric input remains.
+
+\section{The third derivative}\label{sec:k3}
+
+At \(k=3\), the retained raw block again has two coordinates but the
+equation is different. Let \(Q=Q_3(f)=f f''-(f')^2/2\).
+By \eqref{eq:drift}, \(Q_i=Q+ic\) is the corresponding primitive of
+the \(i\)-th translate; the velocity equation over the level field
+\(K_T(Q)\) is
+\begin{equation}
+ x'=y,\qquad y'=\frac{Q_i+y^2/2}{x}.
+ \label{eq:thirdsys}
+\end{equation}
+
+\paragraph{Transcendence over the primitive level.}
+In the zero-drift case the level field is \(K_T\), so the argument
+of Lemma \ref{lem:orbit} applies. In the nonzero-drift case the
+position cannot be declared transcendental over \(K_T(Q)\) merely
+because it is transcendental over \(K_T\).
+The formal base descent resolves this separately. For \(c\ne0\),
+there is no algebraic primitive of \(P\) over \(K_T\): trace descent
+would give a periodic primitive, whereas \(Q\) has nonzero increment.
+More concretely, any periodic primitive of \(P\) differs from \(Q\)
+by a constant and would force its drift to vanish.
+
+Over the algebraic closure of the coefficient field, an assumed
+algebraicity of \(x\) over the primitive variable \(q=Q_i\), with
+\(q'=P\), is treated by transverse finite-cover geometry. The verified
+power identity from \modu{ThirdOrderKummerAmbient} has the form
+\begin{equation}
+ x^e=a q^j,\qquad e\in\N_{>0},\quad j\in\mathbb Z,\quad a\ne0
+ \label{eq:kummer}
+\end{equation}
+with \(a\) in the coefficient field.
+The logarithmic derivative of \eqref{eq:kummer}, together with
+\(x x''-(x')^2/2=q\), gives a differential polynomial identity in
+the transcendental variable \(q\). In detail, write
+\(\alpha=a'/(ea)\), \(\nu=j/e\) and \(h=x'/x=\alpha+\nu P/q\).
+The primitive identity gives
+\[
+ q=x^2(h'+h^2/2)
+  =x^2\left(\alpha'+\alpha^2/2
+       +\frac{\nu(P'+\alpha P)}q
+       +\frac{(\nu^2/2-\nu)P^2}{q^2}\right).
+\]
+The power comparison and coefficient constraints are verified in
+\modu{ThirdOrderPowerComparison}. In particular they imply
+\[
+ P^{-1}(P^{-1})''-\tfrac12\bigl((P^{-1})'\bigr)^2=0 .
+ \]
+The conclusion descends to the actual meromorphic product without
+requiring the coefficient \(a\) in \eqref{eq:kummer} to be a
+meromorphic function. The reciprocal satisfies a null
+primitive identity: any pole would have a nonzero leading coefficient
+in that identity (for order \(-r<0\), the factor is \(r(r+2)/2\)).
+Thus a zero of the entire nonzero product is impossible.
+The zero-free branch already gives a period \(2T\). Equivalently, the
+formal \modu{ThirdOrderBaseDescent} uses the corresponding null-multiplier
+period theorem to contradict the absence of a multiple period.
+
+It follows that each position is transcendental over the primitive-level
+field in both drift cases.
+
+\subsubsection*{Additional-solution descent}
+Over a characteristic-zero differential field, an independent pair
+\((x,y)\) satisfying \eqref{eq:thirdsys} has the following verified
+additional-position property. For \(S,R\) in the coefficient field
+with \(S'=R'=P\ne0\), suppose
+\[
+ y'=(S+y^2/2)/x,\quad x'=y,\quad
+ w w''-(w')^2/2=R,\quad w\text{ algebraic over }K(x,y).
+\]
+Then \(w\) is algebraic over \(K\) or \(w=x\) or \(w=-x\).
+The one-pair statement is proved after passing to algebraically
+closed coefficient fields by \src{ThirdOrderVelocity.classify\_pair};
+the formula for the first integral supplies a common nonzero
+third-order forcing term and the transverse velocity charts give
+finite \'etale descent to the position field. Coefficient comparison
+there gives the signed alternatives.
+\src{ThirdOrderSurface.descent\_of\_closed\_pair} descends this
+classification and inducts on the number of earlier independent
+pairs, taking the other blocks into the differential coefficient
+field at each step. Single-pair independence and the base
+transcendence result then imply joint independence
+of all the raw blocks over \(K_T(Q)\), and a fortiori over \(K_T\)
+(\modu{ThirdOrderActualField}). The normalized pair \((h_i,s_i)\)
+again recovers the raw pair algebraically over \(K_T\).
+
+\paragraph{Auxiliary and interpolation.}
+Use \(n=768\cdot2^j\) with \(j=2000000\) and
+\(D=\lfloor n^2/100\rfloor\). As in order two, the scale is a sufficient,
+nonoptimized choice for the uniform strict dimension gap, proved here
+in \modu{ThirdOrderInterpolationBudget}. The third-order auxiliary is
+\begin{equation}
+ A_3=\left(\prod_i s_i\right)^{2n}
+       F(h_0,s_0,\dots,h_{n-1},s_{n-1}),
+ \label{eq:aux3}
+\end{equation}
+without the difference product used at order two.
+The local high-order regime is \(p\ge5\); the sparse regime is
+\(8\,\#\{i:a_i>0\}<n\) when \(1\le p\le4\).
+The power prefactor and ordinary degree bound give positive order
+in these regimes. For the remaining dense patterns of order
+\(1\le p\le4\), \modu{ThirdOrderDenseActual} produces
+one nonzero \(F\) of total degree at most \(D\) with
+\[
+ \ord_{z_0} F(h_i,s_i)\ge 10 n^2-3D .
+\]
+To obtain the finite rows, the formal construction includes the
+primitive increments in the Taylor parametrization and clears
+the denominators associated with simple slopes; specialization is
+proved against the actual analytic series.
+Every \(s_i\) has pole order at most three, so the prefactor loses
+at most \(6n^2\) at a dense site and the asserted cancellation is
+more than sufficient. The complete local proof is
+\src{K3.k3\_positive\_from\_dense}.
+Raw independence makes the polynomial \eqref{eq:aux3} nonzero as an
+actual germ. It is analytic away from product zeros, and the local
+inequalities give positive order at every product zero.
+
+\paragraph{Discharge.}
+\src{K3.k3\_period\_of\_raw\_and\_dense} takes precisely these two
+ingredients, raw independence and the dense polynomial, and completes
+the Jensen contradiction of Lemma \ref{lem:aux} (or the zero-free
+argument). The exact endpoint
+\src{Yang.yang\_periodicity\_k3\_entire} supplies both through
+\modu{ThirdOrderPeriodicity}, using the proved Kummer power identity,
+one-pair descent, and actual interpolation; it does not take any of
+them as an extra assumption.
+
+\section{Uniform higher orders}\label{sec:higher}
+
+Assume \(k\ge4\), normalize to \(T=1\), and put \(d=d_k\).
+For even \(k\) work initially over \(K_1\); for odd \(k\), use the
+actual primitive level \(K_1(Q_k(f))\) when working with raw blocks.
+The retained \(d\) normalized variables of each block are
+\[
+  (s_i,R_{i,1},R_{i,2},\ldots,R_{i,d-1}).
+\]
+The raw derivatives \((u_i,u_i',\ldots,u_i^{(d-1)})\) are algebraic
+over the field of these variables and the periodic coefficients:
+\(u_i^2=P/s_i\) and \(u_i^{(j)}=R_{i,j}u_i\).
+This explains why precisely \(d\) normalized slots are sufficient.
+For odd orders the omitted highest raw jet is given by the primitive
+level equation.
+
+\subsection{Auxiliary polynomial and the local regimes}
+
+Here the degree bound is a bound \(D\) on each separate block, not
+on the combined family. The construction uses \(n\ge16k\), \(D>0\),
+and a nonzero polynomial \(F\) in \(nd\) variables:
+\begin{equation}
+ A_k=\left(\prod_i s_i\right)^D
+         F\bigl((s_i,R_{i,1},\ldots,R_{i,d-1})_i\bigr).
+ \label{eq:auxk}
+\end{equation}
+Given the block bound, local estimates give
+\[
+ \ord_{z_0} A_k\ \ge\
+ D\left(np-2\sum_i a_i-\sum_i\min(k,a_i)\right).
+\]
+Because at most one \(a_i\ge k\), the high-zero formula gives
+\[
+ 2\sum_i a_i\le2\sum_i\min(k,a_i)+p+k .
+\]
+If \(p>8k\), using \(\sum_i\min(k,a_i)\le nk\) shows strict
+positivity. If \(8k\,\#\{i:a_i>0\}<n\), the same estimate with
+\(\sum_i\min(k,a_i)\le k\#\{i:a_i>0\}<n/8\) also shows strict
+positivity, using \(p\ge1,\ n\ge16k\).
+These estimates constitute the \modu{GlobalInterpolationBounds}
+automatic local regime.
+
+The remaining sites are dense and low:
+\[
+ 0<p\le8k,\qquad n\le8k\,\#\{i:a_i>0\}.
+\]
+At those sites the same normalized Taylor equation \eqref{eq:taylor}
+provides the finite symbolic data. The odd primitive gives additional
+relations between the Taylor jets when \(a_i=0\) or \(1\). Retaining
+only actual independent parameters in those blocks and padding the
+cleared polynomials to a common degree yields the finite row
+construction. In \modu{GlobalDenseRealization}, the theorem
+\src{analytic\_dense\_rows} proves the following quantifier order:
+for each \(k\) and list of slots there exist \(n,D\), such that
+for every fixed list of primitive increments, there is one
+nonzero block-degree-bounded polynomial satisfying all the
+cleared Taylor row conditions for every admissible specialization.
+This includes the actual shifted family by
+\modu{GlobalDenseTranslated}. It is essential that the increments
+are fixed before choosing the polynomial, and that the site
+quantifier comes afterwards. \modu{GlobalPaddedTaylorEndpoint}
+transports the cleared-series divisibility to actual meromorphic order,
+and the local certificate covers all product zeros.
+The analytic endpoint
+\src{periodicity\_of\_auxiliary\_nonvanishing} requires only that the
+resulting polynomial evaluation be nonzero; all proximity,
+multiplicity and interpolation hypotheses are supplied internally.
+
+\subsection{Algebraic independence of the retained raw blocks}
+
+The uniform geometric argument works on finite prefixes of the orbit.
+Over the appropriate coefficient level, suppose a family of previously
+selected raw blocks is independent. Let \(L\) be the field generated
+by those blocks and the coefficient field. It is a differential field:
+at an even order the last derivative comes from \(u u^{(k)}=P\);
+at odd order the primitive level first supplies the omitted derivative.
+For an additional position \(u\), examine
+\[
+  r=\trdeg_L L(u,u',\ldots,u^{(d-1)}),\qquad 0\le r\le d .
+\]
+The proof requires exclusion of \(r=0\) and every \(0<r<d\), not
+just the algebraic dependence of pairs of translates.
+
+The rank-restriction results in the source imply that a strictly
+positive deficient value \(0<r<d\) must be \(1\) or \(2\).
+The restrictions are \modu{GlobalDeficientRanks}.\allowbreak\src{even\_positive\_deficient}
+and \modu{GlobalDeficientRanks}.\allowbreak\src{odd\_positive\_deficient}; the
+geometric pure-root residue argument in
+\modu{GlobalPureRootDimension}.\allowbreak\src{forced\_jet\_dimension\_two} bounds the
+remaining positive deficient dimension above by two when it exceeds one.
+Rank one is ruled out after algebraic base change by the finite
+position-curve obstruction in each parity; \modu{GlobalJointRankTwo} isolates exactly the
+rank-two case (the numbers refer to transcendence degree, not
+defect \(d-r\)).
+
+\paragraph{Rank two: the finite field and its critical charts.}
+Here are precise intermediate statements used by the formal proof, with
+their proof mechanisms. They apply to differential field extensions in
+characteristic zero. Write \(x_i=\partial^i x_0\), \(x_0x_k=P\ne0\)
+in the ground field \(L\); for odd \(k=2s+1\) the doubled primitive
+\(2Q_k(x_0)\) also belongs to \(L\). The raw-jet field is generated
+by the retained \(d=d_k\) coordinates. When its transcendence degree
+over \(L\) is two, it is finite over \(L(x_0,x_1)\), and \(x_0,x_1\)
+are independent (\modu{GlobalRawRankTwoSurface}.\allowbreak\src{finite\_surface}).
+Indeed, if \(x_0\) is algebraic then so are its derivatives, by
+separability in characteristic zero; if \(x_1\) is algebraic over
+\(L(x_0)\), that finite extension is closed under differentiation,
+again forcing every subsequent derivative to be algebraic over
+\(L(x_0)\). Both contradict rank two. Finite generation gives
+finiteness. The geometric obstruction below is applied after the
+algebraic ground-field change, which preserves the rank.
+
+For \(k\ge4\), put \(\ell=\lfloor(k+1)/2\rfloor\) and define the
+normalized jet defects
+\[
+ D_i=\frac{x_i x_0^{i-1}}{x_1^i}
+       -\frac{(\ell)_i}{\ell^i},\qquad 1\le i\le k-1,
+\]
+where \((\ell)_i\) is the falling factorial. The source defines these as \src{surfaceDefect}.
+\par\noindent See \modu{GlobalSurfaceStrictDefects}.
+A bound
+\(\operatorname{ord}_t F\ge j\) includes \(F=0\): all coefficients
+of the Laurent expansion below exponent \(j\) vanish.
+
+\emph{Critical generic chart.} Under the finite-surface hypotheses,
+there exist positive integers \(a,h\) with \(2a=kh\), an extension
+residue field \(B\) with independent elements \(b_0,b_1\) over \(L\),
+and a field embedding to \(B((t))\), sending ground scalars to
+constant series, with
+\[
+ x_0\longmapsto b_0t^a,\qquad
+ x_1\longmapsto b_1t^{a-h},\qquad
+ \operatorname{ord}_t D_i\ge0\quad(1\le i<k).
+\]
+In particular \(\operatorname{ord}_t x_i\ge a-ih\) for \(0\le i<k\).
+This is \modu{GlobalSurfaceGenericEndpoint}.\allowbreak\src{critical\_chart}.
+
+The moving-weight argument proving this statement concerns the rational
+slope \(r=a/h\). For any nonzero polynomial in \(x_0,x_1\), generic
+independent residues prevent cancellation of the terms of least
+weight, so its order divided by \(h\) is the minimum over its nonzero
+monomials \(x_0^i x_1^j\) of \((i+j)r-j\).
+For a rational function it is the difference of two such minima.
+Thus the nonzero minimal-polynomial coefficients of the defects have
+continuous piecewise-affine normalized orders with rational breakpoints.
+The initial generic bounds at \(r=0\) make all conjugate defects
+strictly positive in order. At a subcritical rational slope
+\(0<r<k/2\), simultaneous integrality of all conjugate defects
+forces strict positivity again, using the jet equation and the
+positive weight surplus \(kh-2a\)
+(\modu{GlobalSurfaceWeightDichotomy}).
+To see how this propagates, take the first point at which the finite
+family of nonzero coefficient orders could reach zero. If this
+occurs strictly before \(k/2\), it is a rational slope; monicity
+and integrality of the coefficients imply integrality of all the
+roots. The subcritical improvement forces positive order of each
+nonzero coefficient, as it is an elementary symmetric polynomial
+in those roots. This contradicts the first contact.
+Zero coefficients require no bound beyond integrality.
+At \(k/2\) all coefficients are therefore integral, yielding the
+critical generic chart in the finite extension.
+The corresponding formal statements are
+\modu{GlobalMovingOrderFormula},
+\modu{GlobalMovingFirstFailure}.\allowbreak\src{critical\_coefficient\_nonnegative}
+and \modu{GlobalSurfaceGenericEndpoint}; the subcritical
+defect calculation is itself a proved lemma, not an assumption
+about the desired chart.
+
+\emph{Odd obstruction.} For \(k=2s+1\), the nonzero scalar
+\(2Q_k(x_0)\) in \(L\) has derivative \(2P\).
+Every term \(x_i x_{2s-i}\) of this doubled primitive has order
+at least \(2a-2sh=h>0\). Its sum cannot be a nonzero constant
+series. This is the contradiction in
+\modu{GlobalSurfaceOddEndpoint}.\allowbreak\src{impossible\_of\_odd\_integral\_defects}.
+
+\emph{Even obstruction.} For \(k=2\ell\), \(\ell\ge2\),
+the endpoint construction gives a different chart over an algebraic
+extension \(C\) of the residue line \(L(U)\), where \(U\) is
+transcendental over the algebraically closed ground field \(L\).
+For some integer \(e>0\) its first two coordinates are
+\(x_0=t^{e\ell}\), \(x_1=Ut^{e(\ell-1)}\); all
+\(x_i\) have order at least \(e(\ell-i)\), including the terminal
+coordinate by \(x_{2\ell}=P/x_0\).
+The specialization to the single residue parameter is constructed
+in \modu{GlobalCriticalBoundedChart}; it is not an assumption
+that the earlier two independent residues can simply be identified.
+Comparing the coefficients \(v_i\) of \(t^{e(\ell-i)}\) gives a
+derivation \(R:C\to C\) vanishing on \(L\) with
+\[
+ v_1=U,\quad v_{2\ell}=P,\qquad
+ R(v_i)=v_{i+1}+\left(\frac{i}{\ell}-1\right)v_1v_i
+ \quad(1\le i<2\ell).
+\]
+The derivation construction in \modu{GlobalCriticalEvenChart}.\allowbreak\src{critical\_even\_chart}
+uses coordinate partial derivations and uniqueness of their extension
+over the algebraic surface, followed by extraction of the indicated
+Laurent coefficient. The finite-coordinate-subfield obstruction
+\modu{GlobalCriticalCoordinateSubfield} proves that no such recurrence
+with \(P\ne0\) exists over a field of transcendence degree at most one
+over algebraically closed \(L\).
+It restricts to the finite differential subfield generated by the
+\(v_i\), then applies the critical-curve residue contradiction.
+The latter uses finite and infinite place constraints rather than
+assuming the recurrence is polynomial in \(U\).
+This is the chain discharged by \modu{GlobalCriticalEvenSurface}.\allowbreak\src{impossible}.
+
+Together these statements give the finite rank-two exclusion for every \(k\ge4\):
+\begin{center}\src{GlobalRawSurface.closed\_surface\_all}\end{center}
+See \modu{GlobalSurfaceAllOrders}.
+
+The above identifies
+the main intermediate statements and their proof structure; the
+full place calculations and extension arguments are in the pinned
+formal source, not a self-contained reconstruction in this section.
+
+\paragraph{Rank zero and descent.}
+If the new position is algebraic over the previously independent
+blocks, the uniform finite coordinate-fiber argument constructs
+the necessary transverse charts for both parities. The actual
+nonzero forcing and, for odd orders, the primitive levels occur in
+the chart data. The completed power/descent argument is in
+\modu{GlobalClosedCover}:
+\src{all\_orders\_old\_charts}, \src{all\_orders\_closed\_power},
+and \src{all\_orders\_closed\_descent}. These discharge the
+zero-dimensional descent obligation, reducing algebraic extra
+positions to a ground scalar or a signed previous position, with
+descent to the actual meromorphic field. More precisely, the
+predicate \src{ClosedDescent} in \modu{GlobalJointZeroBaseChange}
+takes an algebraically closed differential ground field and an
+algebraically closed differential extension, independent retained
+blocks of solutions to the same nonzero forcing equation, and a
+further solution algebraic over the field of those blocks (with
+their primitive levels in the ground field in the odd case).
+It concludes that the further position is algebraic over the
+ground field or is a previous position up to sign.
+The formal finite-cover proof first obtains a power relation
+\(x^N=c\prod_j x_j^{e_j}\) with \(N>0\) and integral exponents
+and then uses the actual differential equation to restrict this
+relation; the closing descent is a separate lemma.
+The finite translation-orbit lemma rules out the ground-field
+alternative in the actual periodic coefficient setting; overlap
+up to sign gives an integer return.
+The odd coefficient-field upgrade and the rank restrictions are
+connected to the normalized aperiodic orbit in
+\modu{GlobalJointTwoEndpoint}; its even and odd statements account
+for the different retained block dimensions.
+
+The resulting raw-jet independence of the actual finite translates
+over \(K_1\) supplies the sole input of
+\src{GlobalDenseTranslated.periodicity\_of\_raw\_jet\_independence}.
+Since the raw positions are algebraic over the corresponding
+normalized variables, the polynomial in \eqref{eq:auxk} evaluates
+as a nonzero meromorphic germ. The analytic conclusion is obtained
+from the actual auxiliary polynomial and the common growth
+estimates, not by assuming its nonvanishing.
+
+\paragraph{Discharge.}
+The uniform higher-order formal endpoint is exactly
+\begin{center}
+\begin{minipage}{0.96\linewidth}
+\small
+\begin{verbatim}
+GlobalJoint.periodicity_of_geometric_surface k hk
+  (GlobalRawSurface.closed_surface_all k hk)
+  f T hT hf hn hp
+\end{verbatim}
+\end{minipage}
+\end{center}
+in \modu{YangPeriodicityHigher}.
+The former theorem incorporates the proved finite-cover/descent
+geometry and the latter supplies the rank-two obstruction.
+The endpoint therefore requires only \(k\ge4\) and the original
+hypotheses on \(f,T\).
+
+\section{Completion of the proof}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+Let \(f,T,k\) satisfy its hypotheses. Since \(k\ge2\), exactly one
+of \(k=2,\ k=3,\ k\ge4\) holds. The identities
+\[
+ \operatorname{iteratedDeriv}_2 f=(f')',\qquad
+ \operatorname{iteratedDeriv}_3 f=((f')')'
+\]
+follow from the iterated derivative recursion. For \(k=2\), apply
+\src{Yang.yang\_periodicity\_k2\_entire} described in
+\S\ref{sec:k2}. For \(k=3\), apply
+\src{Yang.yang\_periodicity\_k3\_entire} from \S\ref{sec:k3}.
+For \(k\ge4\), apply
+\src{Yang.yang\_periodicity\_higher\_entire} from
+\S\ref{sec:higher}. The hypotheses in each endpoint are exactly
+complex differentiability everywhere (entirety), nonpolynomiality,
+nonzero \(T\), and the periodic differential product of
+\eqref{eq:main}. Each yields an integer \(N>0\) and \(NT\) as
+a period of \(f\). The cases exhaust all the derivative orders
+in the theorem.
+\end{proof}
+
+This exact case split and both derivative identities are proved in
+the single formal theorem \src{Yang.yang\_periodicity\_entire},
+which imports the three original unconditional endpoints into one
+default \modu{Yang} package. The complete formal derivations of the
+technical lemmas are in that package. The mathematical reductions above
+make those derivations navigable and explain how the algebra, interpolation,
+and analytic estimates interact; this is a formal-proof-based account,
+not a claim that the article alone replaces them.
+
+\section{Formal statement and reproducibility}\label{sec:formal}
+
+\subsection{The single uniform theorem}
+
+In the formal source, \texttt{Yang.Nonpolynomial f} excludes equality
+with every complex polynomial, \texttt{Differentiable} is complex
+differentiability on the whole plane, and \texttt{Function.Periodic}
+asserts equality after addition of the supplied period for every
+argument. The uniform theorem, exported by \texttt{import Yang},
+has the following type.
+
+\begin{verbatim}
+theorem Yang.yang_periodicity_entire
+    (k : Nat) (hk : 2 <= k)
+    (f : C -> C) (T : C)
+    (hT : T != 0) (hf : Differentiable C f)
+    (hn : Yang.Nonpolynomial f)
+    (hp : Function.Periodic
+      (fun z => f z * iteratedDeriv k f z) T) :
+    exists N : Nat, 0 < N /\
+      Function.Periodic f ((N : C) * T)
+\end{verbatim}
+Here \texttt{C}, \texttt{Nat}, \texttt{!=}, \texttt{<=},
+and \texttt{exists} are ASCII renderings of the corresponding
+Lean symbols/types. The three original endpoint statements remain
+available under their original names, and the new theorem changes
+none of their proofs.
+
+\subsection{Provenance and audit}
+
+The exact unified source checkpoint is
+\begin{center}
+\small\texttt{bbbbe327903e4ad88727150c8d0709427cad762a}.
+\end{center}
+The formal proof uses Lean 4.24.0 and the pinned Mathlib revision
+\begin{center}
+\small\texttt{f897ebcf72cd16f89ab4577d0c826cd14afaafc7}.
+\end{center}
+The earlier source checkpoints and endpoint modules are identified
+in Table \ref{tab:sources}. Comparison of the source trees confirms
+that the mathematical proof modules are unchanged; 35 missing
+third-order modules were copied exactly, while four third-order helper
+modules already existed byte-identically on the higher-order development.
+The new endpoint adds only the exhaustive case distinction and
+derivative identities.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Order & Formal source and checkpoint\\\midrule
+\(2\) & \texttt{Yang/YangPeriodicity.lean}\\
+ & \scriptsize\texttt{39e030dfe6bc739a305df85d302809c695c1436f}\\[3pt]
+\(3\) & \texttt{Yang/ThirdOrderPeriodicity.lean}\\
+ & \scriptsize\texttt{58cfb468b39475143729fe5bdb57803fd29488a2}\\[3pt]
+\(k\ge4\) & \texttt{Yang/YangPeriodicityHigher.lean}\\
+ & \scriptsize\texttt{93b2dc3b77577ce9190a32a133f47c0f08f3e566}\\[3pt]
+\(k\ge2\) & \texttt{Yang/YangPeriodicityAll.lean}\\
+ & \scriptsize\texttt{bbbbe327903e4ad88727150c8d0709427cad762a}\\
+\bottomrule
+\end{tabularx}
+\caption{Historical proof checkpoints and the tested unified formal endpoint.}
+\label{tab:sources}
+\end{table}
+
+The unified package was built from a fresh extraction of its source-only
+archive with warnings treated as errors and no prebuilt Yang modules.
+The pinned Mathlib dependency cache was hydrated before the proof build.
+All 465 modules in the default import compiled successfully
+(3,908 Lake jobs, including dependency jobs).
+A single executable audit, \texttt{AuditUnified.lean}, independently
+type-checks the exact uniform theorem and an expanded pointwise formulation
+of nonpolynomiality, iterated differentiation, and both periodicity
+predicates. The latter also checks that the resulting multiple period
+is nonzero.
+
+The audit compared actual imported module names with the source inventory
+and visited all \textbf{6,997 kernel declarations} defined by those
+\textbf{465 Yang modules}, including private and generated declarations,
+collecting their transitive axiom dependencies.
+The resulting axiom union was exactly
+\[
+ \{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}.
+\]
+The four endpoints report the same axiom union through
+\texttt{\#print axioms}. In addition, the executable audit uses
+\texttt{Lean.CollectAxioms.collect} on every declaration recorded in the
+matched module inventories and rejects any axiom outside a hardcoded
+allowlist consisting of the three named standard axioms (in particular,
+\texttt{sorryAx} is rejected). These counts describe the actual unified proof
+archive, not a sum of historical declaration counts. This evidence comes
+from the completed independent local verification of the exact source
+archive, rather than from the typesetting of this manuscript.
+
+\subsection{Reproducing the verification}
+
+Project page:
+\url{https://uberfap.github.io/research/yang-periodicity/}.
+
+The source-only archive corresponding to this version of the preprint is
+designated for public distribution at the following address, with its
+adjacent checksum file.
+\begin{samepage}
+\noindent\textit{Source archive:}\\
+{\footnotesize\url{https://uberfap.github.io/lean/yang-periodicity/yang-periodicity-unified-lean.zip}}\\
+\textit{Checksum file:}\\
+{\footnotesize\url{https://uberfap.github.io/lean/yang-periodicity/yang-periodicity-unified-lean.zip.sha256}}\\
+\textit{SHA-256:}\\
+{\small\texttt{faf11958b4e1241639ea663e4fddf28af139b2b23ff10222457db25973e6beb1}}
+\end{samepage}
+
+The archive contains \texttt{Yang.lean}, 464 modules under
+\texttt{Yang/}, the exact module inventory, locked Lake dependencies,
+the one unified audit, a per-file checksum manifest, the source-archive
+builder, README and license. Twelve historical optional research modules
+that do not occur in the default theorem's import closure are not in the
+archive. The default-import closure was checked both by traversing the
+source import graph and by the actual Lean environment. Thus every proof
+module in the released source archive is covered by the unified audit.
+The archive itself contains no compiled Yang modules.
+
+After downloading the ZIP and its checksum, and with Lean 4.24.0 available,
+run the following commands. Do not update the pinned dependency manifest.
+
+\begin{verbatim}
+sha256sum -c yang-periodicity-unified-lean.zip.sha256
+unzip yang-periodicity-unified-lean.zip
+cd yang-periodicity-lean
+sha256sum -c MANIFEST.sha256
+lake exe cache get
+lake --wfail build Yang
+lake env lean -DwarningAsError=true AuditUnified.lean
+\end{verbatim}
+The public reproducibility work is tracked at
+\url{https://github.com/uberfap/uberfap.github.io/pull/11}.
+It uses the same archived source and separately checks a Mathlib-only
+formulation of the proposition and attempts kernel replay of the built
+Yang declarations using the Lean 4.24.0 version of \texttt{lean4checker}.
+This supplementary workflow is not part of the proof and no claim
+of a completed public replay is made here.
+
+The audit prints the exact standard axiom union for the four named
+endpoints, checks the literal uniform statement, and reports the full
+declaration/module count. The source archive was independently extracted,
+its manifest checked, and rebuilt from source; deterministic repacking
+gave the same ZIP bytes.
+
+\section*{Scope, disclosure and review status}
+
+The underlying product in this result is \(f f^{(k)}\), namely
+exponent one in the generalized expression \(f^n f^{(k)}\).
+No assertion for the exponent \(n>1\), functions with poles, or a
+different differential product follows merely by changing the indices in
+Theorem \ref{main}. The case \(k=1\) is outside the present scope.
+The result imposes no finite-order, hyper-order or auxiliary
+geometric hypothesis. The formal construction of its large interpolation
+windows is existential, not an enumeration nor an algorithm for finding
+the least period.
+
+The mathematical investigations, formal source development, and writing
+of this consolidated article involved substantial artificial-intelligence
+assistance. The work is a preprint and has not been independently peer
+reviewed. A machine-checked proof is evidence of the specified formal
+statement relative to the audited foundations; it is not a claim of
+priority, a comprehensive review of the literature, or an endorsement
+of every earlier handwritten argument. The author is Skander Jeddi. Repository and source provenance retain
+the established GitHub handle uberfap.
+
+\begin{thebibliography}{99}
+\bibitem{Hayman}
+W. K. Hayman, \emph{Meromorphic Functions},
+Clarendon Press, Oxford, 1964.
+
+\bibitem{Laine}
+I. Laine, \emph{Nevanlinna Theory and Complex Differential Equations},
+de Gruyter, Berlin, 1993.
+
+\bibitem{LK}
+X. Liu and R. Korhonen, On the periodicity of transcendental entire
+functions, \emph{Bull. Aust. Math. Soc.} \textbf{101} (2020), 453--465.
+\href{https://doi.org/10.1017/S0004972720000039}{doi:10.1017/S0004972720000039}.
+
+\bibitem{LKL}
+X. Liu, R. Korhonen and K. Liu, Variations on a conjecture of C. C. Yang
+concerning periodicity, \emph{Comput. Methods Funct. Theory}
+\textbf{22} (2022), 27--33.
+\href{https://doi.org/10.1007/s40315-020-00359-0}{doi:10.1007/s40315-020-00359-0}.
+
+\bibitem{WH}
+Q. Wang and P. C. Hu, Zeros and periodicity of entire functions,
+\emph{Acta Math. Sci. Ser. A (Chin. Ed.)} \textbf{38} (2018), 209--214
+(in Chinese; bibliographic attribution as in \cite{LZ}).
+
+\bibitem{LY}
+K. Liu and P. Y. Yu, A note on the periodicity of entire functions,
+\emph{Bull. Aust. Math. Soc.} \textbf{100} (2019), 290--296.
+\href{https://doi.org/10.1017/S0004972719000030}{doi:10.1017/S0004972719000030}.
+
+\bibitem{LWY}
+K. Liu, Y. Wei and P. Y. Yu, Generalized Yang's conjecture on the periodicity of entire functions,
+\emph{Bull. Korean Math. Soc.} \textbf{57} (2020), 1259--1267.
+\href{https://doi.org/10.4134/BKMS.B190934}{doi:10.4134/BKMS.B190934}.
+
+\bibitem{LZ}
+Z. Latreuch and M. A. Zemirni, On a theorem of A. and C. R\'enyi and a conjecture of C. C. Yang concerning periodicity of entire functions,
+\emph{Analysis Mathematica} \textbf{48} (2022), 111--125.
+\href{https://arxiv.org/abs/2103.12182}{arXiv:2103.12182};
+\href{https://doi.org/10.1007/s10476-022-0118-x}{doi:10.1007/s10476-022-0118-x}.
+
+\bibitem{ZYYL}
+D. H. Zhao, S. S. Yang, C. C. Yang and L. W. Liao,
+Periodicity of entire solutions of \(ff''=H^2\), preprint,
+17 November 2026, \href{https://arxiv.org/abs/2611.23511v1}{arXiv:2611.23511v1}.
+
+\bibitem{YZYL}
+S.-S. Yang, D.-H. Zhao, C.-C. Yang and L.-W. Liao,
+On the periodicity of meromorphic functions of the form \(ff^{(k)}\),
+preprint, 13 November 2026,
+\href{https://arxiv.org/abs/2611.18185v1}{arXiv:2611.18185v1}.
+\bibitem{Serre}
+J.-P. Serre, \emph{Local Fields}, Graduate Texts in Mathematics 67,
+Springer, New York, 1979.
+
+\bibitem{SGA}
+A. Grothendieck and M. Raynaud, \emph{Rev\^etements \'etales et groupe
+fondamental (SGA 1)}, Lecture Notes in Mathematics 224, Springer,
+1971, Expos\'es XII and XIII.
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+Lemma 58.21.4, Purity of branch locus,
+\url{https://stacks.math.columbia.edu/tag/0BMB}.
+\end{thebibliography}
+
+\end{document}
+
+
+
+
