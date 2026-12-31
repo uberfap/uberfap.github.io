@@ -245,3 +245,33 @@
   .generalized-tracker .progress-table, .generalized-tracker .progress-table tbody tr) {
   border-radius: var(--editorial-edge);
 }
+
+/* Put every programme count on a consistent full-width eyebrow line. */
+.programme-head.editorial-programme-head {
+  display:block;
+}
+.editorial-programme-head .programme-kicker {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:8px 12px;
+  margin:0 0 7px;
+}
+.editorial-programme-head .programme-kicker .eyebrow {
+  min-width:0;
+  margin:0;
+}
+.editorial-programme-head .programme-kicker .count {
+  flex:none;
+  white-space:nowrap;
+  margin:0;
+  text-align:right;
+}
+.editorial-programme-head .programme-meta {
+  justify-content:flex-start;
+  margin-top:8px;
+}
+@media (max-width:480px) {
+  .editorial-programme-head .programme-kicker {gap:8px}
+  .editorial-programme-head .programme-kicker .eyebrow {font-size:10px;line-height:1.4}
+}
