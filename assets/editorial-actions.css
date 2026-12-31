@@ -327,3 +327,16 @@
     scroll-margin-top:var(--research-index-height, 106px);
   }
 }
+
+/* The homepage's three research shortcuts fill the whole navigation grid. */
+.portfolio-home .home-research-region > .programme-index {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+@media (max-width:600px) {
+  .portfolio-home .home-research-region > .programme-index {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .portfolio-home .home-research-region > .programme-index > a:last-child {
+    grid-column:1 / -1;
+  }
+}
