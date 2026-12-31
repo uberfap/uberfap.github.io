@@ -267,9 +267,37 @@
   margin:0;
   text-align:right;
 }
+/* Keep the featured citation marker aligned with the title on wide screens. */
+.editorial-programme-head:has(> .programme-meta) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  column-gap:12px;
+}
+.editorial-programme-head:has(> .programme-meta) .programme-kicker {
+  grid-column:1 / -1;
+}
 .editorial-programme-head .programme-meta {
-  justify-content:flex-start;
-  margin-top:8px;
+  justify-content:flex-end;
+  justify-self:end;
+  margin-top:0;
+}
+.editorial-programme-head .programme-meta .citation-badge {
+  font-size:11px;
+  padding:6px 8px;
+}
+@media (max-width:700px) {
+  .editorial-programme-head:has(> .programme-meta) {
+    grid-template-columns:minmax(0,1fr);
+    row-gap:6px;
+  }
+  .editorial-programme-head .programme-meta {
+    justify-self:end;
+  }
+  .editorial-programme-head .programme-meta .citation-badge {
+    font-size:10px;
+    padding:4px 6px;
+  }
 }
 @media (max-width:480px) {
   .editorial-programme-head .programme-kicker {gap:8px}
