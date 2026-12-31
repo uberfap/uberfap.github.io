@@ -1,0 +1,3 @@
+26fa4bf95328133b6cb0cd664dee5644cd90c9a3e2a52f695bcbf2afbb565fec  yang-periodicity-k-ge-2-v4.pdf
+d73e6720e4539881abcbe5277895a69630be94fa22bff9a23132140a7c7b65ef  yang-periodicity-k-ge-2-v4.tex
+de17457528b697896944baebc5d8377fa6863001b02401a843b10fadd266814f  yang-periodicity-k-ge-2-v4-manuscript-source.zip

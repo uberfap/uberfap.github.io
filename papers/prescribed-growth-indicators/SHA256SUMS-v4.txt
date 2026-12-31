@@ -1,0 +1,3 @@
+7a288c1dd33c72ee24195d7171beb3ba90b748bde4556ebae3579b6646ddc3bc  indicator-order-one-v4.pdf
+31dc4450807d20b553466b52e5527cdc3b53a30fa8ec5673a665315fa0b37040  indicator-order-one-v4.tex
+b4b31e11fcb9e311e61c2ef10433bebe91c4747f1a0060e83876e158a060acf4  indicator-order-one-v4-source.zip
