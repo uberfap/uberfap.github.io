@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Determinantal Divisors of Permutation Contractions | Skander Jeddi</title>
-<meta name="description" content="The Balanced Pencil Principle, exact collective determinantal divisors, factor-free computation and Bézout certificates over permutation contractions.">
+<meta name="description" content="The Balanced Pencil Principle, exact symmetric and alternating permutation divisors, factor-free gcd certificates, valuation domains and Weyl-group reflection extensions.">
 <meta name="citation_title" content="Determinantal Divisors of Permutation Contractions">
 <meta name="citation_author" content="Skander Jeddi">
 <meta name="citation_publication_date" content="2026/12/31">
-<meta name="citation_doi" content="10.5281/zenodo.25833702">
-<meta name="citation_pdf_url" content="https://zenodo.org/records/25833702/files/permutation-contraction-divisors-v1.pdf">
+<meta name="citation_doi" content="10.5281/zenodo.25839170">
+<meta name="citation_pdf_url" content="https://zenodo.org/records/25839170/files/permutation-contraction-divisors-v2.pdf">
 <link rel="canonical" href="https://uberfap.github.io/research/permutation-contraction-divisors/">
 <link rel="stylesheet" href="/assets/portfolio-db198893.css">
 <link rel="stylesheet" href="/assets/research.css?v=review-drafts-20261223">
@@ -29,16 +29,16 @@
 <header class="research-hero paper-hero">
 <nav class="paper-breadcrumbs" aria-label="Breadcrumb"><a href="/research/">Research</a><span aria-hidden="true">/</span><a href="/research/#r-linear-algebra">Linear algebra &amp; combinatorics</a></nav>
 <p class="eyebrow paper-discipline">LINEAR ALGEBRA · INTEGER ARITHMETIC</p>
-<div class="paper-status-row" role="group" aria-label="Research status"><span class="paper-status-badge">Preprint · V1</span><span class="paper-status-badge">Balanced Pencil Principle</span><span class="paper-status-badge paper-status-verified">Exact certificates</span></div>
+<div class="paper-status-row" role="group" aria-label="Research status"><span class="paper-status-badge">Preprint · V2</span><span class="paper-status-badge">Balanced Pencil Principle</span><span class="paper-status-badge paper-status-verified">Exact certificates</span></div>
 <h1>Determinantal Divisors of Permutation Contractions</h1>
-<p class="muted">Skander Jeddi · <time datetime="2026-12-31">31 December 2026</time> · 15 pages · Version 1</p>
-<div class="actions paper-primary-actions" role="group" aria-label="Publication actions"><a class="primary" href="https://doi.org/10.5281/zenodo.25833702">Zenodo <svg aria-hidden="true" class="external-arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a><a class="secondary" href="https://zenodo.org/records/25833702/files/permutation-contraction-divisors-v1.pdf?download=1" type="application/pdf" download="permutation-contraction-divisors-v1.pdf">PDF</a><a class="secondary" href="#verification">Verification</a></div>
+<p class="muted">Skander Jeddi · <time datetime="2026-12-31">31 December 2026</time> · 26 pages · Version 2</p>
+<div class="actions paper-primary-actions" role="group" aria-label="Publication actions"><a class="primary" href="https://doi.org/10.5281/zenodo.25839170">Zenodo <svg aria-hidden="true" class="external-arrow" viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10 10 2M2 2h8v8"/></svg></a><a class="secondary" href="https://zenodo.org/records/25839170/files/permutation-contraction-divisors-v2.pdf?download=1" type="application/pdf" download="permutation-contraction-divisors-v2.pdf">PDF</a><a class="secondary" href="#verification">Verification</a></div>
 <p class="muted small paper-disclosure">Substantial AI assistance. Not independently human-peer-reviewed or formally kernel-certified. No novelty or priority claim.</p>
-<nav class="paper-jumps" aria-label="On this page"><span>On this page</span><a href="#main-theorem">Main theorem</a><a href="#applications">Applications</a><a href="#verification">Verification</a><a href="#citation">Citation</a></nav>
+<nav class="paper-jumps" aria-label="On this page"><span>On this page</span><a href="#main-theorem">Main theorem</a><a href="#version-two">Version 2 results</a><a href="#applications">Applications</a><a href="#verification">Verification</a><a href="#citation">Citation</a></nav>
 </header>
 <section aria-labelledby="abstract"><h2 id="abstract">Abstract</h2>
 <p>Given two fixed integer matrices with matching inner dimension, permute the intermediate coordinates before contracting them. Which divisibility constraints survive every one of the possible alignments? This preprint computes the greatest common divisor of all resulting determinants and minors, including the case where every contraction is singular.</p>
-<p>The formulas apply to arbitrary rectangular inputs, admit factor-free algorithms and produce polynomial-size Bézout certificates from actual original minor values. The principal arithmetic identities extend to principal ideal domains.</p></section>
+<p>The formulas apply to arbitrary rectangular inputs, admit factor-free algorithms and produce polynomial-size Bézout certificates from actual original minor values. Version 2 covers even permutations, valuation domains and a reflection analogue for irreducible crystallographic Weyl groups with unit root half-norms.</p></section>
 <section aria-labelledby="main-theorem"><h2 id="main-theorem">Balanced Pencil Principle</h2>
 <div class="theorem"><strong>Replace all permutations with one generic pencil</strong><p>Let <i>A</i>, <i>B</i> be integer matrices of compatible sizes, with common intermediate dimension <i>N</i>. Let <i>U</i> have columns <i>e</i><sub>j</sub> − <i>e</i><sub>N</sub> for 1 ≤ <i>j</i> &lt; <i>N</i>, and let <i>Y</i> be a generic (<i>N</i>−1) × (<i>N</i>−1) matrix of independent indeterminates.</p>
 <div class="formula" aria-label="Generic balanced pencil C equals lambda I plus U Y U transpose"><i>C</i>(λ,<i>Y</i>) = λ<i>I</i><sub>N</sub> + <i>UYU</i><sup>T</sup></div>
@@ -49,24 +49,36 @@
 <div><dt>One-Swap Frontier</dt><dd>Smith-weighted canonical index sets and their single swaps suffice to compute the collective ideal at every minor order in polynomial bit time.</dd></div>
 <div><dt>Actual certificates</dt><dd>Factor-free algorithms construct polynomial-size families of original minors whose Bézout combination certifies the collective gcd.</dd></div>
 <div><dt>Arbitrary fields and rings</dt><dd>The paper gives a maximum-rank characterization over fields and a radical ideal identity over commutative rings; exact principal-ideal formulas over PIDs.</dd></div></dl></section>
+<section aria-labelledby="version-two"><h2 id="version-two">Version 2 — alternating permutations and valuation methods</h2>
+<div class="theorem"><strong>Alternating One-Transposition Principle</strong><p>For any minor order over a valued field, an odd permutation that minimizes the valuation over all permutations has a single-transposition neighbor attaining the even-permutation minimum. A fixed neighborhood of single swaps and anchored products of two swaps also certifies symmetric global valuation optimality.</p></div>
+<dl class="proof-ranks">
+<div><dt>Factor-free local gcd descent</dt><dd>A deterministic polynomial-bit algorithm computes both symmetric and alternating collective gcds, without factoring or enumerating permutations, and supplies actual original-minor Bézout certificates.</dd></div>
+<div><dt>Valuation domains</dt><dd>The balanced pencil extends to all valuation domains, to exact ideal equality over Prüfer domains, and to equality of integral closures over arbitrary integral domains.</dd></div>
+<div><dt>Parity and reflections</dt><dd>Equality outside the central minor orders and their possible adjacent exceptions; sharp adjacent-order prime-power bounds. A one-reflection analogue holds for irreducible crystallographic Weyl groups with unit root half-norms, including every simply-laced type at all primes. A reducible counterexample shows its limit.</dd></div>
+</dl>
+<p>Version 2 also gives a partition-intersection determinant formula. The detailed central prime-power order classification is outside this manuscript's theorem scope.</p></section>
 <section aria-labelledby="applications"><h2 id="applications">Applications and related work</h2>
 <p>Relabeling pairings of integer lattices, set-intersection matrices, and tensor bond contractions all take the form <i>APB</i>. The field-rank result also recovers the linear complementary equi-dual code criterion via generator matrices <i>GPG</i><sup>T</sup>.</p>
 <p>The LCED conjecture of Nikseresht, Namazi and Beygi Khormaei (<a href="https://arxiv.org/abs/2408.05509">arXiv:2408.05509</a>) was resolved earlier by Yufeng Liu in <a href="https://hexagonmath.org/2612.09215v1">Hexagon 2612.09215v1</a>, dated 27 December 2026. That work also covers complementary-dimension code pairs, overlapping with the field-rank application. This record acknowledges that prior result; the focus of the present manuscript is the collective integral arithmetic, exact divisors and certificate algorithms.</p>
 </section>
 <section aria-labelledby="verification"><h2 id="verification">Verification and reproducibility</h2>
-<p>Version 1 includes an exact source and reproducibility archive with four freshly replayed exact-arithmetic control scripts. The mathematical arguments received an internal adversarial AI audit; this is not independent human peer review or Lean certification.</p>
-<div class="actions"><a class="primary" href="https://zenodo.org/records/25833702/files/reproducibility-permutation-contraction-divisors-v1.zip?download=1" type="application/zip" download="reproducibility-permutation-contraction-divisors-v1.zip">Reproducibility archive</a><a class="secondary" href="https://doi.org/10.5281/zenodo.25833702">Zenodo record</a></div>
-<p class="muted small">PDF SHA-256: <code class="verification-sha">7b0abc87a5d44ef0f43161b2e139ec3a7e30b5623c8ace49d99cdb6c6fef43fc</code></p>
-<p class="muted small">Archive SHA-256: <code class="verification-sha">a52e6ee7595dc5cf43f57da5b6d73d008f9f731c8ff32c49e5da7e37babd0a2d</code></p>
+<p>Version 2 includes exact source, a reproducibility archive, and fourteen freshly replayed exact-arithmetic control scripts. The mathematical arguments received internal adversarial AI audits and an externally prompted AI review, whose minor revisions were implemented. This is not independent human peer review or Lean certification.</p>
+<div class="actions"><a class="primary" href="https://zenodo.org/records/25839170/files/reproducibility-permutation-contraction-divisors-v2.zip?download=1" type="application/zip" download="reproducibility-permutation-contraction-divisors-v2.zip">Reproducibility archive</a><a class="secondary" href="https://doi.org/10.5281/zenodo.25839170">Zenodo record</a><a class="secondary" href="https://zenodo.org/records/25839170/files/SHA256SUMS?download=1" download="SHA256SUMS">SHA-256 checksums</a></div>
+<p class="muted small">PDF SHA-256: <code class="verification-sha">5d0c6e2147980199cb04b2897ba43a813d6bd36650bbd6cb5b73d6a9fd0b9394</code></p>
+<p class="muted small">Archive SHA-256: <code class="verification-sha">02495d7bbcc2a9282f85998c4ac76c97065219fceacf000fce3c105a9edf0bca</code></p>
 </section>
-<section aria-labelledby="citation"><h2 id="citation">Citation and source</h2><p>Skander Jeddi. <cite>Determinantal Divisors of Permutation Contractions</cite>. Preprint, Version 1, Zenodo, 31 December 2026. DOI: <a href="https://doi.org/10.5281/zenodo.25833702">10.5281/zenodo.25833702</a>.</p><details class="paper-citation"><summary>Show BibTeX</summary><pre><code>@unpublished{jeddi2026permutationcontractions,
+<section aria-labelledby="version-history"><h2 id="version-history">Version history</h2><ul class="paper-history">
+<li><time datetime="2026-12-31">31 December 2026</time>: Version 1 (15 pages), original symmetric arithmetic and Balanced Pencil Principle. <a href="https://doi.org/10.5281/zenodo.25833702">Zenodo V1</a> · <a href="https://zenodo.org/records/25833702/files/permutation-contraction-divisors-v1.pdf?download=1" type="application/pdf">PDF</a> · <a href="https://zenodo.org/records/25833702/files/reproducibility-permutation-contraction-divisors-v1.zip?download=1" type="application/zip">Reproducibility archive</a>.</li>
+<li><time datetime="2026-12-31">31 December 2026</time>: Version 2 (26 pages), alternating permutations, valuation domains, local gcd descent and Weyl-group reflection results, with AI review corrections and standardized A4 typography.</li>
+</ul></section>
+<section aria-labelledby="citation"><h2 id="citation">Citation and source</h2><p>Skander Jeddi. <cite>Determinantal Divisors of Permutation Contractions</cite>. Preprint, Version 2, Zenodo, 31 December 2026. DOI: <a href="https://doi.org/10.5281/zenodo.25839170">10.5281/zenodo.25839170</a>. Concept DOI: <a href="https://doi.org/10.5281/zenodo.25833701">10.5281/zenodo.25833701</a>.</p><details class="paper-citation"><summary>Show BibTeX</summary><pre><code>@unpublished{jeddi2026permutationcontractions,
   author = {Skander Jeddi},
   title = {Determinantal Divisors of Permutation Contractions},
   year = {2026},
   month = dec,
-  note = {Preprint, Version 1, Zenodo},
-  doi = {10.5281/zenodo.25833702},
-  url = {https://doi.org/10.5281/zenodo.25833702}
+  note = {Preprint, Version 2, Zenodo},
+  doi = {10.5281/zenodo.25839170},
+  url = {https://doi.org/10.5281/zenodo.25839170}
 }</code></pre></details></section>
 </main>
 <footer class="shell site-footer"><span>Skander Jeddi</span><div><a href="/research/">Research</a><a href="https://github.com/uberfap">GitHub</a></div></footer>
