@@ -135,21 +135,47 @@
   overflow-wrap: anywhere;
 }
 
-/* Put the disclosure title and copy on a shared left edge. */
+/* Compact editorial review note: inline heading, naturally wrapped prose. */
 .research-disclosure {
-  display: block;
-  padding: 13px 15px;
-  border-radius: var(--editorial-edge);
+  display:block;
+  padding:10px 13px;
+  border-radius:var(--editorial-edge);
+  border-left:2px solid var(--feature-line);
+  font-size:12px;
+  line-height:1.55;
 }
 .research-disclosure strong {
-  display: block;
-  font-size: 13px;
-  line-height: 1.4;
+  display:inline;
+  font-size:inherit;
+  font-weight:650;
+  line-height:inherit;
+  margin-right:5px;
+}
+.research-disclosure strong::after {
+  content:":";
 }
 .research-disclosure p {
-  margin: 5px 0 0;
-  max-width: 100%;
-  text-align: left;
+  display:inline;
+  font-size:inherit;
+  line-height:inherit;
+  margin:0;
+  max-width:none;
+  text-align:left;
+}
+@media (max-width:600px) {
+  .research-disclosure {
+    padding:9px 11px;
+  }
+  .research-disclosure strong {
+    display:block;
+    margin:0 0 3px;
+  }
+  .research-disclosure strong::after {
+    content:none;
+  }
+  .research-disclosure p {
+    display:block;
+  }
 }
 
 /* Crisp, lightly eased corners on content surfaces. Preserve circular
