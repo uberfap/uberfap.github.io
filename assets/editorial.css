@@ -357,3 +357,41 @@ a.status-badge{color:var(--accent);border-color:var(--accent-line)}
 @media(max-width:520px){
  .research-content .yang-programme{padding:13px 10px 12px}
 }
+
+/* Spacious project features and natural-width page descriptions. */
+.catalogue-hero .hero-description{max-width:none}
+.projects-content .project-tile-grid,.projects-content .secondary-project-grid{grid-template-columns:minmax(0,1fr);gap:18px;max-width:none}
+.projects-content .project-programme{margin-top:30px;padding-top:22px}
+.projects-content .project-programme:first-child{margin-top:0}
+.projects-content .programme-head{margin-bottom:16px}
+.projects-content .project-tile{
+ grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+ grid-template-areas:"heading visual" "body visual" "actions visual";
+ grid-template-rows:auto 1fr auto;min-height:300px;padding:28px 30px;gap:16px 30px;
+}
+.projects-content .project-tile-heading,.projects-content .community-heading{gap:15px}
+.projects-content .project-logo,.projects-content .project-logo svg,.projects-content .community-icon{width:54px;height:54px}
+.projects-content .project-tile h3{font-size:clamp(1.7rem,2.7vw,2.2rem);margin:7px 0}
+.projects-content .project-tile :is(.project-tile-body p,.community-description){margin:7px 0;line-height:1.62;font-size:1.02rem}
+.projects-content .project-tile-body .project-lead{font-size:1.13rem}
+.projects-content .mini-visual{min-height:244px;padding:22px;gap:6px}
+.projects-content .mini-visual-label{margin-bottom:20px;font-size:.78rem}
+.projects-content :is(.mini-tracks,.mini-quotas){gap:16px}
+.projects-content .mini-track{height:16px}
+.projects-content .mini-network,.projects-content .concept-crate{height:145px}
+.projects-content .concept-puzzle{width:min(70%,245px);gap:6px}
+.projects-content .concept-puzzle span{min-height:28px}
+.projects-content .project-tile-actions{width:100%;max-width:520px;gap:7px}
+.projects-content .project-tile-actions a{min-height:44px}
+@media(max-width:850px){.projects-content .project-tile{padding:22px;gap:14px 22px;min-height:0}.projects-content .mini-visual{min-height:210px;padding:18px}}
+@media(max-width:720px){
+ .projects-content .project-tile{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"heading" "visual" "body" "actions";padding:18px;gap:14px}
+ .projects-content .mini-visual{min-height:156px;padding:14px;gap:0}
+ .projects-content .mini-visual-label{margin-bottom:12px;font-size:.69rem}
+ .projects-content :is(.mini-tracks,.mini-quotas){gap:10px}
+ .projects-content .mini-network,.projects-content .concept-crate{height:110px}
+ .projects-content .concept-puzzle span{min-height:24px}
+ .projects-content .project-tile-actions{max-width:none}
+ .projects-content .project-tile :is(.project-tile-body p,.community-description){font-size:.98rem}
+}
+@media(max-width:520px){.projects-content .project-tile-grid{gap:14px}.projects-content .project-programme{margin-top:24px;padding-top:18px}.projects-content .project-logo,.projects-content .project-logo svg,.projects-content .community-icon{width:46px;height:46px}}

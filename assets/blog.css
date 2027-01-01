@@ -1,7 +1,7 @@
 /* Personal journal: shared editorial palette, separate reading layout. */
 .blog-shell{padding-top:32px;padding-bottom:48px}
 .blog-intro{padding-bottom:30px;border-bottom:1px solid var(--line);margin-bottom:26px}
-.blog-intro .hero-description{max-width:740px}
+.blog-intro .hero-description{max-width:none}
 .blog-list-grid,.blog-grid{display:grid;grid-template-columns:224px minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:start}
 .blog-index-nav,.blog-toc{min-width:0;color:var(--muted);font-size:.86rem}
 .blog-index-nav{padding:5px 0}
