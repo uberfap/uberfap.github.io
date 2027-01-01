@@ -338,3 +338,22 @@ a.status-badge{color:var(--accent);border-color:var(--accent-line)}
  .projects-content .project-programme{margin-top:16px;padding-top:13px}
  .projects-content .mini-track{height:13px}
 }
+
+
+/* Treat Yang periodicity as one distinguished research programme. */
+.research-content .yang-programme{
+ background:var(--surface);
+ background:color-mix(in srgb,var(--soft) 64%,var(--bg));
+ border:1px solid var(--accent-line);
+ border-radius:3px;
+ padding:18px 20px 16px;
+}
+.yang-programme .paper-row.paper-featured{grid-template-columns:minmax(0,1fr) 192px}
+.yang-programme .paper-featured:last-child{border-bottom:0;padding-bottom:0}
+@media(max-width:850px){
+ .yang-programme .paper-row.paper-featured{grid-template-columns:minmax(0,1fr)}
+ .yang-programme .paper-featured .paper-actions{grid-column:1}
+}
+@media(max-width:520px){
+ .research-content .yang-programme{padding:13px 10px 12px}
+}
