@@ -84,3 +84,8 @@ html[data-appearance=dark] .site-header.editorial-header #appearance .moon{displ
 .site-header.editorial-header #appearance:hover,
 .site-header.editorial-header #appearance[aria-expanded=true]{background:var(--chrome-soft);border-color:var(--chrome-accent-line);color:var(--chrome-accent)}
 @media(max-width:520px){.site-header.editorial-header #palette-toggle,.site-header.editorial-header #appearance{font-size:.70rem}}
+
+/* Blog navigation occupies one row in the same header and footer. */
+.site-header.editorial-header nav:has(a[href="/blog/"]),.editorial-footer .footer-links:has(a[href="/blog/"]){grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:520px){.site-header.editorial-header nav:has(a[href="/blog/"]) a,.editorial-footer .footer-links:has(a[href="/blog/"]) a{padding:5px 3px;font-size:.81rem}}
+@media(max-width:350px){.site-header.editorial-header nav:has(a[href="/blog/"]) a,.editorial-footer .footer-links:has(a[href="/blog/"]) a{font-size:.75rem}}

@@ -2,7 +2,7 @@
 
 Portfolio and academic website of [uberfap](https://uberfap.github.io/). The
 [research index](research/) lists publications and their formalizations. The
-[projects page](projects/) collects software and community projects. Uncopy
+[projects page](projects/) collects software and community projects. The [blog](blog/) documents the research process, including mathematical development and AI assistance. Uncopy
 and tensor-geometry are published here under [uncopy/](uncopy/) and [tensor-geometry/](tensor-geometry/). The Uncopy application, technical documentation and releases remain in [uberfap/uncopy](https://github.com/uberfap/uncopy).
 
 ## Research projects
