@@ -47,3 +47,46 @@
 /* Active article section, in both palettes and all appearance modes. */
 .blog-toc li a{border-left:2px solid transparent;margin-left:-1px}
 .blog-toc li a[aria-current="location"]{color:var(--accent);border-left-color:var(--accent-line);background:var(--soft);font-weight:650}
+
+/* Academic journal figures and compact proof comparison tables. */
+.math-figure{margin:1.55em 0 1.8em;padding:17px;border:1px solid var(--line);border-radius:3px;background:var(--surface);color:var(--ink);min-width:0}
+.math-figure-heading{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 13px;line-height:1.35}
+.math-figure-heading .eyebrow{margin:0;font-size:.72rem}
+.math-figure-heading strong{font-size:.98rem}
+.math-figure figcaption{color:var(--muted);font-size:.83rem;line-height:1.55;margin-top:12px}
+.indicator-figure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.indicator-panel{min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:3px;padding:7px 5px 4px}
+.indicator-panel-heading{text-align:center;display:grid;gap:1px;line-height:1.3}
+.indicator-panel-heading span{font-family:Georgia,'Times New Roman',serif;color:var(--ink);font-size:1.08rem;font-weight:600}
+.indicator-panel-heading small{font-size:.71rem;color:var(--accent)}
+.indicator-svg,.triangle-svg{display:block;width:100%;height:auto;overflow:visible}
+.triangle-svg{max-width:440px;margin-inline:auto;background:var(--bg);border:1px solid var(--line);border-radius:2px}
+.diagram-grid{fill:none;stroke:var(--line);stroke-width:.7;stroke-dasharray:3 3}
+.diagram-axis{fill:none;stroke:var(--muted);stroke-width:.85}
+.diagram-text{font-family:Arial,Helvetica,sans-serif;fill:var(--muted)}
+.diagram-curve{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.diagram-point{fill:var(--accent);stroke:var(--bg);stroke-width:1}
+.diagram-segment{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+.diagram-triangle-fill{fill:var(--soft);fill-opacity:.6;stroke:none}
+.diagram-triangle-edge,.diagram-edge-arrow{fill:none;stroke:var(--accent);stroke-width:2.3;stroke-linecap:round}
+.diagram-edge-arrow{stroke-width:2.6}
+.diagram-arrowhead{fill:var(--accent)}
+.diagram-vertex{fill:var(--accent);stroke:var(--bg);stroke-width:1.3}
+.diagram-point-halo{fill:var(--bg);stroke:var(--accent-line);stroke-width:1.3;stroke-dasharray:2 2}
+.diagram-target-label{font-family:Arial,Helvetica,sans-serif;fill:var(--accent);font-weight:600}
+.blog-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:3px;margin:1.3em 0 1.65em;scrollbar-width:thin}
+.blog-table{border-collapse:collapse;width:100%;min-width:500px;font-size:.89rem;line-height:1.55;background:var(--surface)}
+.blog-table :is(th,td){padding:12px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.blog-table th{color:var(--ink);font-weight:650}
+.blog-table thead th{background:var(--soft);color:var(--accent);font-size:.83rem}
+.blog-table tbody td{color:var(--muted)}
+.blog-table tbody tr:last-child :is(th,td){border-bottom:0}
+@media(max-width:620px){
+ .math-figure{padding:10px;margin:1.3em 0 1.5em}
+ .math-figure-heading{gap:4px 8px}
+ .indicator-figure-grid{grid-template-columns:1fr;gap:8px}
+ .indicator-panel{max-width:300px;width:100%;margin-inline:auto;padding:6px}
+ .indicator-svg{max-width:245px;margin-inline:auto}
+ .math-figure figcaption{font-size:.82rem}
+ .blog-table{min-width:480px}
+}
