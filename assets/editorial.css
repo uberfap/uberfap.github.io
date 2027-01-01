@@ -249,3 +249,48 @@ a.status-badge{color:var(--accent);border-color:var(--accent-line)}
 .formal-list h2{color:var(--ink);font-size:clamp(1.45rem,3vw,2rem);margin:0 0 9px}
 .formal-list a,.literature-note a{color:var(--accent)}
 .formal-list ul{padding-left:22px}
+
+
+/* Compact research index: preserve the hierarchy and comfortable tap targets. */
+.research-content:not(.projects-content){padding-top:34px}
+.research-content:not(.projects-content) .section{margin-bottom:40px}
+.research-content .section-heading{margin-bottom:12px}
+.research-content .paper-row{padding:16px 0;gap:14px}
+.research-content .paper-featured{padding:19px 0}
+.research-content .paper-status{margin-bottom:7px}
+.research-content .paper-meta{margin:5px 0 3px}
+.research-content .abstract{margin-bottom:3px}
+.research-content .abstract[open] p{padding-top:5px}
+.research-content .date-label{margin-top:19px}
+.research-content .catalogue-link{padding-top:15px}
+.research-content .literature-note{margin:10px 0 20px;padding:12px 0}
+.research-content .formal-list{margin:12px 0 18px;padding:14px 0}
+.research-content .formal-list ul{margin:8px 0 0}
+.catalogue-content .catalogue-hero{padding:0 0 16px}
+.catalogue-content .catalogue-hero h1{margin-bottom:11px;font-size:clamp(2.4rem,5vw,4.35rem)}
+.catalogue-content .catalogue-back{margin:10px 0 0}
+.research-content.catalogue-content .catalog-group{margin-bottom:30px}
+.catalogue-content .catalog-group:has(+.formal-list){margin-bottom:0}
+.catalogue-content .formal-list{border-top:0;margin:0 0 16px;padding:17px 0 0}
+.programme-jump{margin:0 0 25px;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.programme-jump summary{cursor:pointer;min-height:44px;padding:9px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--accent);font-size:.9rem;font-weight:650;list-style:none}
+.programme-jump summary::-webkit-details-marker{display:none}
+.programme-jump summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:3px;margin-top:-3px}
+.programme-jump[open] summary::after{transform:rotate(225deg);margin-top:3px}
+.programme-jump summary:hover{background:var(--soft)}
+.programme-jump .group-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:0 8px 8px;margin:0;border:0}
+.programme-jump .group-links a{display:flex;justify-content:center;text-align:center;min-height:44px;padding:6px;line-height:1.25;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;text-decoration:none;overflow-wrap:anywhere}
+.programme-jump .group-links a:hover{color:var(--accent);border-color:var(--accent-line);background:var(--soft)}
+@media(max-width:850px){.programme-jump .group-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){
+ .research-content:not(.projects-content){padding-top:21px}
+ .research-content:not(.projects-content) .section{margin-bottom:27px}
+ .research-content .paper-row,.research-content .paper-featured{gap:6px;padding:14px 0}
+ .research-content .section-heading{margin-bottom:10px}
+ .catalogue-content .catalogue-hero{padding-bottom:13px}
+ .catalogue-content .catalogue-hero h1{font-size:clamp(2.1rem,9vw,2.7rem);margin-bottom:10px}
+ .programme-jump{margin-bottom:22px}
+ .catalogue-content .catalog-group:has(+.formal-list){margin-bottom:0}
+ .research-content .formal-list{padding-bottom:0}
+ .catalogue-content .formal-list{margin-bottom:16px}
+}
