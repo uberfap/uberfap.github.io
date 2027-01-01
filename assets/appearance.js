@@ -54,8 +54,56 @@
     menu.addEventListener('keydown',e=>{let i=options.indexOf(document.activeElement);if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='Home'||e.key==='End'){e.preventDefault();i=e.key==='Home'?0:e.key==='End'?options.length-1:(i+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;options[i].focus()}else if(e.key==='Escape'){e.preventDefault();close(true)}else if(e.key==='Tab'){close(true)}});
     document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!button.contains(e.target))close(false)});
   }
+  function simplifyFooters() {
+    document.querySelectorAll('.editorial-footer .footer-row').forEach(row=>{
+      row.querySelector('.footer-links')?.remove();
+      if(!row.querySelector('.footer-meta')){
+        const note=document.createElement('span');
+        note.className='footer-meta';
+        note.textContent='Mathematics · Software · Personal journal';
+        row.append(note);
+      }
+    });
+  }
+  function chooseArticleSection(items, threshold, atBottom) {
+    if(!items.length)return null;
+    if(atBottom)return items[items.length-1];
+    let current=items[0];
+    for(const entry of items){if(entry.section.getBoundingClientRect().top<=threshold)current=entry;else break}
+    return current;
+  }
+  function setupArticleContents() {
+    const toc=document.querySelector('.blog-toc');
+    const prose=document.querySelector('.blog-prose');
+    if(!toc||!prose)return;
+    const items=[...toc.querySelectorAll('a[href^="#"]')].map(a=>({a,section:document.getElementById(a.hash.slice(1))})).filter(x=>x.section);
+    if(!items.length)return;
+    let active=null,pending=false;
+    const desktop=matchMedia('(min-width: 851px)');
+    function update(){
+      pending=false;
+      const threshold=Math.max(72,Math.min(innerHeight*.28,220));
+      const atBottom=Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight-4;
+      const next=chooseArticleSection(items,threshold,atBottom);
+      if(next===active)return;
+      active=next;
+      items.forEach(item=>{if(item===active)item.a.setAttribute('aria-current','location');else item.a.removeAttribute('aria-current')});
+      if(active&&desktop.matches&&toc.scrollHeight>toc.clientHeight){
+        const bounds=toc.getBoundingClientRect(),link=active.a.getBoundingClientRect();
+        if(link.top<bounds.top+12)toc.scrollTop+=link.top-bounds.top-12;
+        else if(link.bottom>bounds.bottom-12)toc.scrollTop+=link.bottom-bounds.bottom+12;
+      }
+    }
+    function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+    addEventListener('scroll',schedule,{passive:true});
+    addEventListener('resize',schedule);addEventListener('hashchange',schedule);addEventListener('pageshow',schedule);addEventListener('load',schedule);
+    toc.querySelector('details')?.addEventListener('toggle',schedule);
+    if('ResizeObserver' in window)new ResizeObserver(schedule).observe(prose);
+    if(document.fonts?.ready)document.fonts.ready.then(schedule);
+    update();
+  }
   function updateNavigation() {
-    document.querySelectorAll('.site-header.editorial-header nav, .editorial-footer .footer-links').forEach(nav=>{ if(nav.querySelector('a[href="/blog/"]'))return; const link=document.createElement('a');link.href='/blog/';link.textContent='Blog';const github=[...nav.querySelectorAll('a')].find(a=>a.textContent.trim()==='GitHub');nav.insertBefore(link,github||null); });
+    document.querySelectorAll('.site-header.editorial-header nav').forEach(nav=>{ if(nav.querySelector('a[href="/blog/"]'))return; const link=document.createElement('a');link.href='/blog/';link.textContent='Blog';const github=[...nav.querySelectorAll('a')].find(a=>a.textContent.trim()==='GitHub');nav.insertBefore(link,github||null); });
     function updateHeader(){const path=location.pathname;if(path==='/'&&location.hash==='#projects'){location.replace('/projects/');return;}
       document.querySelectorAll('.site-header nav a').forEach(link=>{const target=new URL(link.href,location.href);if(target.origin!==location.origin)return;link.removeAttribute('aria-current');if(target.pathname==='/blog/'&&path.startsWith('/blog/'))link.setAttribute('aria-current',path==='/blog/'?'page':'location');else if(target.pathname==='/research/'&&path.startsWith('/research/'))link.setAttribute('aria-current',path==='/research/'?'page':'location');else if(target.pathname==='/projects/'&&(path==='/projects/'||/^\/(uncopy|tensor-geometry|quotum|adelica)\//.test(path)))link.setAttribute('aria-current',path==='/projects/'?'page':'location')});
     }
@@ -66,6 +114,6 @@
     function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
     addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('hashchange',schedule);update();
   }
-  addEventListener('DOMContentLoaded',()=>{setupThemeMenu();const toggle=document.getElementById('palette-toggle');if(toggle)toggle.addEventListener('click',()=>{palette=palette==='ink'?'original':'ink';save(paletteKey,palette);apply()});apply();updateNavigation();normalizeArrows()});
+  addEventListener('DOMContentLoaded',()=>{setupThemeMenu();const toggle=document.getElementById('palette-toggle');if(toggle)toggle.addEventListener('click',()=>{palette=palette==='ink'?'original':'ink';save(paletteKey,palette);apply()});apply();simplifyFooters();updateNavigation();setupArticleContents();normalizeArrows()});
   addEventListener('storage',sync);addEventListener('pageshow',sync);system.addEventListener('change',apply);
 })();
