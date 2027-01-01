@@ -57,12 +57,7 @@
   function simplifyFooters() {
     document.querySelectorAll('.editorial-footer .footer-row').forEach(row=>{
       row.querySelector('.footer-links')?.remove();
-      if(!row.querySelector('.footer-meta')){
-        const note=document.createElement('span');
-        note.className='footer-meta';
-        note.textContent='Mathematics · Software · Personal journal';
-        row.append(note);
-      }
+      row.querySelector('.footer-meta')?.remove();
     });
   }
   function chooseArticleSection(items, threshold, atBottom) {

@@ -90,10 +90,11 @@ html[data-appearance=dark] .site-header.editorial-header #appearance .moon{displ
 @media(max-width:520px){.site-header.editorial-header nav:has(a[href="/blog/"]) a,.editorial-footer .footer-links:has(a[href="/blog/"]) a{padding:5px 3px;font-size:.81rem}}
 @media(max-width:350px){.site-header.editorial-header nav:has(a[href="/blog/"]) a,.editorial-footer .footer-links:has(a[href="/blog/"]) a{font-size:.75rem}}
 
-/* Quiet site-wide signature: navigation belongs in the header. */
-.editorial-footer .footer-links{display:none!important}
-.editorial-footer .footer-row{display:flex;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;column-gap:13px;row-gap:4px}
-.editorial-footer .footer-brand{font-size:.92rem;font-weight:650}
-.editorial-footer .footer-meta{margin:0;color:var(--chrome-muted);font-size:.79rem;line-height:1.55}
-.editorial-footer .disclosure{margin:12px 0 0}
-@media(max-width:520px){.editorial-footer{padding:18px 0 26px}.editorial-footer .footer-row{gap:4px 10px}.editorial-footer .footer-meta{font-size:.76rem}}
+/* Minimal site-wide signature: primary navigation lives in the header. */
+.editorial-footer .footer-links,.editorial-footer .footer-meta{display:none!important}
+.editorial-footer{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,740px);align-items:start;column-gap:28px;row-gap:12px;padding:24px 0 30px}
+.editorial-footer .footer-row{display:flex;align-items:center;justify-content:flex-start;gap:0;min-width:0;margin:0}
+.editorial-footer .footer-brand{font-size:.9rem;font-weight:600;line-height:1.55;color:var(--chrome-muted)}
+.editorial-footer .footer-brand:hover{color:var(--chrome-accent)}
+.editorial-footer .disclosure{margin:0;max-width:none;color:var(--chrome-muted);font-size:.76rem;line-height:1.55}
+@media(max-width:700px){.editorial-footer{grid-template-columns:minmax(0,1fr);padding:19px 0 27px;row-gap:9px}.editorial-footer .disclosure{font-size:.78rem}}
