@@ -1,0 +1,20 @@
+/* Topic labels for the homepage's mixed-discipline recent papers only. */
+.portfolio-home #h-recent .research-field-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+.portfolio-home #h-recent .research-field-tags > li {
+  border: 1px solid var(--feature-line);
+  border-radius: var(--editorial-edge, 2px);
+  background: var(--feature-bg);
+  color: var(--feature-accent);
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
