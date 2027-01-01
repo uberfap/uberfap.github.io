@@ -297,3 +297,44 @@ a.status-badge{color:var(--accent);border-color:var(--accent-line)}
  .research-content .formal-list{padding-bottom:0}
  .catalogue-content .formal-list{margin-bottom:16px}
 }
+
+
+/* Compact project features: full-width panels, less unused space. */
+.projects-content{padding-top:34px}
+.projects-content .catalogue-hero{padding:0 0 16px}
+.projects-content .catalogue-hero h1{font-size:clamp(2.4rem,5vw,4.35rem);margin-bottom:11px}
+.projects-content .catalogue-back{margin:10px 0 0}
+.projects-content .project-collections{margin:0 0 26px}
+.projects-content .project-programme{margin-top:20px;padding-top:16px}
+.projects-content .project-programme:first-child{margin-top:0}
+.projects-content .programme-head{margin-bottom:11px}
+.projects-content .programme-kicker .eyebrow{margin-bottom:4px}
+.projects-content .project-tile-grid{gap:10px}
+.projects-content .project-tile{padding:18px;gap:8px 20px}
+.projects-content .project-tile-heading,.projects-content .community-heading{gap:10px}
+.projects-content .project-tile :is(.project-tile-body p,.community-description){margin:4px 0;line-height:1.55}
+.projects-content .project-tile-body p:first-child{margin-top:0}
+.projects-content .project-tile-body p:last-child{margin-bottom:0}
+.projects-content .mini-visual{min-height:160px;padding:13px}
+.projects-content .mini-visual-label{margin-bottom:13px}
+.projects-content :is(.mini-tracks,.mini-quotas){gap:10px}
+.projects-content .mini-network{height:105px}
+.projects-content .concept-crate{height:105px}
+.projects-content .concept-puzzle{gap:4px}
+.projects-content .concept-puzzle span{min-height:22px}
+@media(max-width:720px){
+ .projects-content .project-tile{padding:14px;gap:10px}
+ .projects-content .mini-visual{min-height:108px;padding:11px}
+ .projects-content .mini-visual-label{margin-bottom:9px}
+ .projects-content .mini-network,.projects-content .concept-crate{height:90px}
+ .projects-content :is(.mini-tracks,.mini-quotas){gap:8px}
+ .projects-content .project-tile h3{margin:3px 0}
+}
+@media(max-width:520px){
+ .projects-content{padding-top:21px}
+ .projects-content .catalogue-hero{padding-bottom:13px}
+ .projects-content .catalogue-hero h1{font-size:clamp(2.1rem,9vw,2.7rem);margin-bottom:10px}
+ .projects-content .project-collections{margin-bottom:18px}
+ .projects-content .project-programme{margin-top:16px;padding-top:13px}
+ .projects-content .mini-track{height:13px}
+}
