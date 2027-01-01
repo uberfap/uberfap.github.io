@@ -342,9 +342,9 @@ a.status-badge{color:var(--accent);border-color:var(--accent-line)}
 
 /* Treat Yang periodicity as one distinguished research programme. */
 .research-content .yang-programme{
- background:var(--surface);
- background:color-mix(in srgb,var(--soft) 64%,var(--bg));
- border:1px solid var(--accent-line);
+ background:var(--bg);
+ background:color-mix(in srgb,var(--soft) 24%,var(--bg));
+ border:1px solid var(--line);
  border-radius:3px;
  padding:18px 20px 16px;
 }
