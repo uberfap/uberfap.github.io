@@ -55,8 +55,8 @@
     document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!button.contains(e.target))close(false)});
   }
   function updateNavigation() {
-    function updateHeader(){const path=location.pathname;
-      document.querySelectorAll('.site-header nav a').forEach(link=>{const target=new URL(link.href,location.href);if(target.origin!==location.origin)return;link.removeAttribute('aria-current');if(target.pathname==='/research/'&&path.startsWith('/research/'))link.setAttribute('aria-current',path==='/research/'?'page':'location');else if(target.pathname==='/'&&target.hash==='#projects'&&(/^\/(uncopy|tensor-geometry|quotum)\//.test(path)||path==='/'&&location.hash==='#projects'))link.setAttribute('aria-current','location')});
+    function updateHeader(){const path=location.pathname;if(path==='/'&&location.hash==='#projects'){location.replace('/projects/');return;}
+      document.querySelectorAll('.site-header nav a').forEach(link=>{const target=new URL(link.href,location.href);if(target.origin!==location.origin)return;link.removeAttribute('aria-current');if(target.pathname==='/research/'&&path.startsWith('/research/'))link.setAttribute('aria-current',path==='/research/'?'page':'location');else if(target.pathname==='/projects/'&&(path==='/projects/'||/^\/(uncopy|tensor-geometry|quotum|adelica)\//.test(path)))link.setAttribute('aria-current',path==='/projects/'?'page':'location')});
     }
     updateHeader();addEventListener('hashchange',updateHeader);addEventListener('pageshow',updateHeader);
     const groups=[...document.querySelectorAll('.programme-index')].map(nav=>({nav,items:[...nav.querySelectorAll('a[href^="#"]')].map(a=>({a,section:document.getElementById(a.hash.slice(1))})).filter(x=>x.section)}));
