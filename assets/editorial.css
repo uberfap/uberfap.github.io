@@ -263,7 +263,10 @@ a.status-badge{color:var(--accent);border-color:var(--accent-line)}
 .research-content .abstract[open] p{padding-top:5px}
 .research-content .date-label{margin-top:19px}
 .research-content .catalogue-link{padding-top:15px}
-.research-content .literature-note{margin:10px 0 20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.research-content .citation:has(+.literature-note){margin-bottom:4px}
+.research-content .literature-note{margin:0 0 12px;padding:0;border:0}
+.research-content .literature-note summary{min-height:44px;padding:8px 0;line-height:1.4;font-size:.85rem}
+.research-content .literature-note p{margin:0 0 8px}
 .research-content .formal-list{margin:12px 0 18px;padding:14px 0}
 .research-content .formal-list ul{margin:8px 0 0}
 .catalogue-content .catalogue-hero{padding:0 0 16px}
