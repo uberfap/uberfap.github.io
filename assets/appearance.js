@@ -60,15 +60,10 @@
     }
     updateHeader();addEventListener('hashchange',updateHeader);addEventListener('pageshow',updateHeader);
     const groups=[...document.querySelectorAll('.programme-index')].map(nav=>({nav,items:[...nav.querySelectorAll('a[href^="#"]')].map(a=>({a,section:document.getElementById(a.hash.slice(1))})).filter(x=>x.section)}));
-    const mobileResearchNav=matchMedia('(max-width:900px)');
-    const researchGroups=groups.filter(({nav})=>nav.parentElement.matches('main.research'));
-    function measureResearchIndex(){for(const {nav} of researchGroups){nav.parentElement.style.setProperty('--research-index-height',Math.ceil(nav.getBoundingClientRect().height)+'px')}}
     let pending=false;
-    function update(){pending=false;for(const {nav,items} of groups){let current=null;const rect=nav.getBoundingClientRect();const offset=Math.max(180,rect.bottom+40);const mobileSticky=mobileResearchNav.matches&&nav.parentElement.matches('main.research')&&rect.top<=1;const threshold=mobileSticky?offset:Math.min(offset,innerHeight*.35);for(const x of items){if(x.section.getBoundingClientRect().top<=threshold)current=x}if(items.length&&Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight-4)current=items.at(-1);for(const x of items){if(x===current)x.a.setAttribute('aria-current','location');else x.a.removeAttribute('aria-current')}}}
+    function update(){pending=false;for(const {nav,items} of groups){let current=null;const rect=nav.getBoundingClientRect();const offset=Math.max(180,rect.bottom+40);const threshold=Math.min(offset,innerHeight*.35);for(const x of items){if(x.section.getBoundingClientRect().top<=threshold)current=x}if(items.length&&Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight-4)current=items.at(-1);for(const x of items){if(x===current)x.a.setAttribute('aria-current','location');else x.a.removeAttribute('aria-current')}}}
     function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
-    function resize(){measureResearchIndex();schedule()}
-    if('ResizeObserver' in window){const observer=new ResizeObserver(resize);for(const {nav} of researchGroups)observer.observe(nav)}
-    addEventListener('scroll',schedule,{passive:true});addEventListener('resize',resize);addEventListener('hashchange',schedule);measureResearchIndex();update();
+    addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('hashchange',schedule);update();
   }
   addEventListener('DOMContentLoaded',()=>{setupThemeMenu();const toggle=document.getElementById('palette-toggle');if(toggle)toggle.addEventListener('click',()=>{palette=palette==='ink'?'original':'ink';save(paletteKey,palette);apply()});apply();updateNavigation();normalizeArrows()});
   addEventListener('storage',sync);addEventListener('pageshow',sync);system.addEventListener('change',apply);
