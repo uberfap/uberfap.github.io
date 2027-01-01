@@ -13,7 +13,7 @@
     const theme = mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
     root.dataset.theme = theme; root.dataset.palette = palette; root.dataset.appearance = mode;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = palette === 'ink' ? (theme === 'dark' ? '#10151d' : '#f7f8fb') : (theme === 'dark' ? '#111111' : '#ffffff');
+    if (meta) meta.content = palette === 'ink' ? (theme === 'dark' ? '#0b1118' : '#ffffff') : (theme === 'dark' ? '#0c0c0d' : '#ffffff');
     const toggle = document.getElementById('palette-toggle');
     if (toggle) {
       const label = palette === 'ink' ? 'Blue Ink' : 'Original';
